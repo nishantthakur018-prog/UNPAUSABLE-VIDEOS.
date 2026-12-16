@@ -1,0 +1,15 @@
+ep,category,object,hook,key_mechanism,status
+001,Gaming,Gaming controller,What happens when you press A?,rubber dome + potentiometer sticks + ERM rumble,90s v002 rendering
+002,Gaming,Mechanical keyboard,Why do mechanical keys click?,switch stem + spring + metal contact leaf,research
+003,Gaming,Computer mouse,How does a mouse know where it moved?,LED/laser + tiny camera sensor + microswitches,idea
+004,Electronics,TV remote,Your remote is flashing light you can't see,IR LED pulses + receiver,idea
+005,Hidden Eng.,USB-C connector,Why USB-C fits both ways,24 pins mirrored + CC detection,idea
+006,Home,Electric toothbrush,This motor moves 30000 times a minute,motor + gearbox / sonic oscillation,idea
+007,Electronics,Power bank,What's actually inside a power bank,Li-ion cells + BMS + boost converter,idea
+008,Electronics,Speaker,How a magnet makes sound,voice coil + magnet + cone,idea
+009,Hidden Eng.,Wireless charger,Charging with no wire?,induction coils + magnetic field,idea
+010,Electronics,AirPods-style earbud (generic),What's inside a tiny earbud,driver + mics + battery + chip,idea
+011,Home,Ultrasonic diffuser,How mist is made without heat,piezo disc vibrating at ultrasonic frequency,idea
+012,Hidden Eng.,SSD,How an SSD stores data with no moving parts,NAND cells + controller,idea
+013,Electronics,OLED display,Why OLED blacks are perfect,self-lit pixels switch fully off,idea
+014,Gaming,Gaming headset,How 3D sound tricks your brain,drivers + mic + DSP,idea

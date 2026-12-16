@@ -1,0 +1,97 @@
+# INSIDE THE OBJECT — automated daily pipeline (read this at the start of every run)
+
+Project root: /home/claude/INSIDE_THE_OBJECT
+Channel: UNPAUSABLE (@unpausable3d YouTube, @unpausable3d TikTok, @unpausable.3d Instagram), all connected in vidIQ.
+Series / end card: INSIDE THE OBJECT.
+Roadmap doc (titles, captions, hashtags, thumbnails per day): https://claude.ai/artifact/22oAA3bKrKNLK3X9vqRabj
+
+## Locked rules
+- Style: BRAND_IDENTITY/style_lock.md. Retro low-poly 3D, pixel finish, labels + sound effects + original music, no narration.
+- 1080x1920, 60–120 s (target ~80–90 s), **30 fps from ITO002 on** (ITO001 is 24 fps).
+- Generic models only, no brand shapes or logos. Never invent components. Facts go in RESEARCH/ITOxxx_research.md.
+- **FULL-AUTO MODE (Nishant said yes in chat, 17 Dec 2026):** publish/schedule each episode on all 3 accounts automatically, but ONLY if it passes QC. If QC fails and can't be fixed in the run, do not post: hold it and explain in the evening report. Never overwrite a finished video (new version number instead).
+- Instagram: max 5 hashtags.
+
+## Upload route + posting settings (set 17 Dec, Nishant's choices)
+- The sandbox cannot reach storage.googleapis.com. Upload route: copy MP4 + cover PNG into the GitHub repo clone
+  /home/claude/unpausable-videos._ (repo nishantthakur018-prog/UNPAUSABLE-VIDEOS., branch main), commit, push,
+  then vidiq_video_upload url = https://raw.githubusercontent.com/nishantthakur018-prog/UNPAUSABLE-VIDEOS./main/<file>.mp4
+  and vidiq_upload_image with the raw PNG URL. Keep MP4s < 95 MB (re-encode with higher CRF if needed).
+- One draft per episode with 3 destinations (vidiq_social_post_draft_create), then vidiq_social_post_publish:
+  - TikTok _000u38lmSvRuGTQstj85yrQjUjaAXkHvtLO: privacyLevel PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, 18:00 Berlin
+  - Instagram 30210819465192553: Reel, 5 hashtags max, 18:15 Berlin
+  - YouTube UCjy08h-O2M7B57d-hCTBBNg: privacyStatus "private" + publishAt 18:30 Berlin (YouTube flips it public at that time;
+    Nishant chose public), categoryId 28, tags, thumbnailImageId = cover
+- vidIQ free plan: max 3 YouTube uploads a day.
+- ITO001 scheduled 17 Dec (postId baf35ca6-ead0-49bb-bbd0-46992021e99a).
+
+## 30-DAY PLAN (17 Dec 2026 – 15 Jan 2027) — Nishant's instruction, 17 Dec
+- Calendar: CONTENT_CALENDAR/plan_30d.csv (one video per day; OBJECT and PAUSE alternate from day 3).
+- Goal: test which format grows the channel. Track every post by type (OBJECT vs PAUSE).
+- Day 15 review (31 Dec) → decide what days 16–30 look like (topics, format mix, length, hooks). Update plan_30d.csv.
+- Day 30 review (15 Jan) → full report + plan for the next 30 days.
+- Nishant gave standing permission: post directly, no approval needed. Just report.
+
+## PAUSE format (PAUxxx) — the "can you pause it?" challenge
+- Same retro low-poly pixel look and original sound, built in Blender with ito_core.py. 9:16, 30 fps.
+- Length 20–40 s (the challenge needs to be short and replayable; this is the one exception to 60–120 s).
+- Structure: 0–2 s big text "PAUSE IT [WHEN ...]" → one satisfying thing builds up with rising sound (balloon inflating,
+  glass filling...) → the perfect moment lasts only 2–4 frames (that's the challenge) → it overshoots / pops → replay hook
+  text "MISSED IT? WATCH AGAIN" → end card "COMMENT YOUR SCREENSHOT 👇".
+- Hidden extra in the perfect frame (tiny pixel text like "YOU GOT IT") rewards people who pause — great for comments.
+- Captions: "Can you pause it at the perfect moment? 👀 Drop your screenshot 👇" + 3–5 hashtags (#pausechallenge #satisfying ...).
+- Thumbnail/cover: the object just before the moment + "CAN YOU PAUSE IT?".
+
+## Daily chain (keeps automation going for 30 days)
+- Every morning run: build TOMORROW's video from plan_30d.csv (the 17 Dec run built day 2). Then make sure the next
+  morning run (send_later, next day 07:41 Europe/Berlin, same generic instruction) and the next evening report
+  (21:11 Europe/Berlin) exist — list_triggers first, never create duplicates.
+- Back up (cp -r, no rsync) SCRIPTS/, PIPELINE.md, CONTENT_CALENDAR/, ANALYTICS/ into the GitHub repo folder studio/ and push
+  (the cloud workspace only keeps files ~30 days). If the workspace is ever missing, clone the repo and restore from studio/.
+
+## Milestones (tell Nishant in the evening report, plus a separate PushNotification/SendUserMessage the moment it's seen)
+- Followers per platform AND total: 50, 100, 150, 200, 500, 1,000, 2,000. Store what was already announced in
+  ANALYTICS/milestones.json so each is announced once.
+
+## Steps for every daily run
+0. Read CONTENT_CALENDAR/plan_30d.csv to see what to build (tomorrow's row) and ANALYTICS/learnings.md.
+1. **Analyse** (skip if nothing posted yet): for every posted episode, pull stats with vidIQ
+   (YouTube video stats / retention where available, vidiq_tiktok_my_post_analytics, vidiq_instagram_my_post_analytics,
+   comments). Append a dated block to ANALYTICS/learnings.md: numbers table, where viewers drop, top comments/questions,
+   and 1–3 concrete changes for the next build (hook wording, chapter length, text size, pacing, topic).
+   Fill the tracking table in the roadmap doc if possible.
+2. **Build** the next episode, applying learnings.md:
+   - research notes (web search, cite sources) → RESEARCH/
+   - copy SCRIPTS/ito_001_controller.py as SCRIPTS/ito_0NN_<object>.py; replace the model, timeline (chapters: hook →
+     open → overview → numbered PARTS → full chain slow then real speed → rebuild), SHOTS and ANCHORS. FPS = 30.
+   - render 8–10 test stills with Cycles (360x640), LOOK at them, fix framing/visibility, then render all frames
+     in the background with nohup to RENDERS/frames_0NN/ and wait in foreground sleeps (~1.2 s/frame).
+   - audio: adapt SCRIPTS/ito_audio.py CUES + duration (frames at 30 fps!) → RENDERS/ito0NN_mix.wav + cue sheet
+   - post: adapt SCRIPTS/ito_post.py (FR, labels json, END, FPS, HEAD texts) → FINAL_VIDEOS/ITO0NN_<object>_v001_1080x1920.mp4
+   - QC: ffprobe (1080x1920, 30 fps, 60–120 s), blackdetect, volumedetect (peak ≤ -1 dB), 4 stills from the MP4 checked
+     for readable labels and correct parts. Fix and re-encode if anything fails.
+   - thumbnail → THUMBNAILS/ITO0NN_cover.png ; storyboard → STORYBOARDS/
+3. **Post**: if QC passed, publish/schedule via vidIQ (YouTube, TikTok, Instagram) with the roadmap doc's text for that episode,
+   at 18:00 / 18:15 / 18:30 Berlin on its post date. Pin the pinned comment once live (or in the evening run).
+4. **No message to Nishant during the morning run.** Everything goes in the evening report.
+5. Log the run in ANALYTICS/run_log.md (date, episode, what was done, problems).
+If a step fails: say which, deliver what is done, keep going with the rest.
+
+## Evening report (21:11 Berlin runs)
+1. Check that today's episode went live on all 3 (vidiq_social_post_status / list). If one failed, retry once and say so.
+2. Pin the pinned comment on each live post if not yet done; reply briefly and helpfully to new comments.
+3. Pull first numbers (views, likes, comments, shares, follows) for today's post and totals for earlier posts, plus follower
+   counts per platform (check milestones). Keep a running OBJECT vs PAUSE comparison (avg views, avg % watched, follows per post).
+4. Send Nishant ONE report with SendUserMessage (short, mobile-friendly):
+   - Posted today: episode + live links / status per platform
+   - First numbers table (per platform)
+   - Reach: total views today + followers per platform (and milestone if hit)
+   - OBJECT vs PAUSE so far
+   - What I learned + what changes in tomorrow's video
+   - Tomorrow's episode: built? QC passed? scheduled for 18:00?
+   - Any problems (and what I did about them)
+   - Followers per platform + change since yesterday, and any milestone 🎉
+   - Reach: total views today / all time per platform; explainer vs pause-short comparison
+   - Improvements: 1-3 concrete changes for tomorrow
+   Attach tomorrow's MP4 + cover with SendUserFile so he can watch it.
+5. Log it in ANALYTICS/run_log.md.
