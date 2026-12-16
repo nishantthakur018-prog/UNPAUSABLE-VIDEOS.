@@ -23,7 +23,7 @@ Roadmap doc (titles, captions, hashtags, thumbnails per day): https://claude.ai/
   - YouTube UCjy08h-O2M7B57d-hCTBBNg: privacyStatus "private" + publishAt 18:30 Berlin (YouTube flips it public at that time;
     Nishant chose public), categoryId 28, tags, thumbnailImageId = cover
 - vidIQ free plan: max 3 YouTube uploads a day.
-- ITO001 scheduled 17 Dec (postId baf35ca6-ead0-49bb-bbd0-46992021e99a).
+- ITO001 went LIVE early on 17 Dec ~00:30 Berlin at Nishant's request (postId baf35ca6-ead0-49bb-bbd0-46992021e99a; YouTube -sZhvZXITvw; IG reel DhBx4KMgyQp, platformPostId 18086334656349331). Pinned comments: tools cannot pin, Nishant does it manually.
 
 ## 30-DAY PLAN (17 Dec 2026 – 15 Jan 2027) — Nishant's instruction, 17 Dec
 - Calendar: CONTENT_CALENDAR/plan_30d.csv (one video per day; OBJECT and PAUSE alternate from day 3).

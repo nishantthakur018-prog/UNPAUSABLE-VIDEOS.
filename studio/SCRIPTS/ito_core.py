@@ -156,7 +156,14 @@ def export_labels(path, anchors, extra=None):
         for label, obj, a, b in anchors:
             if not (a <= f <= b): continue
             o = bpy.data.objects[obj].evaluated_get(dg)
-            co = world_to_camera_view(scn, cam, o.matrix_world.translation)
+            # NOTE: box() bakes its location into the mesh (transform_apply defaults), so use the
+            # world-space bounding-box centre, never the object origin.
+            if o.type == "MESH":
+                c = sum((Vector(v) for v in o.bound_box), Vector()) / 8
+                wp = o.matrix_world @ c
+            else:
+                wp = o.matrix_world.translation
+            co = world_to_camera_view(scn, cam, wp)
             data.setdefault(str(f), []).append([label, round(co.x, 4), round(1 - co.y, 4)])
         if extra:
             v = extra(f)

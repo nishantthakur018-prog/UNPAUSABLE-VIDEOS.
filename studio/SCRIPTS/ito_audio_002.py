@@ -43,7 +43,7 @@ def mix(music_db=-17):
     for f, name, db, _ in CUES:
         s = LIB[name]; st = int((f - 1) / FPS * A.SR); k = min(len(s), n - st)
         if k > 0: m[st:st + k] += (s[:k] * 10 ** (db / 20))[:, None]
-    return m / np.max(np.abs(m)) * 0.89
+    return m / np.max(np.abs(m)) * 0.79
 
 if __name__ == "__main__":
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
