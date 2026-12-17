@@ -11,3 +11,11 @@
 - Translucent macro shots render ~3x slower (~3 s/frame); keep them short. ITO002 (2250 frames @30 fps) took ~75 min.
 - Audio peak after AAC can overshoot: normalise mixes to 0.79 (≈ -2 dBFS) so the MP4 stays ≤ -1 dB.
 - Keyboard ran 75 s (shorter than ITO001's 90 s) — compare retention once both have data.
+
+## 2026-12-17 — "v2 style" sample S01 (gaming mouse) from Nishant's reference reel
+- Reference breakdown: real-life POV hook + title banner in 1st second; persistent speed HUD (REAL SPEED / Nx SLOWER) +
+  live counter; 120 BPM music, cuts every 1-2 beats, music drops in slow-mo; numbered question chapters in framed banners;
+  CLICK! pops + REAL TIME ms counters; escalating finale 2/4/8/16 per second; ends on the opening shot (seamless loop).
+- Built in S01 (SCRIPTS/ito_s01_mouse.py, ito_audio_s01.py, ito_post_s01.py; font Press Start 2P, OFL). Motion blur + DOF +
+  x-ray shell. Render ~2.3 h for 60 s (translucent macros are slow: keep them short or lower samples).
+- Pending Nishant's verdict before making v2 the default style for the daily builds.
