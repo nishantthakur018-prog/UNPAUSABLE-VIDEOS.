@@ -1,5 +1,26 @@
 # INSIDE THE OBJECT — automated daily pipeline (read this at the start of every run)
 
+## CLOUD MODE (from 18 Dec 2026 — Nishant: "run even when my PC is off")
+- Runs come from TWO recurring cloud scheduled tasks (no PC needed): "UNPAUSABLE morning run" 07:41 Berlin and
+  "UNPAUSABLE evening report" 21:11 Berlin. Each starts a FRESH cloud session with an empty workspace.
+- Start of every run: `git clone https://github.com/nishantthakur018-prog/UNPAUSABLE-VIDEOS..git /home/claude/unpausable-videos._`
+  then `ln -s /home/claude/unpausable-videos._/studio /home/claude/INSIDE_THE_OBJECT` so every path in this file works.
+  Install what the render needs (npm/pip) — the studio is Three.js + Python + ffmpeg, all cloud-friendly.
+- End of every run: commit + push EVERYTHING changed in studio/ (plan, learnings, run_log, milestones, scripts) plus the new
+  MP4/cover. GitHub is the only memory between runs — a run that doesn't push loses its work.
+- Do NOT create send_later / follow-up scheduled tasks anymore (the recurring tasks replace the old daily chain).
+- Reports to Nishant: SendUserMessage + PushNotification (he isn't watching).
+- 31 Dec morning run = Day-15 review first (rewrite days 16–30 of plan_30d.csv, report), then normal build.
+  15 Jan morning run = Day-30 review first (ANALYTICS/review_day30.md + next-30-day plan), then normal build.
+- Never send the same video to TikTok twice via vidIQ. If a TikTok post is still "processing" 30 min after its time,
+  put the raw GitHub MP4 link + caption in the evening report so Nishant can post it by hand.
+- YT SKILLS (Nishant, 17 Dec): use yt-ideas (sanity-check topic), yt-hook (first 3 s), yt-script (on-screen labels),
+  yt-title, yt-seo (description/tags/hashtags) and yt-human on every caption before posting. Text only, no extra credits.
+- ONE-TIME SYNC (first cloud run only, then delete this bullet): mouse (ITO004, plan day 4) and balloon pause (PAU001,
+  plan day 3) were posted 17 Dec (YT 2E6LZn7MUYk + Op_M1_DdLn8; IG DhDs4ALNt9o + DhDvY5AibH2; TikTok by hand).
+  Mark both done in plan_30d.csv + run_log.md, don't rebuild. Keyboard ITO002 is scheduled 18 Dec 18:00/18:15/18:30.
+  Next unused item: PAU002 glass filling, or ITO005 V12 (already rendered in videos/ — reuse it). Shift plan, no repeats.
+
 Project root: /home/claude/INSIDE_THE_OBJECT
 Channel: UNPAUSABLE (@unpausable3d YouTube, @unpausable3d TikTok, @unpausable.3d Instagram), all connected in vidIQ.
 Series / end card: INSIDE THE OBJECT.
@@ -43,9 +64,8 @@ Roadmap doc (titles, captions, hashtags, thumbnails per day): https://claude.ai/
 - Thumbnail/cover: the object just before the moment + "CAN YOU PAUSE IT?".
 
 ## Daily chain (keeps automation going for 30 days)
-- Every morning run: build TOMORROW's video from plan_30d.csv (the 17 Dec run built day 2). Then make sure the next
-  morning run (send_later, next day 07:41 Europe/Berlin, same generic instruction) and the next evening report
-  (21:11 Europe/Berlin) exist — list_triggers first, never create duplicates.
+- Every morning run: build TOMORROW's video from plan_30d.csv. Scheduling is handled by the recurring cloud tasks
+  (see CLOUD MODE) — never create new scheduled tasks.
 - Back up (cp -r, no rsync) SCRIPTS/, PIPELINE.md, CONTENT_CALENDAR/, ANALYTICS/ into the GitHub repo folder studio/ and push
   (the cloud workspace only keeps files ~30 days). If the workspace is ever missing, clone the repo and restore from studio/.
 
