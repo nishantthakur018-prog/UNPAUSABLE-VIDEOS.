@@ -17,6 +17,7 @@ def hook_overlay(n):
         if f0 <= n <= f1:
             t = (n - f0) / 8; fade = 1 - P.sm((n - (f1 - 6)) / 6) if n > f1 - 6 and f1 < 120 else 1
             P.paste_c(ov, P.layer(("caph", f0, y), lines, size, cols, 12 if size >= 84 else 10), W / 2, y, P.pop(t) if t < 1 else 1, fade)
+    if 40 <= n <= 48: P.pill(d, 60, 560, "SCANNING ENGINE...", 40, CY, INK + (235,), 24)
     if n >= 49: P.pill(d, 60, 560, "X-RAY VIEW", 40, CY, INK + (235,), 24)
     if n >= 58:
         rpm = min(8500, info["spd"] * 283.3); P.pill(d, 640, 150, f"{int(rpm):,} RPM", 40, RD if rpm > 7500 else YE, INK + (235,), 24)
@@ -27,6 +28,8 @@ def frame(n):
     im = P.load(s)
     if kind == "H":
         bp = IH.get(s, {}).get("bp", 0)
+        if 46 <= n <= 52:
+            sh = 10 if n in (48, 49, 50) else 5; im2 = im.copy(); im2[:, sh:, 2] = im[:, :-sh, 2]; im2[:, :-sh, 0] = im[:, sh:, 0]; im = im2
         if 46 <= n <= 49: im = P.zoom_blur(im, .08)
         if n >= 100 and n <= 120: im = P.zoom_blur(im, .02 + .05 * (n - 100) / 20)
         ov = hook_overlay(n)

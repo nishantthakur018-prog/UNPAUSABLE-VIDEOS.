@@ -1,0 +1,78 @@
+<!doctype html><html><head><style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
+<body><script type="module">
+// UNPAUSABLE — PAUSE challenge: balloon vs ring, cel-shaded (Three.js, MIT). 30 fps, 600 frames
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const W=540,H=960;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setPixelRatio(2); r.setSize(W,H); document.body.appendChild(r.domElement);
+const S=new THREE.Scene();
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)); const sm=x=>{x=clamp(x);return x*x*(3-2*x);}; const lerp=(a,b,t)=>a+(b-a)*t;
+function K(f,keys){const n=keys.length;if(f<=keys[0][0])return keys[0][1];for(let i=0;i<n-1;i++){if(f<=keys[i+1][0]){const t=(f-keys[i][0])/(keys[i+1][0]-keys[i][0]);return lerp(keys[i][1],keys[i+1][1],sm(t));}}return keys[n-1][1];}
+const hex=h=>new THREE.Vector3((h>>16&255)/255,(h>>8&255)/255,(h&255)/255);
+const LD=new THREE.Vector3(-0.5,0.85,-0.55);
+const VS=`varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`;
+const FS=`varying vec3 vN;varying vec3 vV;uniform vec3 uC;uniform vec3 uL;uniform float uE;uniform float uSpec;uniform vec3 uRim;
+void main(){vec3 N=normalize(vN);vec3 V=normalize(vV);vec3 L=normalize(mat3(viewMatrix)*uL);
+float d=dot(N,L);float b=d>0.35?1.0:(d>-0.15?0.78:0.58);
+vec3 col=uC*b; if(b<0.9) col=mix(col,col*vec3(0.78,0.66,1.0),0.7);
+if(b>0.99 && d>0.8) col=mix(col,vec3(1.),0.10);
+vec3 H=normalize(L+V);float s=dot(N,H);
+if(uSpec>0.5 && s>0.975) col=mix(col,vec3(1.),0.95);
+float rim=1.-max(dot(N,V),0.); if(uSpec>0.5 && rim>0.74 && d<0.55) col+=uRim*0.55;
+col+=uC*uE; gl_FragColor=vec4(col,1.);}`;
+const OVS=`uniform float uT;void main(){vec4 cp=projectionMatrix*modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);vec2 o=normalize((projectionMatrix*vec4(n,0.)).xy+1e-5);cp.xy+=o*uT*cp.w;gl_Position=cp;}`;
+const OFS=`uniform vec3 uK;void main(){gl_FragColor=vec4(uK,1.);}`;
+const OUT_K=hex(0x120826);
+function mat(c,o={}){return new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{uC:{value:hex(c)},uL:{value:LD},uE:{value:o.e||0},uSpec:{value:o.spec===false?0:1},uRim:{value:hex(o.rim||0x66f0ff)}}});}
+function omat(px=3){return new THREE.ShaderMaterial({vertexShader:OVS,fragmentShader:OFS,side:THREE.BackSide,uniforms:{uT:{value:px*2/H},uK:{value:OUT_K}}});}
+function mk(geo,c,o={},parent=S){const m=new THREE.Mesh(geo,mat(c,o));
+  if(o.outline!==false){m.add(new THREE.Mesh(geo,omat(o.px||3)));}
+  if(o.p)m.position.set(...o.p); if(o.r)m.rotation.set(...o.r); if(o.s)m.scale.set(...o.s); parent.add(m); return m;}
+function glow(c,size,p,parent=S,a=0.9){const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');
+  const gr=g.createRadialGradient(64,64,0,64,64,64);const col=new THREE.Color(c).getStyle();gr.addColorStop(0,col);gr.addColorStop(0.25,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+  const t=new THREE.CanvasTexture(cv);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:a}));
+  sp.scale.set(size,size,1);sp.position.set(...p);parent.add(sp);return sp;}
+const grp=(p,parent=S)=>{const g=new THREE.Group();g.position.set(...p);parent.add(g);return g;};
+function tube(pts,rad,c,o={},parent){const cu=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));return mk(new THREE.TubeGeometry(cu,o.seg||40,rad,8,false),c,{outline:false,spec:false,e:o.e||0,...o},parent);}
+const E=(m,v)=>{m.material.uniforms.uE.value=v;};
+
+{const cv=document.createElement('canvas');cv.width=8;cv.height=256;const g=cv.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#1b0f45');gr.addColorStop(0.55,'#5a2aa0');gr.addColorStop(1,'#d8489e');g.fillStyle=gr;g.fillRect(0,0,8,256);
+ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;S.background=t;}
+const D2R=Math.PI/180;
+function profile(pts,depth,bev=0.05){const sh=new THREE.Shape();pts.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));sh.closePath();const g=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:1,curveSegments:2});g.translate(0,0,-depth/2);return g;}
+const CAR=grp([0,0,0]);
+const Y=0xffd21f,DK=0x1a1038,CYN=0x35e8ff;
+// main wedge body
+mk(profile([[-2.55,0.30],[-2.62,0.68],[-2.0,0.90],[-1.0,0.96],[0.2,0.98],[1.2,0.78],[2.3,0.52],[2.68,0.40],[2.68,0.30]],1.75),Y,{px:3.5,spec:false},CAR);
+// canopy + glass
+mk(profile([[-1.25,0.94],[-0.6,1.18],[0.3,1.24],[1.2,0.84],[1.2,0.80],[-1.25,0.80]],1.15,0.03),Y,{px:3.2,spec:false},CAR);
+mk(profile([[-0.95,0.95],[-0.58,1.13],[0.26,1.19],[0.98,0.88],[-0.95,0.88]],1.19,0.01),0x15286a,{px:2.5,spec:false,e:0.05},CAR);
+// engine deck vents
+[-2.0,-1.75,-1.5,-1.25].forEach(x=>{mk(new THREE.BoxGeometry(0.12,0.05,0.9),DK,{px:2},CAR).position.set(x,0.97+(x+2.0)*0.02,0);});
+// side intakes + neon strip + shoulder line
+[-1,1].forEach(s=>{const b=mk(new THREE.BoxGeometry(1.0,0.26,0.1),DK,{px:2.5,spec:false},CAR);b.position.set(-0.45,0.56,s*0.9);b.rotation.z=0.1;
+ const n=mk(new THREE.BoxGeometry(3.6,0.035,0.03),CYN,{outline:false,spec:false,e:0.9},CAR);n.position.set(0.0,0.45,s*0.9);
+ // headlight hex bar
+ const h=mk(new THREE.BoxGeometry(0.5,0.05,0.4),0xffffff,{outline:false,spec:false,e:1.0},CAR);h.position.set(2.3,0.58,s*0.5);h.rotation.z=-0.23;
+ // wing endplate
+ mk(new THREE.BoxGeometry(0.7,0.42,0.04),DK,{px:2.5,spec:false},CAR).position.set(-2.55,1.1,s*0.88);
+ // wheel arch + wheel
+ [[1.55,0.44],[-1.45,0.48]].forEach(([x,rad])=>{const a=mk(new THREE.CylinderGeometry(rad+0.12,rad+0.12,0.12,28),DK,{outline:false,spec:false},CAR);a.rotation.x=Math.PI/2;a.position.set(x,rad,s*0.82);
+  const w=grp([x,rad,s*0.94],CAR);const t=mk(new THREE.CylinderGeometry(rad,rad,0.34,28),0x120a2a,{px:3,spec:false},w);t.rotation.x=Math.PI/2;
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(rad*0.62,0.035,8,28),new THREE.MeshBasicMaterial({color:CYN}));ring.position.z=s*0.18;w.add(ring);
+  for(let k=0;k<5;k++){const sp=mk(new THREE.BoxGeometry(rad*1.2,0.07,0.05),0xdfe6ff,{outline:false,spec:false},w);sp.position.z=s*0.18;sp.rotation.z=k*Math.PI/5;}});
+});
+// rear wing + rear light bar + splitter + diffuser
+mk(new THREE.BoxGeometry(0.6,0.05,1.85),DK,{px:2.5,spec:false},CAR).position.set(-2.55,1.3,0);
+[-0.5,0.5].forEach(z=>mk(new THREE.BoxGeometry(0.05,0.3,0.06),DK,{outline:false,spec:false},CAR).position.set(-2.3,1.1,z));
+mk(new THREE.BoxGeometry(0.1,0.09,1.5),0xff2a4a,{outline:false,spec:false,e:1.0},CAR).position.set(-2.66,0.72,0);
+mk(new THREE.BoxGeometry(0.6,0.05,1.9),DK,{px:2.5,spec:false},CAR).position.set(2.75,0.28,0);
+mk(new THREE.BoxGeometry(0.7,0.08,1.4),DK,{px:2.5,spec:false},CAR).position.set(-2.5,0.26,0);
+glow(CYN,6,[0,0.04,0],CAR,0.45);glow(0xffffff,1.6,[2.7,0.55,0.5],CAR,0.7);glow(0xffffff,1.6,[2.7,0.55,-0.5],CAR,0.7);glow(0xff2a4a,1.8,[-2.7,0.72,0],CAR,0.8);
+const grid=new THREE.GridHelper(60,60,0xff5ad0,0x8a4ad0);S.add(grid);glow(0xff3fa4,16,[0,0,-7],S,0.28);
+const cam=new THREE.PerspectiveCamera(32,W/H,0.1,120);
+window.view=(a,e,d,ly)=>{cam.position.set(Math.cos(a)*d*Math.cos(e),Math.sin(e)*d+ly,Math.sin(a)*d*Math.cos(e));cam.lookAt(0,ly,0);cam.updateMatrixWorld();r.render(S,cam);};
+window.ready=true;
+</script></body></html>

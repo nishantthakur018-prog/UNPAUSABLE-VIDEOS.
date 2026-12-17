@@ -1,7 +1,7 @@
 """40-second cut of the V12 video: new hook (car, x-ray) + reused engine frames."""
 import os, json
 import ito_post_cel as P
-RND = os.path.join(P.ROOT, "RENDERS"); FE = os.path.join(RND, "frames_engine"); FH = os.path.join(RND, "frames_hook")
+RND = os.path.join(P.ROOT, "RENDERS"); FE = os.path.join(RND, "frames_engine"); FH = os.path.join(RND, "frames_hook2")
 SEG = [("H", 1, 120), ("E", 91, 330), ("E", 331, 450), ("E", 571, 700), ("E", 881, 1000), ("E", 1201, 1560), ("E", 1741, 1800)]
 MAP = []                                  # index n-1 -> (kind, src frame, is_contiguous_with_previous)
 for kind, a, b in SEG:
