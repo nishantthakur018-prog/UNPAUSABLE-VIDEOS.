@@ -95,3 +95,17 @@ If a step fails: say which, deliver what is done, keep going with the rest.
    - Improvements: 1-3 concrete changes for tomorrow
    Attach tomorrow's MP4 + cover with SendUserFile so he can watch it.
 5. Log it in ANALYTICS/run_log.md.
+
+## HD upgrade (17 Dec) — Nishant: pixel look "looks like a kid made it"; has a GPU PC with Blender
+- Target style: sharp HD 3D (1080x1920, AgX, smooth shading/subsurf, better models + materials), pixel font ONLY for the UI
+  (banners, HUD, labels) like the reference reel. No 3D pixelation/palette crush.
+- ito_core: `--hd` flag = HD profile (use with `--engine EEVEE` on Nishant's PC). Cloud CPU is too slow for HD (25–55 s/frame).
+- Plan: render on Nishant's PC via the device bridge (connected folder + device_bash running blender -b) once he connects
+  a folder in the Claude desktop app. Until then: keep posting the current style (his choice).
+- Free CC0 HDRIs/textures from Poly Haven need polyhaven.com + dl.polyhaven.org allowed in claude.ai Settings > Capabilities.
+
+## STYLE UPDATE 2026-12-17: LOCKED = CEL-SHADED 3D (Three.js), replaces Blender + pixel look
+- User approved cel-shaded 3D after seeing S01 gaming mouse cel cut (FINAL_VIDEOS/S01_gaming_mouse_cel_v001_1080x1920.mp4). Pixel art and Blender are retired.
+- Pipeline per episode: copy SCRIPTS/threejs_cel/cel2.html as template (own scene + setFrame timeline) -> node render2.mjs START END OUTDIR (2 workers, ~6 min/1800 frames, serve.sh first) -> SCRIPTS/ito_post_cel.py (HUD/captions/callouts, 2 halves) -> ito_audio_cel.py style mix -> ffmpeg concat + mux.
+- Look: toon shader + inverted-hull outlines, purple/magenta/cyan palette, chunky cartoon glove hand, beat-synced camera punches, flash-cut chapter changes. No realistic humans.
+- Credit saving (user request): no contact sheets, max 2 test frames per change, one full render only after look is approved. Do NOT post S01 mouse unless user says so.

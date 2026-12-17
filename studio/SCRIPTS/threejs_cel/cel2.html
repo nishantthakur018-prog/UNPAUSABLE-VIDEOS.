@@ -1,0 +1,240 @@
+<!doctype html><html><head><style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
+<body><script type="module">
+// INSIDE THE OBJECT / UNPAUSABLE — S01 gaming mouse, CEL-SHADED 3D (Three.js, MIT). 30 fps, 120 BPM, frame-driven: window.setFrame(f)
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const W=540,H=960;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setPixelRatio(2); r.setSize(W,H); document.body.appendChild(r.domElement);
+const S=new THREE.Scene();
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)); const sm=x=>{x=clamp(x);return x*x*(3-2*x);}; const lerp=(a,b,t)=>a+(b-a)*t;
+function K(f,keys){const n=keys.length;if(f<=keys[0][0])return keys[0][1];for(let i=0;i<n-1;i++){if(f<=keys[i+1][0]){const t=(f-keys[i][0])/(keys[i+1][0]-keys[i][0]);return lerp(keys[i][1],keys[i+1][1],sm(t));}}return keys[n-1][1];}
+const hex=h=>new THREE.Vector3((h>>16&255)/255,(h>>8&255)/255,(h&255)/255);
+const LD=new THREE.Vector3(-0.5,0.85,-0.55);
+const VS=`varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`;
+const FS=`varying vec3 vN;varying vec3 vV;uniform vec3 uC;uniform vec3 uL;uniform float uE;uniform float uSpec;uniform vec3 uRim;
+void main(){vec3 N=normalize(vN);vec3 V=normalize(vV);vec3 L=normalize(mat3(viewMatrix)*uL);
+float d=dot(N,L);float b=d>0.35?1.0:(d>-0.15?0.78:0.58);
+vec3 col=uC*b; if(b<0.9) col=mix(col,col*vec3(0.78,0.66,1.0),0.7);
+if(b>0.99 && d>0.8) col=mix(col,vec3(1.),0.10);
+vec3 H=normalize(L+V);float s=dot(N,H);
+if(uSpec>0.5 && s>0.975) col=mix(col,vec3(1.),0.95);
+float rim=1.-max(dot(N,V),0.); if(uSpec>0.5 && rim>0.74 && d<0.55) col+=uRim*0.55;
+col+=uC*uE; gl_FragColor=vec4(col,1.);}`;
+const OVS=`uniform float uT;void main(){vec4 cp=projectionMatrix*modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);vec2 o=normalize((projectionMatrix*vec4(n,0.)).xy+1e-5);cp.xy+=o*uT*cp.w;gl_Position=cp;}`;
+const OFS=`uniform vec3 uK;void main(){gl_FragColor=vec4(uK,1.);}`;
+const OUT_K=hex(0x120826);
+function mat(c,o={}){return new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{uC:{value:hex(c)},uL:{value:LD},uE:{value:o.e||0},uSpec:{value:o.spec===false?0:1},uRim:{value:hex(o.rim||0x66f0ff)}}});}
+function omat(px=3){return new THREE.ShaderMaterial({vertexShader:OVS,fragmentShader:OFS,side:THREE.BackSide,uniforms:{uT:{value:px*2/H},uK:{value:OUT_K}}});}
+function mk(geo,c,o={},parent=S){const m=new THREE.Mesh(geo,mat(c,o));
+  if(o.outline!==false){m.add(new THREE.Mesh(geo,omat(o.px||3)));}
+  if(o.p)m.position.set(...o.p); if(o.r)m.rotation.set(...o.r); if(o.s)m.scale.set(...o.s); parent.add(m); return m;}
+function glow(c,size,p,parent=S,a=0.9){const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');
+  const gr=g.createRadialGradient(64,64,0,64,64,64);const col=new THREE.Color(c).getStyle();gr.addColorStop(0,col);gr.addColorStop(0.25,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+  const t=new THREE.CanvasTexture(cv);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:a}));
+  sp.scale.set(size,size,1);sp.position.set(...p);parent.add(sp);return sp;}
+const grp=(p,parent=S)=>{const g=new THREE.Group();g.position.set(...p);parent.add(g);return g;};
+function tube(pts,rad,c,o={},parent){const cu=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));return mk(new THREE.TubeGeometry(cu,o.seg||40,rad,8,false),c,{outline:false,spec:false,e:o.e||0,...o},parent);}
+const E=(m,v)=>{m.material.uniforms.uE.value=v;};
+// ---------------------------------------------------------------- background + floors
+{const cv=document.createElement('canvas');cv.width=8;cv.height=256;const g=cv.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#1b0f45');gr.addColorStop(0.55,'#5a2aa0');gr.addColorStop(1,'#d8489e');g.fillStyle=gr;g.fillRect(0,0,8,256);
+ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;S.background=t;}
+function floorAt(x){const cv=document.createElement('canvas');cv.width=cv.height=512;const g=cv.getContext('2d');g.fillStyle='#2a1060';g.fillRect(0,0,512,512);
+ g.strokeStyle='#7a4ae0';g.lineWidth=3;for(let i=0;i<=8;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,512);g.stroke();g.beginPath();g.moveTo(0,i*64);g.lineTo(512,i*64);g.stroke();}
+ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+ const f=new THREE.Mesh(new THREE.CircleGeometry(4.2,64),new THREE.MeshBasicMaterial({map:t}));f.rotation.x=-Math.PI/2;f.position.set(x,-0.02,0);S.add(f);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(4.1,4.25,64),new THREE.MeshBasicMaterial({color:0xff5ad0}));ring.rotation.x=-Math.PI/2;ring.position.set(x,0,0);S.add(ring);}
+floorAt(0);floorAt(20);floorAt(-20);
+// pad
+const PAD=mk(new RoundedBoxGeometry(3.2,0.07,3.6,3,0.03),0x1c1536,{p:[0,0.035,0],px:3});
+{const e=new THREE.Mesh(new THREE.BoxGeometry(3.24,0.02,3.64),new THREE.MeshBasicMaterial({color:0x35e8ff}));e.position.set(0,0.03,0);S.add(e);}
+const padTex=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.fillStyle='#2b1a66';g.fillRect(0,0,256,256);g.globalAlpha=1;
+ let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+ for(let i=0;i<260;i++){g.fillStyle=['#ff5ad0','#35e8ff','#ffffff','#7a4ae0'][i%4];const sz=2+Math.floor(rnd()*3);g.fillRect(rnd()*256|0,rnd()*256|0,sz,sz);}
+ const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.3,1.5);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;})();
+const padTop=new THREE.Mesh(new THREE.PlaneGeometry(3.0,3.4),new THREE.MeshBasicMaterial({map:padTex}));padTop.rotation.x=-Math.PI/2;padTop.position.set(0,0.072,0);S.add(padTop);
+const FL=[];
+[[-2.6,2.2,2.2,0xffe066,'oct'],[2.8,2.8,1.5,0x35e8ff,'tor'],[-2.9,0.9,-1.2,0xff5ad0,'ico'],[3.0,0.8,-2.4,0xffe066,'oct']].forEach(([x,y,z,c,k])=>{
+  const g=k==='oct'?new THREE.OctahedronGeometry(0.22):k==='tor'?new THREE.TorusGeometry(0.2,0.07,8,18):new THREE.IcosahedronGeometry(0.2);
+  const m=mk(g,c,{p:[x,y,z],px:2});FL.push(m);});
+// ---------------------------------------------------------------- mouse
+const L=2.3;
+const sinp=u=>Math.pow(Math.max(Math.sin(Math.PI*(0.025+0.95*u)),0),0.4);
+const wAt=u=>0.64*sinp(u)*(1-0.12*Math.exp(-Math.pow((u-0.6)/0.18,2)))*(0.88+0.12*(1-u));
+const hAt=u=>0.50*sinp(u)*(0.62+0.5*Math.exp(-Math.pow((u-0.32)/0.28,2)));
+function shellGeo(){const NU=64,NA=40;const pos=[],idx=[];
+ for(let i=0;i<=NU;i++){const u=i/NU;const w=wAt(u),h=hAt(u),z=L/2-u*L;
+  for(let j=0;j<=NA;j++){const a=Math.PI*2*j/NA;const ca=Math.cos(a),sa=Math.sin(a);
+   const x=w*Math.sign(ca)*Math.pow(Math.abs(ca),0.85);const y=sa>=0?h*Math.pow(sa,0.85):h*0.12*sa;pos.push(x,y+0.06,z);}}
+ for(let i=0;i<NU;i++)for(let j=0;j<NA;j++){const a=i*(NA+1)+j,b=a+NA+1;idx.push(a,b,a+1,b,b+1,a+1);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;}
+const uTop=u=>0.06+hAt(u);
+const A=new THREE.Group();S.add(A);
+const TOP=new THREE.Group();A.add(TOP);
+mk(shellGeo(),0xe6eaff,{px:3.5},TOP);
+{const pts=[];for(let i=0;i<=20;i++){const u=0.56+0.43*i/20;pts.push([0,uTop(u)+0.012,L/2-u*L]);}tube(pts,0.014,0x120826,{},TOP);
+ const cr=[];for(let i=0;i<=16;i++){const t=i/16*2-1;const u=0.56;cr.push([t*wAt(u)*0.8,uTop(u)*(1-0.07*t*t)+0.012,L/2-u*L]);}tube(cr,0.014,0x120826,{},TOP);}
+const DEC={};
+for(const sx of[-1,1]){const cp=[];for(let i=0;i<=14;i++){const u=0.6+0.36*i/14;cp.push([sx*wAt(u)*0.52,uTop(u)+0.016,L/2-u*L]);}DEC[sx]=tube(cp,0.02,0xff5ad0,{},TOP);}
+const WHEEL=mk(new THREE.CylinderGeometry(0.13,0.13,0.2,14),0xff5ad0,{p:[0,uTop(0.58),L/2-0.58*L],r:[0,0,Math.PI/2],px:2.5,e:0.12},TOP);
+const STRIPS=[];
+for(const sx of[-1,1]){const sp=[];for(let i=0;i<=40;i++){const u=0.06+0.88*i/40;sp.push([sx*(wAt(u)*0.94),0.06+hAt(u)*0.1,L/2-u*L]);}STRIPS.push(tube(sp,0.035,0x35e8ff,{e:0.6},TOP));}
+mk(new THREE.TorusGeometry(0.16,0.03,8,24),0xffe066,{outline:false,spec:false,e:0.7,p:[0,uTop(0.18)+0.01,L/2-0.18*L],r:[Math.PI/2-0.12,0,0]},TOP);
+// base plate
+const BASE=mk(new RoundedBoxGeometry(1.28,0.09,2.2,3,0.04),0xe6eaff,{p:[0,0.07,0],px:3},A);
+// core (PCB + parts)
+const CORE=new THREE.Group();A.add(CORE);
+mk(new RoundedBoxGeometry(1.0,0.05,1.9,2,0.02),0x1fa05a,{p:[0,0.14,0],px:3},CORE);
+for(let i=0;i<9;i++)mk(new RoundedBoxGeometry(0.1,0.04,0.07,1,0.015),i%3?0x34343e:0xffe066,{p:[-0.3+(i%3)*0.22,0.185,0.62+Math.floor(i/3)*0.2],px:2},CORE);
+for(const sx of[-0.26,0.26]){mk(new RoundedBoxGeometry(0.3,0.2,0.3,2,0.05),0xeee6d8,{p:[sx,0.27,-0.72],px:3},CORE);mk(new THREE.CylinderGeometry(0.06,0.06,0.08,12),0xf04a4a,{p:[sx,0.4,-0.72],px:2.5},CORE);}
+mk(new THREE.CylinderGeometry(0.16,0.16,0.05,14),0x55556a,{p:[0,0.2,-0.3],r:[0,0,Math.PI/2],px:2.5},CORE);
+mk(new RoundedBoxGeometry(0.5,0.16,0.7,2,0.04),0xffe066,{p:[0,0.26,0.5],px:3},CORE);
+mk(new THREE.CylinderGeometry(0.17,0.17,0.08,22),0x34343e,{p:[0,0.08,-0.1],px:3},CORE);
+const LENS=mk(new THREE.CylinderGeometry(0.1,0.1,0.1,20),0x35e8ff,{p:[0,0.03,-0.1],outline:false,e:0.7,spec:false},CORE);
+const LENSG=glow(0x35e8ff,0.8,[0,0.03,-0.1],CORE,0.8);
+const BEAM=new THREE.Mesh(new THREE.ConeGeometry(0.34,1,28,1,true),new THREE.MeshBasicMaterial({color:0xff4a4a,transparent:true,opacity:0.32,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));A.add(BEAM);
+const SPOT=glow(0xff4a4a,1.1,[0,0.09,-0.1],A,0.9);
+// ---------------------------------------------------------------- glove hand
+const hd=new THREE.Group();A.add(hd);hd.scale.set(0.82,0.82,0.82);
+const GL=0xfff4e8,palmY=uTop(0.2)+0.38;
+mk(new THREE.SphereGeometry(1,28,20),GL,{p:[0,palmY,L/2-0.22*L],s:[0.5,0.3,0.55],px:3.5},hd);
+function finger(x,u0,tilt,len){const y0=uTop(u0)+0.22,z0=L/2-u0*L;const g=new THREE.Group();g.position.set(x,y0,z0);hd.add(g);
+ mk(new THREE.CapsuleGeometry(0.115,len,6,12),GL,{p:[0,0.04,-len/2],r:[Math.PI/2+tilt,0,0],px:3},g);
+ mk(new THREE.CapsuleGeometry(0.105,len*0.7,6,12),GL,{p:[0,-0.07-len*0.1,-len-len*0.25],r:[Math.PI/2+tilt*2.4,0,0],px:3},g);return g;}
+const FL_=finger(-0.2,0.34,0.15,0.45), FR_=finger(0.2,0.34,0.15,0.5);
+mk(new THREE.CapsuleGeometry(0.1,0.35,6,12),GL,{p:[0.56,uTop(0.4)+0.04,L/2-0.46*L],r:[Math.PI/2+0.2,0.2,0.5],px:3},hd);
+mk(new THREE.CapsuleGeometry(0.085,0.3,6,12),GL,{p:[0.5,uTop(0.5)-0.06,L/2-0.55*L],r:[Math.PI/2+0.1,0.15,0.6],px:3},hd);
+mk(new THREE.CapsuleGeometry(0.11,0.42,6,12),GL,{p:[-0.58,uTop(0.45),L/2-0.52*L],r:[Math.PI/2+0.35,-0.25,-0.5],px:3},hd);
+{const arm=new THREE.Group();arm.position.set(0,palmY+0.16,L/2-0.05*L);arm.rotation.x=-0.45;hd.add(arm);
+ mk(new THREE.CylinderGeometry(0.30,0.34,0.4,20),0xff5ad0,{p:[0,0,0.12],r:[Math.PI/2,0,0],px:3},arm);
+ mk(new THREE.CylinderGeometry(0.36,0.42,1.3,20),0x35e8ff,{p:[0,0,0.9],r:[Math.PI/2,0,0],px:3},arm);}
+const FLASH=glow(0xffffff,1.6,[0,0.5,-0.7],A,0);
+const RING=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.03,8,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));RING.rotation.x=-Math.PI/2;A.add(RING);
+// ---------------------------------------------------------------- stage 2: big cutaway microswitch at x=20
+const MS=grp([20,0,0]);
+function platform(parent,dy=0,col=0x2a1a5e){mk(new THREE.CylinderGeometry(2.6,2.6,0.12,48),col,{p:[0,-0.06+dy,0],px:3},parent);const t=new THREE.Mesh(new THREE.TorusGeometry(2.6,0.04,8,64),new THREE.MeshBasicMaterial({color:0x35e8ff}));t.rotation.x=Math.PI/2;t.position.y=0.0+dy;parent.add(t);}
+platform(MS);
+mk(new RoundedBoxGeometry(2.3,0.22,0.9,3,0.04),0x2b2d6e,{p:[0,0.11,0],px:3.5},MS);                  // base slab (y 0..0.22)
+mk(new RoundedBoxGeometry(2.3,1.3,0.12,3,0.04),0x5a4cc0,{p:[0,0.65,0.42],px:3.5},MS);                      // back wall
+mk(new RoundedBoxGeometry(2.3,0.16,0.95,3,0.04),0xeee6d8,{p:[0,1.22,0],px:3.5},MS);                        // roof
+mk(new RoundedBoxGeometry(0.16,0.36,0.3,2,0.03),0xc4c4d4,{p:[-0.95,0.4,0],px:3},MS);                       // leaf post
+const LEAFP=grp([-0.9,0.3,0],MS);
+mk(new THREE.CapsuleGeometry(0.05,1.7,4,10),0xdfe3ff,{p:[0.9,0,0],r:[0,0,-Math.PI/2],px:3},LEAFP);
+const TIP=mk(new THREE.SphereGeometry(0.075,12,10),0xffe066,{p:[1.8,0,0],px:2.5},LEAFP);
+const CUP=mk(new THREE.SphereGeometry(0.075,12,10),0xffe066,{p:[0.9,0.865,0],px:2.5},MS);
+const CLO=mk(new THREE.SphereGeometry(0.075,12,10),0xffe066,{p:[0.9,0.355,0],px:2.5},MS);
+mk(new THREE.BoxGeometry(0.1,0.1,0.1),0xc4c4d4,{p:[0.9,1.0,0],px:2},MS);
+mk(new THREE.BoxGeometry(0.1,0.3,0.1),0xc4c4d4,{p:[0.9,0.2,0],px:2},MS);
+const PLUN=mk(new RoundedBoxGeometry(0.4,0.9,0.34,2,0.05),0xf04a4a,{p:[0.4,1.11,0],px:3.5},MS);
+const WIRE1=tube([[0.9,0.355,0],[1.3,0.3,0],[1.6,0.26,0]],0.03,0x35e8ff,{e:0.0},MS),WIRE2=tube([[-0.95,0.2,0],[-1.3,0.26,0],[-1.7,0.26,0]],0.03,0x35e8ff,{e:0.0},MS);
+const MSG=glow(0xffe066,1.2,[0.9,0.4,-0.1],MS,0),MSG2=glow(0xffffff,1.8,[0.9,0.5,-0.3],MS,0);
+// ---------------------------------------------------------------- stage 3: scroll wheel + encoder at x=-20
+const SW=grp([-20,0.9,0]);
+platform(SW,-0.9);
+const SPIN=grp([0,0,0],SW);
+mk(new THREE.CylinderGeometry(0.5,0.5,0.28,32),0xff5ad0,{p:[-0.35,0,0],r:[0,0,Math.PI/2],px:3.5},SPIN);
+for(let i=0;i<24;i++){const a=i*Math.PI/12;mk(new THREE.BoxGeometry(0.3,0.1,0.09),0xc4398f,{p:[-0.35,0.54*Math.sin(a),0.54*Math.cos(a)],r:[a,0,0],px:2},SPIN);}
+mk(new THREE.CylinderGeometry(0.07,0.07,1.8,12),0xc4c4d4,{p:[0.1,0,0],r:[0,0,Math.PI/2],px:2.5},SPIN);
+mk(new THREE.CylinderGeometry(0.42,0.42,0.05,28),0x55556a,{p:[0.5,0,0],r:[0,0,Math.PI/2],px:3},SPIN);
+for(let k=0;k<12;k++){const a=k*Math.PI/6;mk(new THREE.BoxGeometry(0.06,0.15,0.15),0xffe066,{p:[0.5,0.5*Math.sin(a),0.5*Math.cos(a)],r:[a,0,0],px:2},SPIN);}
+mk(new RoundedBoxGeometry(0.56,0.12,0.3,2,0.03),0x34343e,{p:[0.5,0.82,0],px:2.5},SW);
+mk(new RoundedBoxGeometry(0.12,0.4,0.3,2,0.03),0x34343e,{p:[0.28,0.62,0],px:2.5},SW);
+mk(new RoundedBoxGeometry(0.12,0.4,0.3,2,0.03),0x34343e,{p:[0.72,0.62,0],px:2.5},SW);
+const GLED=mk(new THREE.SphereGeometry(0.05,10,8),0xf04a4a,{p:[0.33,0.62,0],outline:false,e:0.6,spec:false},SW);
+const GSEN=mk(new THREE.SphereGeometry(0.05,10,8),0x35e8ff,{p:[0.67,0.62,0],outline:false,e:0.1,spec:false},SW);
+const GBEAM=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.03,0.03),new THREE.MeshBasicMaterial({color:0xff7a7a}));GBEAM.position.set(0.5,0.62,0);SW.add(GBEAM);
+const GG=glow(0x35e8ff,0.7,[0.67,0.62,0],SW,0);
+mk(new RoundedBoxGeometry(0.2,1.2,0.5,2,0.03),0x2b2d6e,{p:[-0.8,-0.2,0],px:3},SW);
+mk(new RoundedBoxGeometry(0.2,1.2,0.5,2,0.03),0x2b2d6e,{p:[0.95,-0.2,0],px:3},SW);
+// ---------------------------------------------------------------- timeline data
+const SEG=[ // [f0,f1,from,to]  cam = {p,l,f}
+ [1,58,'h0','h1'],[59,120,'h1','h2'],[121,135,'h2','o1'],[136,240,'o1','o2'],[241,300,'o2','s1'],[301,420,'s1','s2'],[421,480,'s2','s3'],[481,540,'s3','s4'],[541,600,'s4','s5'],
+ [601,700,'m1','m2'],[701,719,'m2','m3'],[720,735,'m3','m3b'],[736,830,'m3b','m4'],[831,960,'m4','m5'],
+ [961,1100,'w1','w2'],[1101,1260,'w2','w3'],[1561,1700,'fin','h0'],[1701,1800,'h0','h0']];
+const CP={h0:{p:[2.52,1.85,-4.9],l:[-0.04,0.41,0.07],f:36},h1:{p:[1.7,1.2,-3.1],l:[0,0.42,-0.25],f:34},h2:{p:[1.05,0.9,-2.3],l:[0,0.4,-0.6],f:30},
+ o1:{p:[3.6,3.0,-6.0],l:[0,1.1,0],f:36},o2:{p:[-3.4,3.2,-5.4],l:[0,1.3,0],f:36},
+ s1:{p:[2.4,1.0,-2.7],l:[0,0.6,-0.1],f:34},s2:{p:[1.6,0.85,-2.2],l:[0,0.55,-0.1],f:32},s3:{p:[0.85,0.55,-1.15],l:[0,0.45,-0.1],f:30},s4:{p:[-0.9,0.5,-1.1],l:[0,0.45,-0.1],f:30},s5:{p:[-2.4,1.3,-3.2],l:[0,0.55,0],f:36},
+ m1:{p:[21.6,1.7,-6.6],l:[20,0.7,0],f:36},m2:{p:[20.9,1.1,-5.4],l:[20.2,0.7,0],f:34},m3:{p:[20.7,0.95,-4.0],l:[20.2,0.62,0],f:32},m3b:{p:[20.75,0.95,-3.95],l:[20.2,0.62,0],f:31.5},m4:{p:[19.0,1.2,-4.6],l:[20,0.7,0],f:34},m5:{p:[21.6,1.3,-4.8],l:[20,0.7,0],f:34},
+ w1:{p:[-16.8,1.5,-5.8],l:[-19.8,0.9,0],f:34},w2:{p:[-17.4,1.2,-4.8],l:[-19.9,0.85,0],f:32},w3:{p:[-23.4,1.6,-5.4],l:[-19.8,0.9,0],f:34}};
+function finCam(f){const t=(f-1261)/300;const ph=lerp(-0.45,1.1,t)+0.45*t*t;const R=lerp(4.3,3.2,Math.sin(t*Math.PI)*0.6+t*0.2);
+ return {p:[Math.sin(ph)*R,lerp(1.5,1.9,sm(t)),-Math.cos(ph)*R],l:[0,0.45,-0.1],f:lerp(36,32,t)};}
+CP.fin=finCam(1560);
+function camAt(f){
+  if(f>=1261&&f<=1560)return finCam(f);
+  for(const [a,b,fa,fb] of SEG){if(f>=a&&f<=b){const t=sm((f-a)/Math.max(1,b-a));const A_=CP[fa],B_=CP[fb];return {p:A_.p.map((v,i)=>lerp(v,B_.p[i],t)),l:A_.l.map((v,i)=>lerp(v,B_.l[i],t)),f:lerp(A_.f,B_.f,t)};}}
+  return CP.h0;}
+const IMP=[[8,.04],[59,.05],[60,.04],[121,.09],[240,.06],[601,.06],[720,.12],[961,.06],[1261,.06],[1561,.1],[1740,.07]];
+const LC=[59,1700],RC=[];const FIN=[];for(let i=0;i<4;i++){const rate=[2,4,8,16][i];for(let k=0;k<rate*2.5;k++)FIN.push(Math.round(1265+75*i+k*30/rate));}
+FIN.forEach((c,i)=>(i%2?RC:LC).push(c));
+const pulse=(f,list)=>{let m=0;for(const c of list){const d=f-c;if(d<0||d>14)continue;m=Math.max(m,d<=1?1:Math.exp(-(d-1)/2.2));}return m;};
+// scroll steps
+const ST=[];{let f=975;for(;f<1100;f+=20)ST.push(f);for(;f<1180;f+=10)ST.push(f);for(;f<1255;f+=5)ST.push(f);}
+function wheelAng(f){let n=0,e=0;for(const s of ST){if(f>=s){n++;if(f<s+6)e=sm((f-s)/6)-1;}}return {n,ang:(n+e)*Math.PI/6};}
+const cam=new THREE.PerspectiveCamera(36,W/H,0.1,80);
+window.INFO={clicks:[...LC.filter(c=>c!==59&&c!==1700),...RC],steps:ST,fin:FIN};
+const proj=(v)=>{const p=v.clone().project(cam);return [Math.round((p.x*0.5+0.5)*W*2),Math.round((1-(p.y*0.5+0.5))*H*2)];};
+const wp=(o,x=0,y=0,z=0)=>{const v=new THREE.Vector3(x,y,z);o.updateWorldMatrix(true,false);return o.localToWorld(v);};
+window.setFrame=function(f){
+  const stage=(f>=601&&f<=960)?1:(f>=961&&f<=1260)?2:0;
+  // ---- main assembly state
+  const top=K(f,[[1,0],[136,0],[240,1],[1259,1],[1260,0]]);
+  const core=K(f,[[1,0],[190,0],[240,0.35],[300,0.85],[1259,0.85],[1260,0]]);
+  const baseX=K(f,[[1,0],[241,0],[290,4],[1259,4],[1260,0]]);
+  const out=K(f,[[1,0],[100,0],[130,1],[1240,1],[1262,0],[1800,0]]);
+  TOP.position.y=2.4*top; CORE.position.y=0.8*core*1.0; BASE.position.x=baseX; CORE.visible=top>0.04;
+  hd.position.set(0,0.08+2.6*out,0.18+2.2*out); hd.visible=out<0.995;
+  const pl=pulse(f,LC),pr=pulse(f,RC);
+  FL_.rotation.x=-0.2*pl; FR_.rotation.x=-0.2*pr;
+  // beat pulse
+  let ph=-1;if(f<=120||(f>=241&&f<=717)||f>=1561)ph=(f-1)%15;else if(f>=735&&f<=1560)ph=(f-735)%15;else if(f>=136&&f<=240)ph=(f-136)%30;
+  const bp=ph<0?0:Math.exp(-ph/3.5);
+  const eL=0.15+0.9*pl+0.25*bp,eR=0.15+0.9*pr+0.25*bp;E(DEC[-1],eL);E(DEC[1],eR);
+  STRIPS.forEach(s=>E(s,0.55+0.5*bp+0.3*Math.max(pl,pr)));
+  // sensor / beam
+  const cy=0.8*core, lensY=cy+0.03, padY=0.077;
+  const beamOn=f>=270&&f<=600&&baseX>1.5;
+  BEAM.visible=beamOn;if(beamOn){const len=lensY-padY;BEAM.scale.set(1,len,1);BEAM.position.set(0,padY+len/2,-0.1);}
+  SPOT.material.opacity=beamOn?0.9:0; SPOT.visible=beamOn; SPOT.position.set(0,0.09,-0.1);
+  const shut=(f>=300&&f<=600&&((f-300)%8)<2)?1:0;
+  LENSG.material.opacity=0.5+0.3*shut; LENSG.scale.set(0.6+0.35*shut,0.6+0.35*shut,1);
+  padTex.offset.set(K(f,[[290,0],[600,0.55]]),K(f,[[290,0],[600,0.18]]));
+  // click flash + shock ring
+  const fl=Math.max(pl,pr)*((f<=120||f>=1560)?1:0.6);
+  FLASH.material.opacity=0.55*fl; FLASH.position.set(pl>=pr?-0.2:0.2,uTop(0.7)+0.05,L/2-0.7*L);
+  const rg=clamp((f-59)/14); RING.visible=(f>=59&&f<=73)||(f>=1700&&f<=1714);
+  {const t=(f>=1700)?clamp((f-1700)/14):rg;RING.scale.set(1+3*t,1+3*t,1);RING.position.set(-0.2,0.2,-0.4);RING.material.opacity=0.8*(1-t);}
+  // floating shapes
+  FL.forEach((m,i)=>{m.rotation.set(0.6+f*0.012*(i+1),0.4+f*0.017,0.2);m.position.y+=0;});
+  // ---- microswitch
+  const pv=K(f,[[601,0],[660,0],[716,0.66],[719,0.66],[720,1],[760,1],[790,0],[860,0],[866,1],[872,1],[884,0],[905,0],[909,1],[915,1],[927,0],[960,0]]);
+  const deg=Math.PI/180;let th=pv<0.7?(15.4-pv/0.7*4.4)*deg:4*deg;if(pv>=0.7&&f>=720&&f<=730)th+=2.2*deg*Math.exp(-(f-720)/2)*Math.sin((f-720)*1.8);
+  LEAFP.rotation.z=th; const bot=0.3+1.3*Math.tan(th); PLUN.position.y=bot+0.45;
+  const snapped=pv>=0.7;
+  E(CLO,snapped?0.8:0);E(TIP,snapped?0.5:0);E(WIRE1,snapped?1.0:0);E(WIRE2,snapped?1.0:0);
+  MSG.material.opacity=snapped?0.9:0;
+  MSG2.material.opacity=(f>=720&&f<=728)?0.7*(1-(f-720)/8):(((f>=866&&f<=870)||(f>=909&&f<=913))?0.6*(1-((f-866)%43)/4):0);
+  // ---- scroll
+  const wa=wheelAng(f);SPIN.rotation.x=-wa.ang;
+  const wr=(((wa.ang*180/Math.PI)%30)+30)%30;const open=!(wr<8.5||wr>21.5);
+  GBEAM.visible=open;GG.material.opacity=open?0.9:0;E(GSEN,open?0.9:0.1);
+  // ---- visibility per stage
+  A.visible=stage===0;PAD.visible=stage===0;padTop.visible=stage===0;FL.forEach(m=>m.visible=stage===0);
+  // ---- camera
+  const C=camAt(f);
+  let sx=0,sy=0,sz=0;for(const [c,a] of IMP){const d=f-c;if(d>=0&&d<22){const e=a*Math.exp(-d/5);sx+=e*Math.sin(f*7.3+c);sy+=e*Math.cos(f*9.1+c*2);sz+=e*0.5*Math.sin(f*5.7);}}
+  cam.position.set(C.p[0]+sx,C.p[1]+sy,C.p[2]+sz);cam.up.set(0,1,0);
+  const roll=K(f,[[121,0],[128,0.55],[135,0]]);cam.up.set(Math.sin(roll),Math.cos(roll),0);
+  cam.lookAt(C.l[0],C.l[1],C.l[2]);
+  cam.fov=C.f*(1-0.03*bp)*(f>=1561?1:1);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+  r.render(S,cam);
+  const an={};
+  an.sensor=proj(wp(CORE,0,0.03,-0.1));an.switchL=proj(wp(CORE,-0.26,0.4,-0.72));an.wheelTop=proj(wp(TOP,0,uTop(0.58)+0.1,L/2-0.58*L));an.pcb=proj(wp(CORE,0.4,0.16,0.9));an.battery=proj(wp(CORE,0,0.34,0.5));
+  an.led=proj(new THREE.Vector3(0,0.09,-0.1));an.shell=proj(wp(TOP,0.5,0.3,0.0));
+  an.leaf=proj(wp(MS,0.0,0.45,0));an.plunger=proj(wp(MS,0.4,1.5,0));an.contact=proj(wp(MS,0.9,0.36,0));an.contactUp=proj(wp(MS,0.9,0.865,0));
+  an.disc=proj(wp(SW,0.5,0.45,0));an.gate=proj(wp(SW,0.5,0.9,0));an.wheel=proj(wp(SW,-0.35,0.5,0));
+  an.btnL=proj(wp(A,-0.25,0.5,-0.8));an.btnR=proj(wp(A,0.25,0.5,-0.8));
+  return {an,stage,steps:wa.n,pv:snapped?1:0,bp};
+};
+window.ready=true;
+</script></body></html>
