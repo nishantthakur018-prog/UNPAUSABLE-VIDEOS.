@@ -109,3 +109,10 @@ If a step fails: say which, deliver what is done, keep going with the rest.
 - Pipeline per episode: copy SCRIPTS/threejs_cel/cel2.html as template (own scene + setFrame timeline) -> node render2.mjs START END OUTDIR (2 workers, ~6 min/1800 frames, serve.sh first) -> SCRIPTS/ito_post_cel.py (HUD/captions/callouts, 2 halves) -> ito_audio_cel.py style mix -> ffmpeg concat + mux.
 - Look: toon shader + inverted-hull outlines, purple/magenta/cyan palette, chunky cartoon glove hand, beat-synced camera punches, flash-cut chapter changes. No realistic humans.
 - Credit saving (user request): no contact sheets, max 2 test frames per change, one full render only after look is approved. Do NOT post S01 mouse unless user says so.
+
+## HOOK RULES (all videos, user request 17 Dec)
+- Frame 1 must already show the most striking thing (the hero object in motion) PLUS a big question/promise text (e.g. "YOUR MOUSE CLICKS 1,000,000 TIMES. HOW?"). Nothing slow or empty in the first 3 s.
+- A pattern interrupt by 2 s (click + shock ring, flash, camera punch) and a reason to keep watching (chapters as questions, counters, escalation).
+- Big objects get the same treatment (rocket engine, V12 supercar...): open on the loudest visual + a "how/why" number question; never start with a logo or title card.
+- PAUSE videos: rule stated in the first 2 s (touch the ring), hidden reward in the perfect frame, "MISSED IT? WATCH AGAIN" replay hook.
+- Post slots: 18:00 TikTok / 18:15 IG / 18:30 YT; second video of the day 20:30. PAU001 balloon built in cel style (SCRIPTS/threejs_cel/pause.html, ito_post_pause.py, ito_audio_pause.py).
