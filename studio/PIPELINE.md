@@ -46,6 +46,22 @@ Roadmap doc (titles, captions, hashtags, thumbnails per day): https://claude.ai/
 - vidIQ free plan: max 3 YouTube uploads a day.
 - ITO001 went LIVE early on 17 Dec ~00:30 Berlin at Nishant's request (postId baf35ca6-ead0-49bb-bbd0-46992021e99a; YouTube -sZhvZXITvw; IG reel DhBx4KMgyQp, platformPostId 18086334656349331). Pinned comments: tools cannot pin, Nishant does it manually.
 
+## LONG-FORM YOUTUBE (Nishant, 18 Dec): one long video EVERY SATURDAY 18:30 Berlin, YouTube only
+- Plan: CONTENT_CALENDAR/longform_plan.csv (LF001–LF005). Goal: monetization (watch hours), so quality > speed.
+- Format: 16:9 1920x1080, 3–5 min, story-style "how things work", deep calm male narrator talking to "you",
+  hook in first 15 s, promise at 0:25, chapters, cliffhanger into the next episode, eye-catching captions,
+  cel-shaded 3D + motion graphics (same locked style). Script in longform/LFxxx_script.md (use yt-script, yt-hook,
+  yt-title, yt-seo with chapters, yt-human). Facts checked and listed in RESEARCH/LFxxx_research.md.
+- Voice: vidIQ credits are ~3 until 15 Jan, so use a FREE TTS that runs in the sandbox (e.g. pip/npm offline TTS).
+  Never spend vidIQ credits on it. If no acceptable free voice works, hold the video and say so in the evening report.
+- Build: the THURSDAY morning run builds that week's LF video (after the daily Short), QC (audio levels, captions in
+  sync, no black frames, < 95 MB else re-encode), push to longform/, schedule YouTube: privacyStatus private +
+  publishAt Saturday 18:30 Berlin, categoryId 28, chapters in description, custom thumbnail 1280x720.
+  If Thursday fails, retry Friday; never post an unchecked long video.
+- LF001 is already made: the next morning run schedules it for Sat 20 Dec 18:30 (no rebuild).
+- That week's Saturday Short/Reel caption ends with "Full story on the channel 👉".
+- Mark status in longform_plan.csv; when LF005 is scheduled, add 4 new topics (pick from comments/what worked).
+
 ## 30-DAY PLAN (17 Dec 2026 – 15 Jan 2027) — Nishant's instruction, 17 Dec
 - Calendar: CONTENT_CALENDAR/plan_30d.csv (one video per day; OBJECT and PAUSE alternate from day 3).
 - Goal: test which format grows the channel. Track every post by type (OBJECT vs PAUSE).

@@ -1,0 +1,6 @@
+id,post_date_berlin,title_working,status,notes
+LF001,2026-12-20 18:30,How Gravity Really Works (Part 1),ready,already rendered: longform/LF001_gravity_part1.mp4 (+ LF001_thumbnail.jpg); just post it
+LF002,2026-12-27 18:30,Gravity Part 2: What Happens Inside a Black Hole,todo,pays off LF001 cliffhanger; spaghettification; time slowing; event horizon
+LF003,2027-01-03 18:30,How Electricity Gets From a Power Plant to Your Light Bulb,todo,generator > grid > transformer > wires > bulb/LED; why it doesn't run out
+LF004,2027-01-10 18:30,How a Supercar Turns Fuel Into 300 km/h,todo,generic brandless car; intake > combustion > pistons > crank > gearbox > wheels
+LF005,2027-01-17 18:30,How Your Phone Knows Exactly Where You Are,todo,GPS satellites + timing; ties back to gravity (clocks run faster in orbit)
