@@ -8,3 +8,13 @@
   Plan shifted (see PIPELINE PLAN SHIFT). No stats pulled: every vidIQ analytics tool costs 5 credits, balance is 3.
 - 2026-12-18 ~09:10 Berlin: after the vidIQ YouTube reset, PAU002 YouTube uploaded (D858745KEfg, private, publishAt 19 Dec 18:30 Berlin)
   and LF001 gravity uploaded (has1OHgLqk4, private, publishAt Sat 20 Dec 17:00 Berlin). 1 vidIQ YouTube upload left today.
+- 2026-12-18 21:11 Berlin (cloud evening report): delivery check via vidiq_social_post_list (free).
+  ITO002 keyboard LIVE on all 3: TikTok 7720691561398308129 (18:07), IG DhGRDA7zfsk (18:15), YT n3WzuaCgp30 (publishAt 18:30).
+  ITO005 V12: YT LMo9COuqFa0 + IG DhFrR2Nhyjy live; TikTok publication 959f2441 = reconciliationRequired "TikTok is still
+  processing" since 12:54 Berlin (5 attempts; vidIQ says may already be posted, do NOT republish) -> NOT retried; raw MP4
+  link + caption sent to Nishant to check/post by hand. LF001 fA5u9JBUUTQ public 17:00.
+  Tomorrow PAU002 glass: TikTok 18:00 + IG 18:15 scheduled, YT D858745KEfg publishAt 18:30 -> all set.
+  Duplicate has1OHgLqk4 still listed in vidIQ (publishAt Sat 20 Dec 17:00) -> reminded Nishant to delete it before then.
+  Stats: none pulled. Every vidIQ stats/profile tool costs 5 credits (balance 23 = 3 renewable + 20 add-on); public pages
+  blocked (TikTok/IG robots, YouTube fetch rate-limited). Milestones: no follower data -> nothing announced.
+  Comments: not replied (needs PC browser / YouTube Studio; vidIQ comment tools are paid).
