@@ -64,7 +64,7 @@ Roadmap doc (titles, captions, hashtags, thumbnails per day): https://claude.ai/
   publishAt Saturday 17:00 Berlin, categoryId 28, chapters in description, custom thumbnail 1280x720.
   If Thursday fails, retry Friday; never post an unchecked long video.
 - LF001 is DONE: posted from Nishant's chat as YouTube fA5u9JBUUTQ, public Fri 18 Dec 17:00 Berlin. Do NOT upload,
-  schedule or edit it again. has1OHgLqk4 is a DUPLICATE the 18 Dec run made by mistake; Nishant is deleting it by hand. Never touch either.
+  schedule or edit it again. has1OHgLqk4 was a DUPLICATE the 18 Dec run made by mistake; Nishant DELETED it (confirmed 18 Dec evening). Never touch either; no more reminders.
 - Before uploading ANY long video, check vidiq_social_post_list for the same title/file first: never upload one twice.
 - vidIQ free plan = max 3 YouTube uploads/day (resets 09:00 Berlin). Plan uploads inside that limit.
 - That week's Saturday Short/Reel caption ends with "Full story on the channel 👉".

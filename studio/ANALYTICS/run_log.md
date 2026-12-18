@@ -18,3 +18,4 @@
   Stats: none pulled. Every vidIQ stats/profile tool costs 5 credits (balance 23 = 3 renewable + 20 add-on); public pages
   blocked (TikTok/IG robots, YouTube fetch rate-limited). Milestones: no follower data -> nothing announced.
   Comments: not replied (needs PC browser / YouTube Studio; vidIQ comment tools are paid).
+- 2026-12-18 ~21:30 Berlin: Nishant confirmed duplicate has1OHgLqk4 is deleted.
