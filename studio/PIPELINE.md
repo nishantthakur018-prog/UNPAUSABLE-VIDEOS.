@@ -16,10 +16,15 @@
   put the raw GitHub MP4 link + caption in the evening report so Nishant can post it by hand.
 - YT SKILLS (Nishant, 17 Dec): use yt-ideas (sanity-check topic), yt-hook (first 3 s), yt-script (on-screen labels),
   yt-title, yt-seo (description/tags/hashtags) and yt-human on every caption before posting. Text only, no extra credits.
-- ONE-TIME SYNC (first cloud run only, then delete this bullet): mouse (ITO004, plan day 4) and balloon pause (PAU001,
-  plan day 3) were posted 17 Dec (YT 2E6LZn7MUYk + Op_M1_DdLn8; IG DhDs4ALNt9o + DhDvY5AibH2; TikTok by hand).
-  Mark both done in plan_30d.csv + run_log.md, don't rebuild. Keyboard ITO002 is scheduled 18 Dec 18:00/18:15/18:30.
-  Next unused item: PAU002 glass filling, or ITO005 V12 (already rendered in videos/ — reuse it). Shift plan, no repeats.
+- PLAN SHIFT (18 Dec): PAU002 glass moved to 19 Dec; TV remote ITO004 -> 20 Dec, loading bar PAU003 -> 21 Dec, new rows
+  ITO004b microwave (22 Dec) + PAU003b bowling strike (23 Dec). Plan IDs ITO005 (USB-C) clash with the posted V12 short: renumber when built.
+- YouTube vidIQ limit = 3 uploads per day, reset at midnight Pacific (09:00 Berlin). The 07:41 run starts BEFORE the reset, so
+  if publish refuses YouTube: schedule TikTok + IG, then wait (sleep) until 09:01 Berlin and publish the YouTube publicationId.
+- PAUSE build in cloud: SCRIPTS/threejs_cel/glass.html (template for new pause videos) + render via puppeteer-core with
+  /usr/bin/google-chrome (npm i three@0.170.0 puppeteer-core@23 in /home/claude/threetest, sh serve.sh). 600 frames ~1.5 min.
+  Post: SCRIPTS/ito_post_pau002.py, audio: SCRIPTS/ito_audio_pau002.py (font sizes must be keys of ito_post_cel.F).
+- Analytics: ALL vidIQ stats tools cost 5 credits (balance 3 until 15 Jan) -> no stats pulls until credits renew; use
+  vidiq_social_post_list/status (free) for delivery checks only.
 
 Project root: /home/claude/INSIDE_THE_OBJECT
 Channel: UNPAUSABLE (@unpausable3d YouTube, @unpausable3d TikTok, @unpausable.3d Instagram), all connected in vidIQ.

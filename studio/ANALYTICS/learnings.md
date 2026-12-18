@@ -19,3 +19,10 @@
 - Built in S01 (SCRIPTS/ito_s01_mouse.py, ito_audio_s01.py, ito_post_s01.py; font Press Start 2P, OFL). Motion blur + DOF +
   x-ray shell. Render ~2.3 h for 60 s (translucent macros are slow: keep them short or lower samples).
 - Pending Nishant's verdict before making v2 the default style for the daily builds.
+
+## 2026-12-18 — morning run (no numbers)
+- No stats this run: vidIQ analytics tools all cost 5 credits and the balance is 3 (renews 15 Jan). Delivery status only (free).
+- Delivery: ITO001, mouse, PAU001 completed on all 3; V12 YT live, TikTok/IG scheduled 18 Dec 12:30/12:45; keyboard scheduled 18:00/18:15.
+- Changes applied to PAU002: rule shown in frame 1 with the glass already filling; real-physics pour sound (pitch rises as the glass
+  fills) so ears give a hint; hidden "YOU GOT IT" next to the rim on the 4 perfect frames; overflow splash + puddle as payoff.
+- To test: does a 'sound tells you when' pause video get more replays/comments than the balloon? Compare once numbers come in.
