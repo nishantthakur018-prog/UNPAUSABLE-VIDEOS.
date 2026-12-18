@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>zach-d-films</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; }
+  canvas { display: block; }
+  #cap { position: absolute; left: 24px; right: 24px; top: 905px; text-align: center; }
+  .grp { display: inline-block; font: 900 62px/1.18 'Cap', sans-serif; color: #fff; letter-spacing: -0.5px; transform-origin: 50% 60%; }
+  .grp.big { font-size: 92px; }
+  .w { display: inline-block; padding: 0 12px; border-radius: 14px;
+    -webkit-text-stroke: 2.5px #000;
+    text-shadow: 4px 4px 0 #000, -4px 4px 0 #000, 4px -4px 0 #000, -4px -4px 0 #000, 0 5px 0 #000, 0 -5px 0 #000, 5px 0 0 #000, -5px 0 0 #000, 0 10px 18px rgba(0,0,0,.55); }
+  .w.later { color: rgba(255,255,255,0.92); }
+  .w.on { background: #ffd31a; color: #111; -webkit-text-stroke: 0; text-shadow: none; box-shadow: 0 7px 0 #000, 0 12px 24px rgba(0,0,0,.45); }
+  .w.acc.on { background: #2ef2ff; }
+  .w.acc:not(.on):not(.later) { color: #9ff8ff; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"><div id="fade"></div><div id="cap"></div></div>
+<div id="hud"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
