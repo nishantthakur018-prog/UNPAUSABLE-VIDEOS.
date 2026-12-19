@@ -24,3 +24,5 @@
   in stills. Cover THUMBNAILS/ITO004_cover.png. postId 86cd9456-5f85-4642-aefd-4154e70dacdd: TikTok 20 Dec 18:00 + IG 18:15 scheduled.
   YouTube refused before the 09:00 Berlin vidIQ reset (3/day) -> waiting to publish publication 440662fd after 09:01.
   Note: 20 Dec is Sunday (plan said Saturday) -> no "Full story" line. vidIQ credits: 0 used.
+- 2026-12-19 ~09:05 Berlin: ITO004 YouTube uploaded after the reset: nH6WQ8oGdlA (private, publishAt 20 Dec 18:30 Berlin, cover set).
+  All 3 platforms set for 20 Dec. 2 vidIQ YouTube uploads left today.
