@@ -1,0 +1,208 @@
+<!doctype html><html><head><style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
+<body><script type="module">
+// INSIDE THE OBJECT / UNPAUSABLE — ITO004 TV remote, CEL-SHADED 3D (Three.js, MIT). 30 fps, 120 BPM, frame-driven: window.setFrame(f)
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const W=540,H=960;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setPixelRatio(2); r.setSize(W,H); document.body.appendChild(r.domElement);
+const S=new THREE.Scene();
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)); const sm=x=>{x=clamp(x);return x*x*(3-2*x);}; const lerp=(a,b,t)=>a+(b-a)*t;
+function K(f,keys){const n=keys.length;if(f<=keys[0][0])return keys[0][1];for(let i=0;i<n-1;i++){if(f<=keys[i+1][0]){const t=(f-keys[i][0])/(keys[i+1][0]-keys[i][0]);return lerp(keys[i][1],keys[i+1][1],sm(t));}}return keys[n-1][1];}
+const hex=h=>new THREE.Vector3((h>>16&255)/255,(h>>8&255)/255,(h&255)/255);
+const LD=new THREE.Vector3(-0.5,0.85,-0.55);
+const VS=`varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`;
+const FS=`varying vec3 vN;varying vec3 vV;uniform vec3 uC;uniform vec3 uL;uniform float uE;uniform float uSpec;uniform vec3 uRim;
+void main(){vec3 N=normalize(vN);vec3 V=normalize(vV);vec3 L=normalize(mat3(viewMatrix)*uL);
+float d=dot(N,L);float b=d>0.35?1.0:(d>-0.15?0.78:0.58);
+vec3 col=uC*b; if(b<0.9) col=mix(col,col*vec3(0.78,0.66,1.0),0.7);
+if(b>0.99 && d>0.8) col=mix(col,vec3(1.),0.10);
+vec3 H=normalize(L+V);float s=dot(N,H);
+if(uSpec>0.5 && s>0.975) col=mix(col,vec3(1.),0.95);
+float rim=1.-max(dot(N,V),0.); if(uSpec>0.5 && rim>0.74 && d<0.55) col+=uRim*0.55;
+col+=uC*uE; gl_FragColor=vec4(col,1.);}`;
+const OVS=`uniform float uT;void main(){vec4 cp=projectionMatrix*modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);vec2 o=normalize((projectionMatrix*vec4(n,0.)).xy+1e-5);cp.xy+=o*uT*cp.w;gl_Position=cp;}`;
+const OFS=`uniform vec3 uK;void main(){gl_FragColor=vec4(uK,1.);}`;
+const OUT_K=hex(0x120826);
+function mat(c,o={}){return new THREE.ShaderMaterial({side:o.side||THREE.FrontSide,vertexShader:VS,fragmentShader:FS,uniforms:{uC:{value:hex(c)},uL:{value:LD},uE:{value:o.e||0},uSpec:{value:o.spec===false?0:1},uRim:{value:hex(o.rim||0x66f0ff)}}});}
+function omat(px=3){return new THREE.ShaderMaterial({vertexShader:OVS,fragmentShader:OFS,side:THREE.BackSide,uniforms:{uT:{value:px*2/H},uK:{value:OUT_K}}});}
+function mk(geo,c,o={},parent=S){const m=new THREE.Mesh(geo,mat(c,o));
+  if(o.outline!==false){m.add(new THREE.Mesh(geo,omat(o.px||3)));}
+  if(o.p)m.position.set(...o.p); if(o.r)m.rotation.set(...o.r); if(o.s)m.scale.set(...o.s); parent.add(m); return m;}
+function glow(c,size,p,parent=S,a=0.9){const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');
+  const gr=g.createRadialGradient(64,64,0,64,64,64);const col=new THREE.Color(c).getStyle();gr.addColorStop(0,col);gr.addColorStop(0.25,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+  const t=new THREE.CanvasTexture(cv);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:a}));
+  sp.scale.set(size,size,1);sp.position.set(...p);parent.add(sp);return sp;}
+const grp=(p,parent=S)=>{const g=new THREE.Group();g.position.set(...p);parent.add(g);return g;};
+function tube(pts,rad,c,o={},parent){const cu=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));return mk(new THREE.TubeGeometry(cu,o.seg||40,rad,8,false),c,{outline:false,spec:false,e:o.e||0,...o},parent);}
+const E=(m,v)=>{m.material.uniforms.uE.value=v;};
+// ---------------------------------------------------------------- background + floors
+{const cv=document.createElement('canvas');cv.width=8;cv.height=256;const g=cv.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#1b0f45');gr.addColorStop(0.55,'#5a2aa0');gr.addColorStop(1,'#d8489e');g.fillStyle=gr;g.fillRect(0,0,8,256);
+ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;S.background=t;}
+function floorAt(x){const cv=document.createElement('canvas');cv.width=cv.height=512;const g=cv.getContext('2d');g.fillStyle='#2a1060';g.fillRect(0,0,512,512);
+ g.strokeStyle='#7a4ae0';g.lineWidth=3;for(let i=0;i<=8;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,512);g.stroke();g.beginPath();g.moveTo(0,i*64);g.lineTo(512,i*64);g.stroke();}
+ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+ const f=new THREE.Mesh(new THREE.CircleGeometry(4.2,64),new THREE.MeshBasicMaterial({map:t}));f.rotation.x=-Math.PI/2;f.position.set(x,-0.02,0);S.add(f);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(4.1,4.25,64),new THREE.MeshBasicMaterial({color:0xff5ad0}));ring.rotation.x=-Math.PI/2;ring.position.set(x,0,0);S.add(ring);}
+floorAt(0);floorAt(20);floorAt(40);
+const FL=[];
+[[-2.4,2.2,1.6,0xffe066,'oct'],[2.5,2.6,1.2,0x35e8ff,'tor'],[-2.6,0.9,-1.6,0xff5ad0,'ico'],[2.7,0.8,-2.2,0xffe066,'oct']].forEach(([x,y,z,c,k])=>{
+  const g=k==='oct'?new THREE.OctahedronGeometry(0.22):k==='tor'?new THREE.TorusGeometry(0.2,0.07,8,18):new THREE.IcosahedronGeometry(0.2);
+  FL.push(mk(g,c,{p:[x,y,z],px:2}));});
+// ---------------------------------------------------------------- generic TV remote (length along z, IR LED at z=-1.72)
+const A=new THREE.Group();S.add(A);
+mk(new RoundedBoxGeometry(0.92,0.16,3.4,3,0.07),0x2b2d6e,{p:[0,0.08,0],px:3.5},A);              // bottom shell
+const PCB=grp([0,0,0],A);
+mk(new RoundedBoxGeometry(0.8,0.04,3.2,2,0.015),0x1fa05a,{p:[0,0.17,0],px:2.5},PCB);
+const CHIP=mk(new RoundedBoxGeometry(0.3,0.06,0.3,2,0.015),0x1a1a24,{p:[0.18,0.21,-0.95],px:2.5},PCB);
+for(let i=0;i<6;i++)mk(new THREE.BoxGeometry(0.03,0.02,0.06),0xc4c4d4,{p:[0.18-0.17,0.2,-1.07+i*0.048],outline:false},PCB);
+mk(new RoundedBoxGeometry(0.12,0.05,0.18,1,0.01),0xffe066,{p:[-0.2,0.2,-1.0],px:2},PCB);
+const LEDM=mk(new THREE.CylinderGeometry(0.075,0.075,0.16,16),0xb48cff,{p:[0,0.22,-1.66],r:[Math.PI/2,0,0],px:2.5},PCB);
+const LEDD=mk(new THREE.SphereGeometry(0.075,16,10),0xb48cff,{p:[0,0.22,-1.74],px:2.5},PCB);
+const LEDG=glow(0xc07aff,1.2,[0,0.22,-1.8],PCB,0);
+const PADS=[];const KEYS=[];
+const keyPos=[[0,-1.25,'pow']];
+for(let r_=0;r_<4;r_++)for(let c=0;c<3;c++)keyPos.push([(c-1)*0.24,0.05+r_*0.3,'num']);
+keyPos.push([0,-0.55,'ok']);
+for(const [x,z] of keyPos){PADS.push(mk(new THREE.BoxGeometry(0.13,0.012,0.13),0xffe066,{p:[x,0.195,z],outline:false,spec:false},PCB));}
+const KP=grp([0,0,0],A);                                                                          // rubber keypad
+mk(new RoundedBoxGeometry(0.78,0.035,3.1,2,0.012),0x8f7fd6,{p:[0,0.225,0.02],px:2.5},KP);
+for(const [x,z,k] of keyPos){const col=k==='pow'?0xf04a4a:k==='ok'?0x35e8ff:0xe6eaff;const rad=k==='pow'?0.12:k==='ok'?0.11:0.085;
+  KEYS.push(mk(new THREE.CylinderGeometry(rad,rad*1.08,0.14,18),col,{p:[x,0.3,z],px:2.5},KP));}
+mk(new THREE.TorusGeometry(0.2,0.05,8,28),0x35e8ff,{p:[0,0.3,-0.55],r:[Math.PI/2,0,0],px:2.5},KP);
+const TOP=grp([0,0,0],A);                                                                         // top shell
+{const sh=new THREE.Shape();const w=0.46,l=1.7,rr=0.12;sh.moveTo(-w+rr,-l);sh.lineTo(w-rr,-l);sh.quadraticCurveTo(w,-l,w,-l+rr);sh.lineTo(w,l-rr);sh.quadraticCurveTo(w,l,w-rr,l);sh.lineTo(-w+rr,l);sh.quadraticCurveTo(-w,l,-w,l-rr);sh.lineTo(-w,-l+rr);sh.quadraticCurveTo(-w,-l,-w+rr,-l);
+ for(const [x,z,k] of keyPos){const h=new THREE.Path();const rad=(k==='pow'?0.12:k==='ok'?0.27:0.085)+0.02;h.absarc(x,z,rad,0,Math.PI*2,true);sh.holes.push(h);}
+ const g=new THREE.ExtrudeGeometry(sh,{depth:0.1,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.03,bevelSegments:2,curveSegments:14});g.rotateX(Math.PI/2);
+ mk(g,0x3a2f8a,{p:[0,0.33,0],px:3},TOP);}
+mk(new RoundedBoxGeometry(0.5,0.02,0.16,1,0.008),0x120826,{p:[0,0.345,-1.55],outline:false,spec:false},TOP);
+// glove finger
+const hd=grp([0,0,0],A);const GL=0xfff4e8;
+const FING=grp([0,0,0],hd);
+mk(new THREE.CapsuleGeometry(0.11,0.7,6,12),GL,{p:[0,0.55,0.25],r:[0.75,0,0],px:3},FING);
+mk(new THREE.SphereGeometry(1,24,18),GL,{p:[0,0.98,0.78],s:[0.4,0.28,0.46],px:3.5},FING);
+{const arm=grp([0,1.25,1.35],FING);arm.rotation.x=-0.6;mk(new THREE.CylinderGeometry(0.3,0.34,0.36,20),0xff5ad0,{p:[0,0,0.1],r:[Math.PI/2,0,0],px:3},arm);mk(new THREE.CylinderGeometry(0.36,0.42,1.2,20),0x35e8ff,{p:[0,0,0.85],r:[Math.PI/2,0,0],px:3},arm);}
+const RING=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.03,8,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));RING.rotation.x=-Math.PI/2;A.add(RING);
+// IR pulses (stylised: what a camera would see)
+const PULSES=[];for(let i=0;i<24;i++){const m=new THREE.Mesh(new THREE.CapsuleGeometry(0.06,0.22,4,10),new THREE.MeshBasicMaterial({color:0xd59aff,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false}));m.rotation.x=Math.PI/2;S.add(m);m.visible=false;
+  const g=glow(0xc07aff,0.55,[0,0,0],m,0.8);PULSES.push(m);}
+// ---------------------------------------------------------------- stage 2: big cut-away key at x=20
+const DM=grp([20,0,0]);
+function platform(parent,col=0x2a1a5e){mk(new THREE.CylinderGeometry(2.6,2.6,0.12,48),col,{p:[0,-0.06,0],px:3},parent);const t=new THREE.Mesh(new THREE.TorusGeometry(2.6,0.04,8,64),new THREE.MeshBasicMaterial({color:0x35e8ff}));t.rotation.x=Math.PI/2;parent.add(t);}
+platform(DM);
+mk(new RoundedBoxGeometry(3.0,0.26,1.9,3,0.05),0x1fa05a,{p:[0,0.13,0],px:3.5},DM);
+const TRA=[],TRB=[];
+TRA.push(mk(new THREE.BoxGeometry(2.0,0.03,0.12),0xffe066,{p:[0,0.275,-0.62],outline:false,spec:false},DM));
+TRB.push(mk(new THREE.BoxGeometry(2.0,0.03,0.12),0xffe066,{p:[0,0.275,0.62],outline:false,spec:false},DM));
+for(const x of[-0.8,-0.4,0,0.4,0.8])TRA.push(mk(new THREE.BoxGeometry(0.1,0.03,1.0),0xffe066,{p:[x,0.275,-0.1],outline:false,spec:false},DM));
+for(const x of[-0.6,-0.2,0.2,0.6])TRB.push(mk(new THREE.BoxGeometry(0.1,0.03,1.0),0xffe066,{p:[x,0.275,0.1],outline:false,spec:false},DM));
+const WA=tube([[-1.0,0.28,-0.62],[-1.45,0.28,-0.62],[-1.6,0.28,-0.9]],0.035,0x35e8ff,{},DM),WB=tube([[1.0,0.28,0.62],[1.45,0.28,0.62],[1.6,0.28,0.9]],0.035,0x35e8ff,{},DM);
+const DOME=grp([0,0.27,0],DM);
+mk(new THREE.SphereGeometry(1.05,40,18,0,Math.PI,0,Math.PI/2),0xb39cff,{side:THREE.DoubleSide,outline:false},DOME);
+mk(new THREE.TorusGeometry(1.05,0.05,8,40,Math.PI),0x7a6ac0,{r:[Math.PI/2,0,Math.PI],outline:false},DOME);
+const CAP=mk(new THREE.CylinderGeometry(0.6,0.62,0.38,32),0xf04a4a,{px:3.5},DM);
+const STEM=mk(new THREE.CylinderGeometry(0.16,0.16,0.5,16),0x9a8ad0,{px:2.5},DM);
+const PILL=mk(new THREE.CylinderGeometry(0.42,0.42,0.14,28),0x22202c,{px:3},DM);
+const SPARK=glow(0xffe066,1.6,[0,0.33,0],DM,0),SPARK2=glow(0xffffff,2.4,[0,0.5,-0.3],DM,0);
+const DOTS=[];for(let i=0;i<10;i++)DOTS.push(glow(0x35e8ff,0.25,[0,0.3,0],DM,0));
+// ---------------------------------------------------------------- stage 3: TV at x=40
+const TV=grp([40,0,0]);platform(TV);
+mk(new RoundedBoxGeometry(0.5,0.08,0.4,2,0.03),0x2b2d6e,{p:[0,0.04,0],px:3},TV);
+mk(new RoundedBoxGeometry(0.12,0.5,0.12,2,0.03),0x2b2d6e,{p:[0,0.3,0.05],px:3},TV);
+mk(new RoundedBoxGeometry(2.3,1.45,0.12,3,0.04),0x1c1536,{p:[0,1.25,0],px:3.5},TV);
+const scv=document.createElement('canvas');scv.width=512;scv.height=300;const sg=scv.getContext('2d');
+const stex=new THREE.CanvasTexture(scv);stex.colorSpace=THREE.SRGBColorSpace;
+const SCREEN=new THREE.Mesh(new THREE.PlaneGeometry(2.1,1.24),new THREE.MeshBasicMaterial({map:stex}));SCREEN.position.set(0,1.27,-0.065);SCREEN.rotation.y=Math.PI;TV.add(SCREEN);
+let lastScr='';
+function drawScreen(state,ch){const key=state+':'+ch;if(key===lastScr)return;lastScr=key;
+ if(state==='off'){sg.fillStyle='#0b0618';sg.fillRect(0,0,512,300);sg.fillStyle='rgba(255,255,255,0.06)';sg.beginPath();sg.moveTo(40,0);sg.lineTo(170,0);sg.lineTo(60,300);sg.lineTo(0,300);sg.fill();}
+ else{const gr=sg.createLinearGradient(0,0,512,300);gr.addColorStop(0,ch%2?'#35e8ff':'#ff5ad0');gr.addColorStop(1,ch%2?'#7a4ae0':'#ffe066');sg.fillStyle=gr;sg.fillRect(0,0,512,300);
+  sg.fillStyle='rgba(18,8,38,0.85)';sg.fillRect(24,24,200,96);sg.fillStyle='#fff';sg.font='bold 64px sans-serif';sg.fillText('CH '+ch,40,96);
+  sg.fillStyle='rgba(255,255,255,0.5)';for(let i=0;i<5;i++){sg.beginPath();sg.arc(330+i*30,210-((i*37+ch*23)%60),18+(i%3)*8,0,Math.PI*2);sg.fill();}}
+ stex.needsUpdate=true;}
+const RECV=mk(new THREE.SphereGeometry(0.07,12,10),0x5a1020,{p:[0.85,0.62,-0.07],px:2,e:0.1},TV);
+const RECG=glow(0xff5ad0,0.7,[0.85,0.62,-0.12],TV,0);
+const SCRG=glow(0xffffff,3.2,[0,1.27,-0.3],TV,0);
+// ---------------------------------------------------------------- timeline
+const PR=[20,70,870,960,1010,1300];                      // finger presses on the power key (stage 0)
+const EM=[];                                             // IR pulse emission frames (stage 0 beam)
+for(const p of[20,70])for(const d of[2,4,6,9,11,14,16,19])EM.push(p+d);
+for(let b=641;b<835;b+=24)for(const d of[0,2,5,7,9,12,14,17])EM.push(b+d);
+for(const p of[960,1010])for(const d of[2,4,6,9,11,14,16,19])EM.push(p+d);
+for(const d of[2,4,6,9,11,14,16,19])EM.push(1300+d);
+const EM_TV=[];for(const b of[1090,1170,1215])for(const d of[0,2,5,7,9,12,14,17])EM_TV.push(b+d);
+const SEG=[[1,60,'h0','h0'],[61,120,'h0','h1'],[121,135,'h1','o1'],[136,240,'o1','o2'],
+ [241,330,'d1','d2'],[331,420,'d2','d2b'],[421,540,'d2b','d3'],
+ [541,640,'c1','c1b'],[641,740,'c2','c2b'],[741,840,'c2b','c3'],
+ [841,940,'e1','e1b'],[941,1080,'e2','e2b'],
+ [1081,1150,'t1','t2'],[1151,1200,'t2','t2b'],[1201,1260,'t2b','t3'],[1261,1350,'h1','h0']];
+const CP={h0:{p:[1.7,1.7,-4.7],l:[0,0.35,-0.8],f:38},h1:{p:[1.2,1.3,-4.0],l:[0,0.32,-1.0],f:36},
+ o1:{p:[3.4,4.4,-5.0],l:[0.2,0.6,0],f:40},o2:{p:[-3.0,4.6,-4.6],l:[0.2,0.8,0.1],f:40},
+ d1:{p:[22.6,3.2,-6.0],l:[20,0.8,0],f:38},d2:{p:[21.6,2.1,-5.1],l:[20,0.7,0],f:36},d2b:{p:[21.4,1.8,-4.8],l:[20,0.65,0],f:35},d3:{p:[18.2,2.5,-5.2],l:[20,0.65,0],f:37},
+ c1:{p:[2.2,2.0,-3.4],l:[0.1,0.3,-1.0],f:36},c1b:{p:[1.9,1.7,-3.1],l:[0.1,0.3,-1.15],f:35},c2:{p:[3.0,1.3,-1.8],l:[0,0.25,-1.9],f:42},c2b:{p:[2.8,1.0,-2.3],l:[0,0.25,-2.2],f:44},c3:{p:[3.3,2.3,-3.4],l:[0,0.25,-2.6],f:44},
+ e1:{p:[1.8,1.7,-4.8],l:[0,0.35,-0.9],f:38},e1b:{p:[1.5,1.5,-4.5],l:[0,0.35,-1.0],f:37},e2:{p:[-1.6,1.5,-4.6],l:[0,0.35,-1.0],f:38},e2b:{p:[-1.3,1.3,-4.3],l:[0,0.35,-1.1],f:37},
+ t1:{p:[38.6,1.4,-7.2],l:[40,1.1,0],f:38},t2:{p:[41.3,1.1,-4.0],l:[40.6,0.85,0],f:36},t2b:{p:[41.2,1.15,-4.1],l:[40.55,0.9,0],f:36},t3:{p:[40.0,1.5,-7.4],l:[40,1.25,0],f:36}};
+function camAt(f){for(const [a,b,fa,fb] of SEG){if(f>=a&&f<=b){const t=sm((f-a)/Math.max(1,b-a));const A_=CP[fa],B_=CP[fb];return {p:A_.p.map((v,i)=>lerp(v,B_.p[i],t)),l:A_.l.map((v,i)=>lerp(v,B_.l[i],t)),f:lerp(A_.f,B_.f,t)};}}return CP.h0;}
+const IMP=[[20,.05],[70,.04],[121,.09],[241,.06],[400,.1],[541,.06],[841,.06],[1081,.06],[1150,.1],[1261,.06],[1300,.05]];
+const cam=new THREE.PerspectiveCamera(36,W/H,0.1,80);
+window.INFO={presses:PR,em:EM,emtv:EM_TV};
+const proj=(v)=>{const p=v.clone().project(cam);return [Math.round((p.x*0.5+0.5)*W*2),Math.round((1-(p.y*0.5+0.5))*H*2)];};
+const wp=(o,x=0,y=0,z=0)=>{const v=new THREE.Vector3(x,y,z);o.updateWorldMatrix(true,false);return o.localToWorld(v);};
+function pressDepth(f){let m=0;for(const p of PR){const d=f-p;let v=0;if(d>=-6&&d<0)v=sm((d+6)/6);else if(d>=0&&d<6)v=1;else if(d>=6&&d<12)v=1-sm((d-6)/6);m=Math.max(m,v);}return m;}
+window.setFrame=function(f){
+  const stage=(f>=241&&f<=540)?1:(f>=1081&&f<=1260)?2:0;
+  const top=K(f,[[1,0],[136,0],[190,1],[840,1],[841,1],[866,0],[1350,0]]);
+  const kp=K(f,[[1,0],[170,0],[230,1],[840,1],[841,1],[866,0],[1350,0]]);
+  TOP.position.y=2.0*top; TOP.position.x=0.9*top; KP.position.y=1.0*kp;
+  const fingerOn=(f<=135)||(f>=850&&f<=1080)||(f>=1261);
+  const pd=pressDepth(f); hd.visible=fingerOn;
+  FING.position.set(0,0.2-0.08*pd+0.03*Math.sin(f*0.05)*(1-pd),-1.19);
+  const pk=KEYS[0]; pk.position.y=0.3-0.05*pd; E(pk,0.15+0.6*pd);
+  // beat
+  const ph=(f-1)%15; const bp=Math.exp(-ph/3.5);
+  // LED + pulses
+  const eyeView=(f>=841&&f<=940);
+  let ledOn=0;for(const e of EM){if(f>=e&&f<e+2)ledOn=1;}
+  if(eyeView)ledOn=0;
+  E(LEDM,0.2+1.2*ledOn);E(LEDD,0.2+1.2*ledOn);LEDG.material.opacity=0.95*ledOn;LEDG.scale.set(1.0+0.6*ledOn,1.0+0.6*ledOn,1);
+  const chipOn=(f>=560&&f<=840)?(0.5+0.5*Math.sin(f*0.6)):(pd>0.9?1:0);E(CHIP,0.6*chipOn);
+  PADS.forEach((p_,i)=>E(p_,i===0&&pd>0.9?1.0:0.1));
+  let pi=0;PULSES.forEach(m=>m.visible=false);
+  if(stage===0&&!eyeView){for(const e of EM){const d=f-e;if(d<0||d>26||pi>=PULSES.length)continue;const m=PULSES[pi++];m.visible=true;m.position.set(0,0.22,-1.9-d*0.32);m.material.opacity=0.95*(1-d/27);}}
+  if(stage===2){const s=new THREE.Vector3(37.2,0.35,-3.4),e=new THREE.Vector3(40.85,0.62,-0.12);for(const em of EM_TV){const d=f-em;if(d<0||d>20||pi>=PULSES.length)continue;const m=PULSES[pi++];m.visible=true;const t=d/20;m.position.lerpVectors(s,e,t);m.lookAt(e);m.rotateX(Math.PI/2);m.material.opacity=0.95;}}
+  // shock ring on hook press
+  RING.visible=(f>=20&&f<=34)||(f>=1300&&f<=1314);{const t=f>=1300?clamp((f-1300)/14):clamp((f-20)/14);RING.scale.set(1+3*t,1+3*t,1);RING.position.set(0,0.4,-1.25);RING.material.opacity=0.8*(1-t);}
+  FL.forEach((m,i)=>{m.rotation.set(0.6+f*0.012*(i+1),0.4+f*0.017,0.2);});
+  // ---- big key (stage 1)
+  const pv=K(f,[[241,0],[340,0],[400,1],[440,1],[455,0],[470,0],[478,1],[492,1],[500,0],[510,0],[516,1],[528,1],[536,0]]);
+  const sy=lerp(1,0.6,pv);DOME.scale.set(1+0.08*pv,sy,1+0.08*pv);
+  const domeTop=0.27+1.05*sy;CAP.position.set(0,domeTop+0.19,0);STEM.position.set(0,domeTop-0.2,0);PILL.position.set(0,domeTop-0.5,0);
+  const touch=PILL.position.y-0.07<=0.33;
+  [...TRA,...TRB].forEach(m=>E(m,touch?0.9:0.05));E(WA,touch?1:0);E(WB,touch?1:0);E(PILL,touch?0.4:0);
+  SPARK.material.opacity=touch?0.85:0;SPARK2.material.opacity=(f>=400&&f<=408)?0.8*(1-(f-400)/8):0;
+  DOTS.forEach((g,i)=>{if(!touch){g.material.opacity=0;return;}const u=((f*0.04+i/10)%1);g.material.opacity=0.9;
+    if(i<5)g.position.set(lerp(-1.6,-0.9,u),0.32,lerp(-0.9,-0.62,u));else g.position.set(lerp(0.9,1.6,u),0.32,lerp(0.62,0.9,u));});
+  // ---- TV
+  let tvOn=f>=1188, ch=7+(f>=1233?1:0);
+  drawScreen(tvOn?'on':'off',ch);
+  let rx=0;for(const em of EM_TV){const d=f-em;if(d>=19&&d<23)rx=1;}
+  RECG.material.opacity=0.95*rx;E(RECV,0.1+1.0*rx);
+  SCRG.material.opacity=(f>=1188&&f<=1196)?0.7*(1-(f-1188)/8):((f>=1233&&f<=1238)?0.4*(1-(f-1233)/5):0);
+  // ---- visibility per stage
+  A.visible=stage===0;FL.forEach(m=>m.visible=stage===0&&!(f>=541&&f<=840));
+  // ---- camera
+  const C=camAt(f);
+  let sx=0,sy2=0,sz=0;for(const [c,a] of IMP){const d=f-c;if(d>=0&&d<22){const e=a*Math.exp(-d/5);sx+=e*Math.sin(f*7.3+c);sy2+=e*Math.cos(f*9.1+c*2);sz+=e*0.5*Math.sin(f*5.7);}}
+  cam.position.set(C.p[0]+sx,C.p[1]+sy2,C.p[2]+sz);
+  const roll=K(f,[[121,0],[128,0.55],[135,0]]);cam.up.set(Math.sin(roll),Math.cos(roll),0);
+  cam.lookAt(C.l[0],C.l[1],C.l[2]);cam.fov=C.f*(1-0.03*bp);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+  r.render(S,cam);
+  const an={};
+  an.led=proj(wp(PCB,0,0.22,-1.74));an.chip=proj(wp(PCB,0.18,0.24,-0.95));an.pcb=proj(wp(PCB,-0.3,0.19,0.9));an.keypad=proj(wp(KP,0.3,0.25,0.6));an.shell=proj(wp(TOP,0.4,0.36,0.4));
+  an.power=proj(wp(KP,0,0.37,-1.25));an.pill=proj(wp(PILL,0.42,0,0));an.dome=proj(wp(DOME,-0.9,0.5,0.3));an.traces=proj(wp(DM,-0.8,0.29,-0.3));an.cap=proj(wp(CAP,0,0.19,0));
+  an.recv=proj(wp(TV,0.85,0.62,-0.07));an.screen=proj(wp(TV,0,1.27,-0.07));
+  return {an,stage,bp,pd,led:ledOn,tv:tvOn?1:0,ch,touch:touch?1:0};
+};
+window.ready=true;
+</script></body></html>
