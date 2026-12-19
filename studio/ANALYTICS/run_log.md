@@ -19,3 +19,8 @@
   blocked (TikTok/IG robots, YouTube fetch rate-limited). Milestones: no follower data -> nothing announced.
   Comments: not replied (needs PC browser / YouTube Studio; vidIQ comment tools are paid).
 - 2026-12-18 ~21:30 Berlin: Nishant confirmed duplicate has1OHgLqk4 is deleted.
+- 2026-12-19 07:41 Berlin (cloud morning run): delivery check only (free list). Built ITO004 TV remote (cel Three.js remote.html,
+  45 s, 1350 frames @30 fps, render ~3 min). QC passed: 1080x1920, 30 fps, 45.0 s, no black frames, peak -2.3 dB, labels checked
+  in stills. Cover THUMBNAILS/ITO004_cover.png. postId 86cd9456-5f85-4642-aefd-4154e70dacdd: TikTok 20 Dec 18:00 + IG 18:15 scheduled.
+  YouTube refused before the 09:00 Berlin vidIQ reset (3/day) -> waiting to publish publication 440662fd after 09:01.
+  Note: 20 Dec is Sunday (plan said Saturday) -> no "Full story" line. vidIQ credits: 0 used.

@@ -26,3 +26,12 @@
 - Changes applied to PAU002: rule shown in frame 1 with the glass already filling; real-physics pour sound (pitch rises as the glass
   fills) so ears give a hint; hidden "YOU GOT IT" next to the rim on the 4 perfect frames; overflow splash + puddle as payoff.
 - To test: does a 'sound tells you when' pause video get more replays/comments than the balloon? Compare once numbers come in.
+
+## 2026-12-19 — morning run (no numbers)
+- Still no stats: every vidIQ analytics tool costs 5 credits; credits saved per Nishant's rule. Delivery check (free): ITO001, mouse,
+  PAU001, keyboard, V12 (YT+IG) all completed; V12 TikTok still reconciliationRequired; PAU002 TikTok/IG scheduled today 18:00/18:15, YT D858745KEfg done.
+- ITO004 TV remote built in the cel style at 45 s (between the 38 s V12 and 60 s mouse) to test mid length.
+- Applied: hook frame 1 = glove already pressing + LED flashing + "YOUR REMOTE FLASHES A LIGHT YOU CAN'T SEE";
+  chapters as questions; live counters (CODE bits, FLASHES: n, TV: OFF/ON); interactive CTA in caption ("point it at your
+  phone camera") to drive comments; loop ending returns to the opening shot.
+- To test once numbers arrive: does a "try this at home" CTA raise comments vs. the plain "comment what to open next"?
