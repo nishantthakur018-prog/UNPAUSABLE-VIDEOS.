@@ -43,3 +43,10 @@
   Plan: rows after PAU003 shifted +1 day; PAU004 Christmas lights swapped to 24 Dec (Christmas Eve), bowling PAU003b to 26 Dec.
   Next morning run (23 Dec) builds PAU004 Christmas lights for 24 Dec. vidIQ credits used: 0. No stats/milestones (paid tools).
   Repo moved to github.com/nishantthakur018-prog/UNPAUSABLE-VIDEOS. (remote URL updated).
+- 2026-12-22 21:11 Berlin (cloud evening report): free delivery check via vidiq_social_post_status.
+  PAU003 loading bar LIVE on all 3: TikTok 7722175853592972577 (completed, 18:00), IG DhQkOckubHk (18:15), YT g_yFhXkama4 (publishAt 18:30).
+  No failures, nothing stuck "processing" -> no retries. Tomorrow ITO004b microwave: TikTok 23 Dec 18:00 + IG 18:15 scheduled,
+  YT 1ajFAkdjl-c private publishAt 18:30 -> all set. vidIQ balance 23 (3 renewable + 20 add-on), 0 credits used.
+  Stats/followers: none pulled (every vidIQ stats tool is paid, rule = never call paid tools) -> milestones unchanged (nothing announced).
+  Comments: not replied (needs PC browser / YouTube Studio; vidIQ comment tools are paid; no PC this run).
+  Next morning run (23 Dec) builds PAU004 Christmas lights for 24 Dec.
