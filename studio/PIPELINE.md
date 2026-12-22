@@ -20,6 +20,9 @@
   ITO004b microwave (22 Dec) + PAU003b bowling strike (23 Dec). Plan IDs ITO005 (USB-C) clash with the posted V12 short: renumber when built.
 - YouTube vidIQ limit = 3 uploads per day, reset at midnight Pacific (09:00 Berlin). The 07:41 run starts BEFORE the reset, so
   if publish refuses YouTube: schedule TikTok + IG, then wait (sleep) until 09:01 Berlin and publish the YouTube publicationId.
+- CATCH-UP (22 Dec, 02:36 report): 20+21 Dec runs failed (usage limit), PAU003 never built, nothing scheduled.
+  If nothing is scheduled for TODAY, the morning run builds the next unbuilt plan row for TODAY's 18:00 slot first,
+  then shifts the remaining rows by the missed days (no gaps, no repeats).
 - PAUSE build in cloud: SCRIPTS/threejs_cel/glass.html (template for new pause videos) + render via puppeteer-core with
   /usr/bin/google-chrome (npm i three@0.170.0 puppeteer-core@23 in /home/claude/threetest, sh serve.sh). 600 frames ~1.5 min.
   Post: SCRIPTS/ito_post_pau002.py, audio: SCRIPTS/ito_audio_pau002.py (font sizes must be keys of ito_post_cel.F).

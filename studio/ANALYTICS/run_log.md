@@ -26,3 +26,10 @@
   Note: 20 Dec is Sunday (plan said Saturday) -> no "Full story" line. vidIQ credits: 0 used.
 - 2026-12-19 ~09:05 Berlin: ITO004 YouTube uploaded after the reset: nH6WQ8oGdlA (private, publishAt 20 Dec 18:30 Berlin, cover set).
   All 3 platforms set for 20 Dec. 2 vidIQ YouTube uploads left today.
+- 2026-12-22 02:36 Berlin (cloud evening report for 21 Dec, fired late): delivery check via free vidIQ list.
+  GAP: the 20 Dec + 21 Dec cloud runs did not run (21 Dec morning + evening FAILED: usage limit reached; no 20 Dec commits).
+  So PAU003 loading bar (21 Dec) was never built -> nothing posted 21 Dec; nothing scheduled for 22 Dec or later.
+  Confirmed live: ITO004 TV remote 20 Dec on all 3 (TikTok 7721432923848576295 18:04, IG DhLaouiQDRA 18:15, YT nH6WQ8oGdlA 18:30);
+  PAU002 glass 19 Dec TikTok 7721062565110893863 + IG DhI11jQzAUp completed. No failures/processing to retry.
+  Stats: none (vidIQ stats tools are paid). Milestones: no follower data -> none announced. Comments: not replied (needs PC browser).
+  CATCH-UP for the 22 Dec morning run: build PAU003 loading bar for TODAY 22 Dec 18:00/18:15/18:30, then continue the plan one day later.
