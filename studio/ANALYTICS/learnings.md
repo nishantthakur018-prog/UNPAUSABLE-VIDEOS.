@@ -35,3 +35,13 @@
   chapters as questions; live counters (CODE bits, FLASHES: n, TV: OFF/ON); interactive CTA in caption ("point it at your
   phone camera") to drive comments; loop ending returns to the opening shot.
 - To test once numbers arrive: does a "try this at home" CTA raise comments vs. the plain "comment what to open next"?
+
+## 2026-12-22 — morning run (no numbers, catch-up)
+- Still no stats pulled (vidIQ analytics tools cost 5 credits each; saved). Delivery check (free): ITO004 remote 20 Dec live on all 3,
+  PAU002 glass 19 Dec TikTok + IG completed. 21 Dec had no post (both runs failed on usage limit).
+- PAU003 loading bar (20 s): applied the PAU002 recipe (rule in frame 1, rising-pitch sound that tracks the %, hidden "YOU GOT IT"
+  on the 4 perfect frames) plus a joke payoff: the bar keeps going past 100% and the monitor overloads. Stalls at 24/47/87/99% add
+  tension and fake-out moments. To test: does a "fake-out" build get more replays than a smooth build (glass)?
+- ITO004b microwave (42 s): hook text now sits ABOVE the object and is full size on frame 1 (no pop-in on the first caption);
+  four question chapters; live HUD pills (2.45 GHz, TEMP °C, PLATE: STOPPED/SPINNING). Cover = "HOT FOOD, COLD PLATE?" + "HOW?!".
+- Build note: AAC overshoots ~3.5 dB on this SFX mix; mux with `alimiter=limit=0.6` (got -2.9 dB peak). Use it on every build.

@@ -33,3 +33,13 @@
   PAU002 glass 19 Dec TikTok 7721062565110893863 + IG DhI11jQzAUp completed. No failures/processing to retry.
   Stats: none (vidIQ stats tools are paid). Milestones: no follower data -> none announced. Comments: not replied (needs PC browser).
   CATCH-UP for the 22 Dec morning run: build PAU003 loading bar for TODAY 22 Dec 18:00/18:15/18:30, then continue the plan one day later.
+- 2026-12-22 07:41 Berlin (cloud morning run, CATCH-UP): free delivery check: nothing scheduled for 22 Dec+ -> built two videos.
+  1) PAU003 loading bar (cel Three.js loading.html, 20 s, 600 frames). QC passed: 1080x1920, 30 fps, 20.0 s, no black frames,
+     peak -1.7 dB, perfect frames 361-364 show 100% + hidden "YOU GOT IT". postId 8e66e302-6e97-4f69-96fd-e051c1b207da:
+     TikTok 22 Dec 18:00 + IG 18:15 scheduled; YT g_yFhXkama4 private publishAt 22 Dec 18:30 (cover set).
+  2) ITO004b microwave (cel Three.js microwave.html, 42 s, 1260 frames, render ~3 min with 3 workers). QC passed: 1080x1920,
+     30 fps, 42.0 s, no black frames, peak -2.9 dB (alimiter in mux), 12 stills checked. postId 1dd09bc7-1546-476a-8cf2-de242355585e:
+     TikTok 23 Dec 18:00 + IG 18:15 scheduled; YT 1ajFAkdjl-c private publishAt 23 Dec 18:30 (cover set). 1 vidIQ YT upload left today.
+  Plan: rows after PAU003 shifted +1 day; PAU004 Christmas lights swapped to 24 Dec (Christmas Eve), bowling PAU003b to 26 Dec.
+  Next morning run (23 Dec) builds PAU004 Christmas lights for 24 Dec. vidIQ credits used: 0. No stats/milestones (paid tools).
+  Repo moved to github.com/nishantthakur018-prog/UNPAUSABLE-VIDEOS. (remote URL updated).

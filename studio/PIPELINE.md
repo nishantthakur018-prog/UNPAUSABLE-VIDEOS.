@@ -23,6 +23,10 @@
 - CATCH-UP (22 Dec, 02:36 report): 20+21 Dec runs failed (usage limit), PAU003 never built, nothing scheduled.
   If nothing is scheduled for TODAY, the morning run builds the next unbuilt plan row for TODAY's 18:00 slot first,
   then shifts the remaining rows by the missed days (no gaps, no repeats).
+  -> DONE 22 Dec: PAU003 (22 Dec) + ITO004b (23 Dec) built and scheduled; plan shifted +1 day, Christmas lights on 24 Dec.
+- AUDIO QC: AAC adds ~3 dB to these SFX mixes. Always mux with -af "lowpass=f=16000,alimiter=limit=0.6:attack=1:release=50:level=false".
+- OBJECT build in cloud: SCRIPTS/threejs_cel/microwave.html (latest OBJECT template, 1260 frames) + render_ito004b.mjs (3 workers),
+  ito_post_ito004b.py (render in 2 halves in parallel), ito_audio_ito004b.py. Hook caption goes ABOVE the object at full size on frame 1.
 - PAUSE build in cloud: SCRIPTS/threejs_cel/glass.html (template for new pause videos) + render via puppeteer-core with
   /usr/bin/google-chrome (npm i three@0.170.0 puppeteer-core@23 in /home/claude/threetest, sh serve.sh). 600 frames ~1.5 min.
   Post: SCRIPTS/ito_post_pau002.py, audio: SCRIPTS/ito_audio_pau002.py (font sizes must be keys of ito_post_cel.F).
