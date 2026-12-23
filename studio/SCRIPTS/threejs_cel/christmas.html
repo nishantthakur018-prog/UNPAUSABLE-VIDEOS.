@@ -1,0 +1,122 @@
+<!doctype html><html><head><style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
+<body><script type="module">
+// UNPAUSABLE — PAUSE challenge PAU004: Christmas tree lights, cel-shaded (Three.js, MIT). 30 fps, 600 frames
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const W=540,H=960;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setPixelRatio(2); r.setSize(W,H); document.body.appendChild(r.domElement);
+const S=new THREE.Scene();
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)); const sm=x=>{x=clamp(x);return x*x*(3-2*x);}; const lerp=(a,b,t)=>a+(b-a)*t;
+function K(f,keys){const n=keys.length;if(f<=keys[0][0])return keys[0][1];for(let i=0;i<n-1;i++){if(f<=keys[i+1][0]){const t=(f-keys[i][0])/(keys[i+1][0]-keys[i][0]);return lerp(keys[i][1],keys[i+1][1],sm(t));}}return keys[n-1][1];}
+const hex=h=>new THREE.Vector3((h>>16&255)/255,(h>>8&255)/255,(h&255)/255);
+const LD=new THREE.Vector3(-0.5,0.85,-0.55);
+const VS=`varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`;
+const FS=`varying vec3 vN;varying vec3 vV;uniform vec3 uC;uniform vec3 uL;uniform float uE;uniform float uSpec;uniform vec3 uRim;uniform float uA;
+void main(){vec3 N=normalize(vN);vec3 V=normalize(vV);vec3 L=normalize(mat3(viewMatrix)*uL);
+float d=dot(N,L);float b=d>0.35?1.0:(d>-0.15?0.78:0.58);
+vec3 col=uC*b; if(b<0.9) col=mix(col,col*vec3(0.78,0.66,1.0),0.7);
+if(b>0.99 && d>0.8) col=mix(col,vec3(1.),0.10);
+vec3 H=normalize(L+V);float s=dot(N,H);
+if(uSpec>0.5 && s>0.975) col=mix(col,vec3(1.),0.95);
+float rim=1.-max(dot(N,V),0.); if(uSpec>0.5 && rim>0.74 && d<0.55) col+=uRim*0.55;
+col+=uC*uE; gl_FragColor=vec4(col,uA);}`;
+const OVS=`uniform float uT;void main(){vec4 cp=projectionMatrix*modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);vec2 o=normalize((projectionMatrix*vec4(n,0.)).xy+1e-5);cp.xy+=o*uT*cp.w;gl_Position=cp;}`;
+const OFS=`uniform vec3 uK;void main(){gl_FragColor=vec4(uK,1.);}`;
+const OUT_K=hex(0x120826);
+function mat(c,o={}){return new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{uC:{value:hex(c)},uL:{value:LD},uE:{value:o.e||0},uSpec:{value:o.spec===false?0:1},uRim:{value:hex(o.rim||0x66f0ff)},uA:{value:o.a||1}},transparent:!!o.a,depthWrite:!o.a,side:o.ds?THREE.DoubleSide:THREE.FrontSide});}
+function omat(px=3){return new THREE.ShaderMaterial({vertexShader:OVS,fragmentShader:OFS,side:THREE.BackSide,uniforms:{uT:{value:px*2/H},uK:{value:OUT_K}}});}
+function mk(geo,c,o={},parent=S){const m=new THREE.Mesh(geo,mat(c,o));
+  if(o.outline!==false){m.add(new THREE.Mesh(geo,omat(o.px||3)));}
+  if(o.p)m.position.set(...o.p); if(o.r)m.rotation.set(...o.r); if(o.s)m.scale.set(...o.s); parent.add(m); return m;}
+function glow(c,size,p,parent=S,a=0.9){const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');
+  const gr=g.createRadialGradient(64,64,0,64,64,64);const col=new THREE.Color(c).getStyle();gr.addColorStop(0,col);gr.addColorStop(0.25,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+  const t=new THREE.CanvasTexture(cv);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:a}));
+  sp.scale.set(size,size,1);sp.position.set(...p);parent.add(sp);return sp;}
+const grp=(p,parent=S)=>{const g=new THREE.Group();g.position.set(...p);parent.add(g);return g;};
+function tube(pts,rad,c,o={},parent){const cu=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));return mk(new THREE.TubeGeometry(cu,o.seg||40,rad,8,false),c,{outline:false,spec:false,e:o.e||0,...o},parent);}
+const E=(m,v)=>{m.material.uniforms.uE.value=v;};
+
+{const cv=document.createElement('canvas');cv.width=8;cv.height=256;const g=cv.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#0d0a33');gr.addColorStop(0.6,'#3a1f86');gr.addColorStop(1,'#b2408f');g.fillStyle=gr;g.fillRect(0,0,8,256);
+ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;S.background=t;}
+LD.set(-0.5,0.85,0.6);
+let seed=24;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+// ---- snowy ground + presents
+mk(new THREE.CylinderGeometry(5.2,5.4,0.4,48),0xe6e0ff,{p:[0,-1.75,0],px:3,spec:false});
+[[-1.9,-1.25,1.2,0.75,0xff3a6e,0xffe066],[1.8,-1.3,1.3,0.65,0x35e8ff,0xff5ad0],[-1.0,-1.35,2.1,0.5,0xffe066,0x3dff8a],[1.1,-1.37,2.2,0.45,0xff5ad0,0x35e8ff]].forEach(([x,y,z,s,c,rb])=>{
+ const g=grp([x,y,z]);g.rotation.y=(rnd()-0.5)*0.8;
+ mk(new RoundedBoxGeometry(s,s*0.9,s,3,0.05),c,{px:2.4},g);
+ mk(new THREE.BoxGeometry(s*0.18,s*0.92,s*1.02),rb,{px:1.4,spec:false},g);mk(new THREE.BoxGeometry(s*1.02,s*0.92,s*0.18),rb,{px:1.4,spec:false},g);
+ mk(new THREE.TorusGeometry(s*0.16,s*0.06,8,16),rb,{p:[-s*0.12,s*0.5,0],r:[0,0,0.6],px:1.4},g);mk(new THREE.TorusGeometry(s*0.16,s*0.06,8,16),rb,{p:[s*0.12,s*0.5,0],r:[0,0,-0.6],px:1.4},g);});
+// ---- tree
+const TREE=grp([0,0,0]);
+mk(new THREE.CylinderGeometry(0.3,0.38,0.9,16),0x8a4b2a,{p:[0,-1.2,0],px:2.6,spec:false},TREE);
+const TIERS=[[2.05,2.0,-0.1],[1.65,1.8,1.0],[1.2,1.55,2.0],[0.75,1.25,2.85]]; // r,h,centerY
+TIERS.forEach(([rr,h,y])=>mk(new THREE.ConeGeometry(rr,h,40),0x2fb874,{p:[0,y,0],px:3.2,rim:0x9dffcf},TREE));
+function rad(y){let m=0;TIERS.forEach(([rr,h,cy])=>{const y0=cy-h/2,y1=cy+h/2;if(y>=y0&&y<=y1)m=Math.max(m,rr*(1-(y-y0)/h));});return m;}
+// star
+const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,rr=i%2?0.2:0.48;const x=Math.cos(a)*rr,y=Math.sin(a)*rr;i?sh.lineTo(x,y):sh.moveTo(x,y);}sh.closePath();
+const STARG=new THREE.ExtrudeGeometry(sh,{depth:0.14,bevelEnabled:true,bevelSize:0.04,bevelThickness:0.04,bevelSegments:1});STARG.center();
+const STAR=mk(STARG,0x9c8a3a,{p:[0,3.72,0.05],px:2.6,rim:0xffffff});
+const SGL=glow(0xffe066,3.2,[0,3.72,0.3],S,0);
+// ---- garland of 24 bulbs on the front of the tree (4 swags x 6)
+const CLR=[0xff3a6e,0xffe066,0x35e8ff,0x3dff8a,0xff5ad0,0xff9a3a];
+const B=[];const ROWS=[[-0.55,0.05,1.75],[0.55,1.0,1.35],[1.65,1.95,0.95],[2.6,2.75,0.55]];
+let ci=0;ROWS.forEach(([y0,y1,spread],ri)=>{const pts=[];for(let k=0;k<6;k++){const u=k/5;const a=(u-0.5)*2.3*(ri%2?-1:1);
+ const y=lerp(y0,y1,ri%2?1-u:u)-0.16*Math.sin(Math.PI*u)+0.0;const rr=rad(y)+0.04;const p=[Math.sin(a)*rr,y,Math.cos(a)*rr];pts.push(p);
+ const c=CLR[ci%6];ci++;const m=mk(new THREE.SphereGeometry(0.12,14,10),c,{p:[p[0],p[1]-0.07,p[2]+0.04],s:[1,1.35,1],px:1.6,rim:0xffffff},TREE);
+ mk(new THREE.CylinderGeometry(0.06,0.06,0.09,10),0x2a2340,{p:[p[0],p[1]+0.1,p[2]+0.04],px:1.2,spec:false},TREE);
+ m.userData={c,gl:glow(c,0.9,[p[0],p[1]-0.07,p[2]+0.2],TREE,0),pos:[p[0],p[1]-0.07,p[2]+0.04]};B.push(m);}
+ const ext=pts.map(p=>[p[0],p[1]+0.13,p[2]+0.02]);tube(ext,0.025,0x1f6b44,{seg:60},TREE);});
+// order the bulbs light up in (shuffled, so nobody can guess the last one)
+const ORD=[...Array(24).keys()];for(let i=23;i>0;i--){const j=Math.floor(rnd()*(i+1));[ORD[i],ORD[j]]=[ORD[j],ORD[i]];}
+// ---- sparks (bulbs bursting), firework, confetti, snow
+const SPK=[];for(let i=0;i<72;i++){const b=i%24;const m=mk(new THREE.BoxGeometry(0.07,0.07,0.07),CLR[i%6],{px:1.2,e:0.8},S);m.visible=false;
+ m.userData={b,vx:(rnd()-0.5)*4,vy:rnd()*3.5,vz:1+rnd()*3,d:rnd()*0.1,rs:rnd()*9};SPK.push(m);}
+const FW=[];for(let i=0;i<60;i++){const a=i/60*Math.PI*2,e=(rnd()-0.5)*1.4;const m=mk(new THREE.BoxGeometry(0.12,0.12,0.12),[0xffe066,0xff5ad0,0x35e8ff,0xffffff][i%4],{px:1.4,e:0.9},S);m.visible=false;
+ m.userData={vx:Math.cos(a)*Math.cos(e)*4.2,vy:Math.sin(a)*Math.cos(e)*4.2,vz:Math.sin(e)*3,rs:rnd()*8};FW.push(m);}
+const FWG=glow(0xffe066,6,[0,8,0.5],S,0);
+const CF=[];for(let i=0;i<70;i++){const m=mk(new THREE.BoxGeometry(0.1,0.16,0.02),[0xff3a6e,0xffe066,0x35e8ff,0xffffff][i%4],{px:1.5},S);m.userData={x:(rnd()-0.5)*6,z:rnd()*2.5,sp:1.4+rnd()*1.6,ph:rnd()*6,off:rnd()*3};CF.push(m);m.visible=false;}
+const SN=[];for(let i=0;i<60;i++){const s=0.05+rnd()*0.06;const m=mk(new THREE.BoxGeometry(s,s,s),0xffffff,{outline:false,spec:false,e:0.3},S);m.userData={x:(rnd()-0.5)*9,z:-2+rnd()*5,sp:0.5+rnd()*0.6,off:rnd()*12,ph:rnd()*6};SN.push(m);}
+const cam=new THREE.PerspectiveCamera(40,W/H,0.1,80);
+const POP=373;
+// number of lit bulbs: stalls + fake-outs (a bulb flickers OFF again) to make the 24th unpredictable
+const NK=[[0,2],[60,4],[118,10],[142,10],[176,15],[200,15],[204,14],[240,19],[266,22],[284,22],[290,21],[318,23],[352,23],[361,24]];
+function count(f){if(f>=361&&f<=364)return 24; if(f>364)return 24; return Math.min(23,Math.floor(K(f,NK)+1e-6));}
+window.setFrame=function(f){
+  const n=count(f), done=f>=361&&f<=364;
+  const over=f>=365&&f<POP; // overload: bulbs flash wildly
+  B.forEach((m,i)=>{const rank=ORD.indexOf(i);let on=rank<n;
+    if(over)on=((f*7+i*13)%5)<3; if(f>=POP)on=f>=440&&((f+i*5)%40)<32;
+    const u=m.userData;m.visible=f<POP||f>=440;
+    m.material.uniforms.uC.value=on?hex(u.c):hex(u.c).multiplyScalar(0.28);
+    m.material.uniforms.uE.value=on?(done?0.45:0.3+0.05*Math.sin(f*0.4+i)):0;
+    u.gl.material.opacity=on?(done?0.6:(over?0.7:0.42)):0; u.gl.scale.setScalar(over?0.95:(done?0.75:0.6));});
+  // star: dim until the perfect moment, flickers in overload, then launches like a rocket
+  const starOn=done||(over&&f%2===0);
+  STAR.material.uniforms.uC.value=hex(starOn?0xffe066:0x9c8a3a);STAR.material.uniforms.uE.value=starOn?0.9:0;
+  SGL.material.opacity=done?1:(over?(f%2?0.4:1):0); SGL.scale.setScalar(done?3.4:4.2);
+  if(f<POP){STAR.position.set(over?0.04*Math.sin(f*3):0,3.72,0.05);STAR.rotation.set(0,over?f*0.5:Math.sin(f*0.05)*0.15,0);}
+  else{const t=(f-POP)/30;STAR.position.set(0,3.72+7*t*t+1.5*t,0.05);STAR.rotation.set(0,t*20,t*2);}
+  const SX=f>=POP&&f<POP+22; STAR.visible=f<POP+22; SGL.position.copy(STAR.position).z+=0.25; if(f>=POP)SGL.material.opacity=STAR.visible?0.9:0;
+  // firework where the star explodes
+  const fw0=POP+22;const ft=(f-fw0)/30;const fx=STAR.position.x,fy=3.72+7*(22/30)**2+1.5*22/30;
+  FW.forEach(m=>{const u=m.userData;m.visible=f>=fw0&&ft<1.8;if(m.visible){m.position.set(u.vx*ft,fy+u.vy*ft-1.6*ft*ft,0.5+u.vz*ft);m.rotation.set(ft*u.rs,ft*u.rs,0);const s=Math.max(0.05,1-ft/1.8);m.scale.setScalar(s);}});
+  FWG.position.set(0,fy,0.4);FWG.material.opacity=f>=fw0&&f<fw0+14?(1-(f-fw0)/14):0;
+  SPK.forEach(m=>{const u=m.userData;const t=(f-POP)/30-u.d;m.visible=f>=POP&&t>0&&t<1.6;if(m.visible){const p=B[u.b].userData.pos;m.position.set(p[0]+u.vx*t,p[1]+u.vy*t-5*t*t,p[2]+u.vz*t);m.rotation.set(t*u.rs,t*u.rs*0.7,t*3);}});
+  CF.forEach(m=>{m.visible=f>=fw0+6;if(m.visible){const u=m.userData,tt=(f-fw0-6)/30+u.off;const y=7.5-((tt*u.sp)%10);m.position.set(u.x+0.3*Math.sin(tt*3+u.ph),y,u.z);m.rotation.set(tt*4+u.ph,tt*3,tt*2);}});
+  SN.forEach(m=>{const u=m.userData;const tt=f/30+u.off;const y=8-((tt*u.sp)%10.5);m.position.set(u.x+0.25*Math.sin(tt*1.5+u.ph),y,u.z);});
+  TREE.rotation.y=f>=POP&&f<POP+18?0.06*Math.exp(-(f-POP)/5)*Math.sin(f*3):0;
+  const tight=n/24;
+  const shk=(f<POP?0.03*Math.pow(tight,6)+(over?0.04:0):0)+(f>=POP&&f<POP+20?0.18*Math.exp(-(f-POP)/4):0);
+  const sx=shk*Math.sin(f*7.3),sy=shk*Math.cos(f*9.1);
+  const lift=f>=POP?K(f,[[POP,0],[POP+26,3.6],[POP+80,3.6]]):0;
+  cam.position.set(sx,lerp(1.5,1.4,clamp(f/360))+sy+lift*0.6,lerp(15.2,13.6,clamp(f/360))+lift*1.2);cam.lookAt(0,1.15+lift,0);
+  cam.fov=40*(done?0.985:1);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+  r.render(S,cam);
+  const pj=v=>{const q=new THREE.Vector3(...v);q.project(cam);return [Math.round((q.x*0.5+0.5)*W*2),Math.round((1-(q.y*0.5+0.5))*H*2)];};
+  return {p:n,an:{cnt:pj([0,-2.55,1.5]),star:pj([0,3.72,0.05]),lab:pj([0,-3.25,1.5])}};
+};
+window.ready=true;
+</script></body></html>
