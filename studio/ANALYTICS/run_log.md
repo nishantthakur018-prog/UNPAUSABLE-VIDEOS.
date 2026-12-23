@@ -56,3 +56,12 @@
   postId 66370a71-95ed-4001-b872-aac00fddd5d4: TikTok 24 Dec 18:00 + IG 18:15 scheduled; YT -ns7YdBxYag private publishAt 24 Dec 18:30 (cover set).
   vidIQ credits used: 0. No stats/milestones (paid tools). Next morning run (24 Dec, Thursday) builds ITO006 USB-C for 25 Dec
   + LF002 long-form (longform_plan says 2026-12-27 17:00, a Sunday; pipeline rule = Saturday 26 Dec, check).
+- 2026-12-23 21:11 Berlin (cloud evening report): free delivery check via vidiq_social_post_status/list.
+  ITO004b microwave: YT 1ajFAkdjl-c completed (publishAt 18:30). TikTok 9a539e0a + IG 4ed19b4c were CANCELLED at 13:01 Berlin
+  (attempts 0, never sent), not failed: same minute another post (012463ba "why feet smell like cheese", @brainquake3d series)
+  was rescheduled and went LIVE at 18:00 on the UNPAUSABLE TikTok 7722547250013965601 + IG DhTIJa3NvdQ (+ YT Ehx23tNlWBk, FB reel).
+  Looks like a manual change outside this pipeline -> NOT reposted (no retry on a deliberate cancel, avoids 2 posts today);
+  asked Nishant; raw MP4 + captions sent so he can post microwave by hand, or next run posts it if he says so.
+  Tomorrow PAU004 Christmas lights: TikTok 24 Dec 18:00 + IG 18:15 scheduled, YT -ns7YdBxYag publishAt 18:30 -> all set.
+  Stats/followers: none (vidIQ stats tools are paid; never call paid tools) -> milestones unchanged. Comments: not replied (needs PC browser).
+  vidIQ credits used: 0.
