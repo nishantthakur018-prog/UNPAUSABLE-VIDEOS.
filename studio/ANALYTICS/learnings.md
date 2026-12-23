@@ -45,3 +45,11 @@
 - ITO004b microwave (42 s): hook text now sits ABOVE the object and is full size on frame 1 (no pop-in on the first caption);
   four question chapters; live HUD pills (2.45 GHz, TEMP °C, PLATE: STOPPED/SPINNING). Cover = "HOT FOOD, COLD PLATE?" + "HOW?!".
 - Build note: AAC overshoots ~3.5 dB on this SFX mix; mux with `alimiter=limit=0.6` (got -2.9 dB peak). Use it on every build.
+
+## 2026-12-23 — morning run (no numbers)
+- No stats pulled (vidIQ analytics tools cost 5 credits; saved). Free delivery check: ITO004b microwave YT 1ajFAkdjl-c uploaded,
+  TikTok 18:00 + IG 18:15 still scheduled for today.
+- PAU004 Christmas lights (20 s): same PAUSE recipe (rule in frame 1 with lights already on, bell blip per bulb whose pitch rises
+  with the count, hidden "YOU GOT IT" by the star on the 4 perfect frames 361-364). New: a counter (n/24) instead of %, bulbs light
+  in random order with 2 fake-outs (a bulb goes OFF again at 204 and 290), star only lights at 24/24, overload blink, then the star
+  launches as a firework + "MERRY CHRISTMAS!" and the tree relights for a warm ending. Seasonal topic: compare against PAU002/003.

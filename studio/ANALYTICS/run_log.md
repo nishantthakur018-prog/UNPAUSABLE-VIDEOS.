@@ -50,3 +50,9 @@
   Stats/followers: none pulled (every vidIQ stats tool is paid, rule = never call paid tools) -> milestones unchanged (nothing announced).
   Comments: not replied (needs PC browser / YouTube Studio; vidIQ comment tools are paid; no PC this run).
   Next morning run (23 Dec) builds PAU004 Christmas lights for 24 Dec.
+- 2026-12-23 07:41 Berlin (cloud morning run): free delivery check: ITO004b microwave set for today (YT 1ajFAkdjl-c done,
+  TikTok 18:00 + IG 18:15 scheduled). Built PAU004 Christmas lights (cel Three.js christmas.html, 20 s, 600 frames, 3 workers).
+  QC passed: 1080x1920, 30 fps, 20.0 s, no black frames, peak -2.2 dB, 6 stills checked (counter, 24/24 + YOU GOT IT, flash, end card).
+  postId 66370a71-95ed-4001-b872-aac00fddd5d4: TikTok 24 Dec 18:00 + IG 18:15 scheduled; YT -ns7YdBxYag private publishAt 24 Dec 18:30 (cover set).
+  vidIQ credits used: 0. No stats/milestones (paid tools). Next morning run (24 Dec, Thursday) builds ITO006 USB-C for 25 Dec
+  + LF002 long-form (longform_plan says 2026-12-27 17:00, a Sunday; pipeline rule = Saturday 26 Dec, check).
