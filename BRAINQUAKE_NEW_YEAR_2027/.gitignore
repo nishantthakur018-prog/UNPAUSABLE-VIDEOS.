@@ -1,2 +1,5 @@
 __pycache__/
 renders/scene_renders/*.mkv
+pc_render/pc_frames/
+pc_render/test_frames/
+pc_render/speed_result.txt
