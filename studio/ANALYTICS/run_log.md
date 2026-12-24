@@ -71,3 +71,10 @@
   BRAINQUAKE drafts (Jupiter 25 Dec, asteroid 26, ghost ship 27, illusion 28, false memory 29, tickle 30) already hold the 18:00 slots.
   Pipeline put ON HOLD (see top of PIPELINE.md). Asked Nishant to confirm and to turn off/update the two UNPAUSABLE scheduled tasks.
   Note: those BRAINQUAKE posts are still status "draft" in vidIQ (not scheduled) -> they won't go out unless published. vidIQ credits used: 0.
+- 2026-12-24 21:11 Berlin (cloud evening report): free delivery check via vidiq_social_post_status/list.
+  PAU004 Christmas lights LIVE on all 3: TikTok 7722917658764660007 (completed 18:05), IG DhVt4npBUFV (completed 18:17, 2 attempts),
+  YT -ns7YdBxYag (publishAt 18:30). No failures, nothing stuck "processing" -> no retries.
+  Tomorrow (25 Dec): BRAINQUAKE "jump into Jupiter" now SCHEDULED (not draft any more): TikTok + IG + FB 18:00, YT 4RcLT-lUkmY uploaded.
+  26 Dec asteroid-ocean also scheduled 18:00 (YT 8cpAPMT7CaU uploaded). Deep-ocean long-form YT fM6RS7WuS_g uploaded.
+  Pipeline still ON HOLD (BRAINQUAKE switch) -> nothing built. Stats/followers: none (vidIQ stats tools are paid) -> milestones unchanged.
+  Comments: not replied (vidIQ comment tools are paid; no PC). vidIQ credits used: 0.
