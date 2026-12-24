@@ -223,7 +223,7 @@ pip=mat('pipe',(.30,.25,.21),.38,.9,noise_c=(7,(.10,.045,.022),(.42,.40,.38)),bu
 def E1o(o):o.parent=E1;OUT.add(o.name);return o
 for q in range(8):
     z=BITZ+.27+.8*q
-    if z+.4<-2.6:E1o(cyl((XH,Yh,z+.4),.046,.80,pip,n=28,smooth=False));E1o(cyl((XH,Yh,z+.06),.060,.13,pip,n=28))
+    if z+.4<-2.6:tp=z+1.2>=-2.6;E1o(cyl((XH,Yh+(.15 if tp else 0),z+.4),.046,.84,pip,(-.38 if tp else 0,0,0),n=28,smooth=False));E1o(cyl((XH,Yh,z+.06),.060,.13,pip,n=28))
 E1o(cyl((XH,Yh,BITZ+.20),.066,.13,pip,n=28,r2=.060));E1o(cyl((XH,Yh,BITZ+.10),.104,.10,bitm,n=28,r2=.075))
 for a in(0,2*pi/3,4*pi/3):
     cx,cy=XH+.045*sin(a),Yh-.045*cos(a);E1o(cyl((cx,cy,BITZ+.015),.030,.10,bitm,(0,0,0),n=20,r2=.058))
@@ -334,7 +334,7 @@ def setf(f):
     for x,(l,o) in zip((-.55,.55),SP):l.energy=150*k;l.shadow_soft_size=.03;o.location=(x,.02,2.62);o.rotation_euler=(.42,0,-x*.55)
     sun.energy=0;world((0,.0003,.0008),(.0004,.003,.0045),(0,.0006,.0012),0,.05,f)
     for e,a,b in((E1,0,224),(E2,224,318),(E3,318,900)):
-        for o in e.children:o.hide_render=not(a<=f<b and -7<e.matrix_world.translation.z+o.location.z<3.5)
+        for o in e.children:o.hide_render=not(a<=f<b and -7<e.matrix_world.translation.z+o.location.z<6.2)
     for o in HP:o.hide_render=f>=404
     panel(f)
     # camera
