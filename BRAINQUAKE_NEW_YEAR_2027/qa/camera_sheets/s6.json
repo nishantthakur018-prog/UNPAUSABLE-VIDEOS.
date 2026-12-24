@@ -92,17 +92,17 @@
  {
   "frame": 465,
   "position": [
-   -1.35,
-   -2.75,
+   -1.42,
+   -2.7,
    1.08
   ],
   "rotation_deg": [
    88.3,
-   0.0,
-   -3.1
+   -0.0,
+   -3.0
   ],
   "lens_mm": 38.0,
-  "focus_m": 2.78,
+  "focus_m": 2.73,
   "fstop": 4.5,
   "easing": "monotone cubic, eased ends",
   "purpose": "end on the empty chair, lit and waiting for the viewer"
