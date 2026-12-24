@@ -16,3 +16,10 @@ Titanic about 3,800 m (NOAA), Challenger Deep about 10,935 m and over 1,000 time
 6,371 km is Earth's mean radius (general knowledge, not looked up).
 
 Rendered in Blender 5.3 (Cycles): `python p1.py <frames dir> 0:640`, then `post.py`, then `audio.py`.
+
+## Part 2 facts
+Deepest hole ever dug: Kola borehole, 12,262 m, 23 cm wide (Wikipedia, Scientific American).
+Diamonds form from about 150 km down (GIA, Harte 2010). The mantle is almost entirely solid; upper mantle rock
+(peridotite) is green from olivine (Smithsonian, Wikipedia). The core begins at about 2,890 km (EBSCO, Wikipedia).
+Ending: the elevator stops at the edge of the core and a hand pushes out through the steel wall from inside.
+Rendered with `p2.py`, `post2.py`, `audio2.py`.
