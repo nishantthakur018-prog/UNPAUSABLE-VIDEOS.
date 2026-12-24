@@ -10,7 +10,7 @@ cl=lambda x:max(0.,min(1.,x)); out3=lambda u:1-(1-cl(u))**3; out5=lambda u:1-(1-
 # ---- the script: every line of the film.  t0 = starts to appear, t1 = starts to leave (seconds)
 # rows: (text, size, font, colour).  '|accent|' marks a coloured word
 L=[]
-def line(t0,t1,y,rows,inn,out='fade',din=.8,dout=.45,track=(0,0),scale=(1,1),scrim=.42,lead=1.06,sfx='',stag=.035,shade=0): L.append(dict(t0=t0,t1=t1,y=y,rows=rows,inn=inn,out=out,din=din,dout=dout,track=track,scale=scale,scrim=scrim,lead=lead,sfx=sfx,stag=stag,shade=shade))
+def line(t0,t1,y,rows,inn,out='fade',din=.8,dout=.45,track=(0,0),scale=(1,1),scrim=.42,lead=1.10,sfx='',stag=.035,shade=0): L.append(dict(t0=t0,t1=t1,y=y,rows=rows,inn=inn,out=out,din=din,dout=dout,track=track,scale=scale,scrim=scrim,lead=lead,sfx=sfx,stag=stag,shade=shade))
 T='title'
 line(.70,2.30,390,[('ANOTHER',150,T,'ice'),('YEAR.',150,T,'ice')],'chars','slide',din=.9,track=(2,16),scale=(1,1.03),sfx='sub impact 0.70')
 line(2.70,4.55,390,[('ANOTHER',150,T,'ice'),('CHANCE.',150,T,'cyan')],'persp','light',din=1.0,track=(2,14),scale=(1,1.03),sfx='whoosh 2.45')
@@ -21,9 +21,9 @@ line(15.45,18.00,560,[('8,760',338,T,'amber'),('HOURS.',128,T,'ice')],'persp','s
 line(19.20,21.30,300,[('THAT’S ALL YOU GET',84,T,'ice'),('IN A YEAR.',84,T,'ice')],'mask',din=.8,scrim=.5)
 line(21.70,24.50,330,[('TIME WILL PASS',116,T,'ice'),('EITHER WAY.',116,T,'ice')],'words',din=.8,stag=.17,track=(0,5),scrim=.5)
 S=('body',47)
-line(29.55,31.45,0,[('YOUR HEALTH. YOUR ENERGY.',47,'body','ice')],'words',din=.6,stag=.22,scrim=.3)
-line(32.60,34.40,0,[('YOUR SKILLS. YOUR FREEDOM.',47,'body','ice')],'words',din=.6,stag=.22,scrim=.3)
-line(35.60,37.40,0,[('YOUR KNOWLEDGE. YOUR DISCIPLINE.',47,'body','ice')],'words',din=.6,stag=.22,scrim=.3)
+line(29.55,31.45,0,[('YOUR HEALTH.',54,'body','ice'),('YOUR ENERGY.',54,'body','ice')],'words',din=.6,stag=.22,scrim=.3)
+line(32.60,34.40,0,[('YOUR SKILLS.',54,'body','ice'),('YOUR FREEDOM.',54,'body','ice')],'words',din=.6,stag=.22,scrim=.3)
+line(35.60,37.40,0,[('YOUR KNOWLEDGE.',54,'body','ice'),('YOUR DISCIPLINE.',54,'body','ice')],'words',din=.6,stag=.22,scrim=.3)
 line(40.90,43.05,420,[('YOU DON’T HAVE',104,T,'ice'),('TO CHANGE',104,T,'ice'),('EVERYTHING.',104,T,'ice')],'mask','fade',din=.9,dout=.5)
 line(43.55,45.35,420,[('JUST START',136,T,'ice'),('SOMEWHERE.',136,T,'ice')],'chars',din=.8,track=(0,6))
 line(45.80,47.00,420,[('ONE',104,T,'ice'),('WORKOUT.',172,T,'amber')],'scale','up',din=.45,dout=.28,scale=(.94,1.02),sfx='impact 45.8')
@@ -31,7 +31,7 @@ line(47.25,48.75,420,[('ONE',104,T,'ice'),('NEW SKILL.',164,T,'cyan')],'mask','u
 line(49.00,51.00,420,[('ONE BETTER',104,T,'ice'),('DECISION.',172,T,'violet')],'scale','fade',din=.5,dout=.4,scale=(.94,1.02),sfx='impact 49.0')
 line(51.45,54.60,400,[('SMALL ACTIONS.',116,T,'ice'),('REPEATED DAILY.',116,T,'ice')],'words','fade',din=.8,stag=.42,track=(0,3),scrim=.5)
 line(55.80,57.55,745,[('ONE YEAR',118,T,'ice'),('FROM NOW…',118,T,'ice')],'mask',din=.8)
-line(58.10,61.85,545,[('WHO WILL',186,T,'ice'),('YOU BE?',186,T,'ice')],'scale','fade',din=1.4,dout=.55,scale=(.88,1.05),sfx='climax impact 57.5')
+line(58.10,61.85,592,[('WHO WILL',186,T,'ice'),('YOU BE?',186,T,'ice')],'scale','fade',din=1.4,dout=.55,scale=(.88,1.05),sfx='climax impact 57.5')
 line(62.35,64.15,545,[('MAKE ONE',148,T,'ice'),('PROMISE.',148,T,'amber')],'words',din=.7,stag=.16)
 line(64.55,65.95,545,[('KEEP IT.',196,T,'ice')],'persp','light',din=.7,dout=.6)
 line(66.45,69.75,500,[('WHAT IS YOUR',116,T,'ice'),('|ONE GOAL|',176,T,'amber'),('FOR 2027?',150,T,'ice')],'mask','fade',din=.9,dout=.4,lead=1.02)
@@ -39,7 +39,7 @@ line(67.45,69.75,815,[('WRITE IT BELOW.',72,T,'cyan')],'chars','fade',din=.6,dou
 line(71.15,99,1085,[('QUESTION WHAT YOU THINK YOU KNOW.',43,'body','ice')],'words',din=.7,stag=.07,scrim=0)
 DOOR_Y=os.environ.get('DOOR_Y'); 
 for q in L:
-    if q['y']==0: q['y']=float(DOOR_Y or 546)
+    if not q['y']: q['y']=float(DOOR_Y or 530)
 
 def layout(l):
     """glyph list per row at rest: char, x advance, word index, colour"""

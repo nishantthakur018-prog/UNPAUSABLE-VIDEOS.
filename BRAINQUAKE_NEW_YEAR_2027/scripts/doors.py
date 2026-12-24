@@ -33,8 +33,8 @@ for i,x in enumerate(X):
     bake(L1.data,'energy',lambda f,g=g:215*g(f),R,step=2); bake(L2.data,'energy',lambda f,g=g:48*g(f),R,step=2)
     # threshold glow line before the door opens
     em=emis('threshold%d'%i,c,0); box('gap',(W-.12,.02,.012),(x,T-.10,.012),em,0); bake_input(em,'E',1,lambda f,o=OPEN[i]:16*min(1,max(0,(f-20)/50)),R)
-    tm=emis('label%d'%i,ICE,0); lab=text3d(['BODY','MONEY','MIND'][i],.36,(x,-.05,2.76),tm,extrude=.018); fo=curve({0:0,OPEN[i][0]-12:0,OPEN[i][0]+16:1}); dim=lambda f,o=OPEN[i],fo=fo:1.25*fo(f)*(1-.55*min(1,max(0,(f-o[1]-40)/30))+.55*min(1,max(0,(f-370)/30)))
-    bake_input(tm,'E',1,dim,R); lw=light('AREA','labelwash%d'%i,(x,-.35,2.76),0,ICE,(1.0,.2),(x,0,2.76)); bake(lw.data,'energy',lambda f,d=dim:3.2*d(f),R,step=2)
+    tm=emis('label%d'%i,ICE,0); lab=text3d(['BODY','MONEY','MIND'][i],.36,(x,-.05,2.99),tm,extrude=.018); fo=curve({0:0,OPEN[i][0]-12:0,OPEN[i][0]+16:1}); dim=lambda f,o=OPEN[i],fo=fo:1.25*fo(f)*(1-.55*min(1,max(0,(f-o[1]-40)/30))+.55*min(1,max(0,(f-370)/30)))
+    bake_input(tm,'E',1,dim,R); lw=light('AREA','labelwash%d'%i,(x,-.35,2.99),0,ICE,(1.0,.2),(x,0,2.99)); bake(lw.data,'energy',lambda f,d=dim:3.2*d(f),R,step=2)
     bake(lab.data,'space_character',lambda f,o=OPEN[i]:1.25-.2*(1-(1-min(1,max(0,(f-o[0]+12)/55)))**3),R)
 # BODY: bag, kettlebells, barbell, bench
 x=X[0]; y=2.35
