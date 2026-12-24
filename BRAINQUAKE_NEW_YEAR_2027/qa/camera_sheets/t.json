@@ -1,0 +1,20 @@
+[
+ {
+  "frame": 0,
+  "position": [
+   0.0,
+   -5.0,
+   1.4
+  ],
+  "rotation_deg": [
+   84.3,
+   -0.0,
+   0.0
+  ],
+  "lens_mm": 45.0,
+  "focus_m": 5.02,
+  "fstop": 20.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": ""
+ }
+]
