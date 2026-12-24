@@ -1,5 +1,13 @@
 # INSIDE THE OBJECT — automated daily pipeline (read this at the start of every run)
 
+## ⛔ ON HOLD (24 Dec 2026 morning run) — read first
+- Nishant said on 23 Dec (afternoon, in another chat): channel is now BRAINQUAKE, ONE 3D story video a day at 18:00 Berlin,
+  "only the 3D videos from now on, mechanics/game videos dropped except the Christmas challenge" (PAU004, 24 Dec).
+  Long-form moved to Sundays (deep hidden secrets), replacing the Saturday LF slot.
+- BRAINQUAKE drafts already hold the 18:00 slots on the same TikTok/IG accounts for 25–30 Dec.
+- So: do NOT build or schedule new OBJECT/PAUSE/LF videos from plan_30d.csv / longform_plan.csv. A run may only do free
+  delivery checks and log. Resume only if Nishant explicitly says this pipeline continues.
+
 ## CLOUD MODE (from 18 Dec 2026 — Nishant: "run even when my PC is off")
 - Runs come from TWO recurring cloud scheduled tasks (no PC needed): "UNPAUSABLE morning run" 07:41 Berlin and
   "UNPAUSABLE evening report" 21:11 Berlin. Each starts a FRESH cloud session with an empty workspace.

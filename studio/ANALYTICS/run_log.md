@@ -65,3 +65,9 @@
   Tomorrow PAU004 Christmas lights: TikTok 24 Dec 18:00 + IG 18:15 scheduled, YT -ns7YdBxYag publishAt 18:30 -> all set.
   Stats/followers: none (vidIQ stats tools are paid; never call paid tools) -> milestones unchanged. Comments: not replied (needs PC browser).
   vidIQ credits used: 0.
+- 2026-12-24 07:41 Berlin (cloud morning run): free delivery check. PAU004 Christmas lights: YT -ns7YdBxYag uploaded (publishAt 18:30),
+  TikTok 18:00 + IG 18:15 still scheduled -> today's post is set. NOT built: ITO006 USB-C (25 Dec) and LF002. Reason: Nishant said on
+  23 Dec the channel is BRAINQUAKE now, one 3D story video a day at 18:00, mechanics/game videos dropped except the Christmas challenge;
+  BRAINQUAKE drafts (Jupiter 25 Dec, asteroid 26, ghost ship 27, illusion 28, false memory 29, tickle 30) already hold the 18:00 slots.
+  Pipeline put ON HOLD (see top of PIPELINE.md). Asked Nishant to confirm and to turn off/update the two UNPAUSABLE scheduled tasks.
+  Note: those BRAINQUAKE posts are still status "draft" in vidIQ (not scheduled) -> they won't go out unless published. vidIQ credits used: 0.
