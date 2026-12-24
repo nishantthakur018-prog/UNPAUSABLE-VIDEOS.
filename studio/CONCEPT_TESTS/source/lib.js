@@ -13,16 +13,16 @@ export function K(f,k){if(f<=k[0][0])return k[0][1];for(let i=0;i<k.length-1;i++
 export function KL(f,k){if(f<=k[0][0])return k[0][1];for(let i=0;i<k.length-1;i++)if(f<=k[i+1][0])return lerp(k[i][1],k[i+1][1],(f-k[i][0])/(k[i+1][0]-k[i][0]));return k[k.length-1][1];}
 let sd=7; export const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
 export const hex=h=>new THREE.Vector3((h>>16&255)/255,(h>>8&255)/255,(h&255)/255);
-export const G={L:{value:new THREE.Vector3(-.5,.85,.55)},T:{value:new THREE.Vector3(1,1,1)},F:{value:hex(0x1a1040)},D:{value:0}};
-const VS=`varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`;
-const FS=`varying vec3 vN,vV;uniform vec3 uC,uL,uT,uF,uRim;uniform float uE,uS,uA,uD;
+export const G={L:{value:new THREE.Vector3(-.5,.85,.55)},T:{value:new THREE.Vector3(1,1,1)},F:{value:hex(0x1a1040)},D:{value:0},WC:{value:new THREE.Vector3()},WR:{value:-9}};
+const VS=`varying vec3 vN,vV,vW;void main(){vW=(modelMatrix*vec4(position,1.)).xyz;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`;
+const FS=`varying vec3 vN,vV,vW;uniform vec3 uWC;uniform float uWR;uniform vec3 uC,uL,uT,uF,uRim;uniform float uE,uS,uA,uD;
 void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 V=normalize(vV),L=normalize(mat3(viewMatrix)*uL);
 float d=dot(N,L);float b=mix(.52,.78,smoothstep(-.17,-.13,d));b=mix(b,1.,smoothstep(.33,.37,d));
 vec3 c=uC*b;c=mix(c,c*vec3(.72,.66,1.05),(1.-b)*1.4);float s=dot(N,normalize(L+V));
 c=mix(c,vec3(1.),uS*.9*smoothstep(.972,.98,s));float rim=1.-max(dot(N,V),0.);c+=uRim*uS*.45*smoothstep(.70,.76,rim)*step(d,.55);
-c=c*uT+uC*uE;c=mix(uF,c,exp(-uD*length(vV)));gl_FragColor=vec4(c,uA);}`;
+c=c*uT+uC*uE;if(uWR>0.){float w=uWR-distance(vW,uWC);c=mix(c,vec3(.75,1.,1.),smoothstep(-.012,0.,w)*(1.-smoothstep(.02,.034,w)));for(int i=1;i<5;i++){float q=abs(w-.085*float(i));c=mix(c,vec3(.45,.85,1.),(1.-smoothstep(.006,.016,q))*(.62-.12*float(i)));}c+=vec3(.10,.16,.30)*smoothstep(0.,.02,w)*(1.-smoothstep(.02,.5,w));}c=mix(uF,c,exp(-uD*length(vV)));gl_FragColor=vec4(c,uA);}`;
 const OV=`uniform float uP;void main(){vec4 cp=projectionMatrix*modelViewMatrix*vec4(position,1.);vec3 n=normalMatrix*normal;vec2 o=normalize((projectionMatrix*vec4(n,0.)).xy+1e-5);cp.xy+=o*uP*cp.w*vec2(1.78,1.);gl_Position=cp;}`;
-export function mat(c,o={}){return new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,side:o.ds?2:0,transparent:o.a!==undefined,depthWrite:o.a===undefined,uniforms:{uC:{value:hex(c)},uE:{value:o.e||0},uS:{value:o.spec===false?0:1},uRim:{value:hex(o.rim||0x66c8ff)},uA:{value:o.a??1},uL:G.L,uT:G.T,uF:G.F,uD:G.D}});}
+export function mat(c,o={}){return new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,side:o.ds?2:0,transparent:o.a!==undefined,depthWrite:o.a===undefined,uniforms:{uC:{value:hex(c)},uE:{value:o.e||0},uS:{value:o.spec===false?0:1},uRim:{value:hex(o.rim||0x66c8ff)},uA:{value:o.a??1},uL:G.L,uT:G.T,uF:G.F,uD:G.D,uWC:G.WC,uWR:G.WR}});}
 export function mk(geo,c,o={},parent){const m=new THREE.Mesh(geo,mat(c,o));if(o.outline!==false){const om=new THREE.ShaderMaterial({vertexShader:OV,fragmentShader:'void main(){gl_FragColor=vec4(.06,.03,.13,1.);}',side:1,uniforms:{uP:{value:(o.px||3)*2/H}}});m.ol=new THREE.Mesh(geo,om);m.add(m.ol);}
  if(o.p)m.position.set(...o.p);if(o.r)m.rotation.set(...o.r);if(o.s)Array.isArray(o.s)?m.scale.set(...o.s):m.scale.setScalar(o.s);parent.add(m);return m;}
 export const box=(x,y,z)=>new THREE.BoxGeometry(x,y,z), sph=(q,a=32,b=24)=>new THREE.SphereGeometry(q,a,b), cyl=(a,b,h,n=28,o=false)=>new THREE.CylinderGeometry(a,b,h,n,1,o);
