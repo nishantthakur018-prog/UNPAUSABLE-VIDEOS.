@@ -81,10 +81,10 @@ Small sample: treat these as working rules to test, not proof.
 - One reason to follow: a named series and a real next part.
 - Change ONE thing per test (hook, length, topic or ending) and write down which.
 
-## Watch-outs
-- Episodes 2-4 run 75, 92 and 128 s, against rule 1. After Ep 1 and Ep 2 have 24 h of numbers (check 30 Dec), if both hold under 35%
-  on Instagram, cut a version of at most 35 s of any still-unposted long episode (for Ep 5 use publish/ep005_short.mp4 on branch
-  brainquake-brand) and swap it into the scheduled TikTok/IG/FB posts, same date and caption. Report the swap.
+## Finished videos stay as they are (Nishant, 25 Dec)
+"Don't cut the videos or anything, keep them as they are, don't change them." Never cut, shorten, re-edit or swap a finished video,
+whatever the numbers say. Post the full version on every platform (Ep 5 = publish/ep005.mp4, 2:23, not the 30 s cut).
+Lessons from the numbers go into NEW videos only.
 
 ## Learning loop
 - Daily: vidiq_daily_credits_claim (free, 20 a day). Spend at most 15 a day: Instagram post analytics (5), TikTok (5), YouTube
