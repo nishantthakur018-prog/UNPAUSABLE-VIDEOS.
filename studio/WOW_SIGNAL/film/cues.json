@@ -1,0 +1,1312 @@
+{
+"dur": 820.19,
+"chapters": {
+"1": 0,
+"2": 72.31733333333332,
+"3": 187.82358333333332,
+"4": 275.16658333333334,
+"5": 376.6330416666666,
+"6": 456.01783333333333,
+"7": 525.9009583333334,
+"8": 639.0615833333336,
+"9": 740.3726666666669
+},
+"cues": [
+{
+"id": "imagine",
+"ch": "1",
+"t": 6.0,
+"d": 3.165,
+"text": "Imagine listening to the universe for years.",
+"wav": "audio/vo/imagine_c789d870.wav"
+},
+{
+"id": "silence",
+"ch": "1",
+"t": 9.865,
+"d": 2.207,
+"text": "Thousands of hours of silence.",
+"wav": "audio/vo/silence_9dcbbd76.wav"
+},
+{
+"id": "stars",
+"ch": "1",
+"t": 12.421,
+"d": 1.534,
+"text": "Thousands of stars.",
+"wav": "audio/vo/stars_1e310216.wav"
+},
+{
+"id": "freqs",
+"ch": "1",
+"t": 14.305,
+"d": 2.463,
+"text": "Millions of radio frequencies.",
+"wav": "audio/vo/freqs_153b01ee.wav"
+},
+{
+"id": "night",
+"ch": "1",
+"t": 17.768,
+"d": 2.576,
+"text": "And then, one night, something happens.",
+"wav": "audio/vo/night_b0868ff9.wav"
+},
+{
+"id": "appears",
+"ch": "1",
+"t": 21.244,
+"d": 1.437,
+"text": "A signal appears.",
+"wav": "audio/vo/appears_65a9218e.wav"
+},
+{
+"id": "rises",
+"ch": "1",
+"t": 23.181,
+"d": 7.382,
+"text": "It rises out of the background noise, grows stronger, reaches an extraordinary peak, and disappears.",
+"wav": "audio/vo/rises_a79f2f9a.wav"
+},
+{
+"id": "lasts",
+"ch": "1",
+"t": 31.363,
+"d": 2.502,
+"text": "It lasts just seventy-two seconds.",
+"wav": "audio/vo/lasts_8cb05e95.wav"
+},
+{
+"id": "ehman",
+"ch": "1",
+"t": 34.865,
+"d": 6.958,
+"text": "When astronomer Jerry Eeman later examines the computer printout, he sees something unusual.",
+"wav": "audio/vo/ehman_68b5a0c2.wav"
+},
+{
+"id": "sequence",
+"ch": "1",
+"t": 42.322,
+"d": 2.118,
+"text": "A sequence of six characters.",
+"wav": "audio/vo/sequence_4af23e54.wav"
+},
+{
+"id": "famous",
+"ch": "1",
+"t": 44.94,
+"d": 5.828,
+"text": "Six symbols that would become famous in the search for extraterrestrial intelligence.",
+"wav": "audio/vo/famous_e59b0a65.wav"
+},
+{
+"id": "circles",
+"ch": "1",
+"t": 51.368,
+"d": 1.301,
+"text": "He circles them.",
+"wav": "audio/vo/circles_8b4dc80c.wav"
+},
+{
+"id": "writes",
+"ch": "1",
+"t": 53.069,
+"d": 2.08,
+"text": "And writes one word beside them.",
+"wav": "audio/vo/writes_91b077e5.wav"
+},
+{
+"id": "wow",
+"ch": "1",
+"t": 55.849,
+"d": 0.711,
+"text": "Wow!",
+"wav": "audio/vo/wow_d4148902.wav"
+},
+{
+"id": "strange",
+"ch": "1",
+"t": 58.76,
+"d": 1.844,
+"text": "But here's the strange part.",
+"wav": "audio/vo/strange_38b80747.wav"
+},
+{
+"id": "nobody",
+"ch": "1",
+"t": 61.004,
+"d": 3.119,
+"text": "Nobody ever detected that signal again.",
+"wav": "audio/vo/nobody_6e78c641.wav"
+},
+{
+"id": "what",
+"ch": "1",
+"t": 65.023,
+"d": 4.694,
+"text": "So what exactly did Earth hear in August, nineteen seventy-seven?",
+"wav": "audio/vo/what_1327968e.wav"
+},
+{
+"id": "ohio",
+"ch": "2",
+"t": 75.917,
+"d": 5.288,
+"text": "To understand what happened, we need to go to Ohio, in the United States.",
+"wav": "audio/vo/ohio_206b207b.wav"
+},
+{
+"id": "bigear",
+"ch": "2",
+"t": 81.805,
+"d": 8.474,
+"text": "In nineteen seventy-seven, Ohio State University operated a radio observatory known as Big Ear.",
+"wav": "audio/vo/bigear_34fefe28.wav"
+},
+{
+"id": "unlike",
+"ch": "2",
+"t": 90.979,
+"d": 4.97,
+"text": "It looked nothing like the giant dishes that swing around to follow the stars.",
+"wav": "audio/vo/unlike_1f62fc7d.wav"
+},
+{
+"id": "walls",
+"ch": "2",
+"t": 96.449,
+"d": 5.595,
+"text": "Big Ear was two enormous metal walls, facing each other across a field.",
+"wav": "audio/vo/walls_d4e02f12.wav"
+},
+{
+"id": "path",
+"ch": "2",
+"t": 102.544,
+"d": 11.393,
+"text": "A flat reflector, more than a hundred metres long, caught radio waves from the sky and sent them to a curved one, which focused them into two metal horns.",
+"wav": "audio/vo/path_b653a9c7.wav"
+},
+{
+"id": "tilt",
+"ch": "2",
+"t": 114.538,
+"d": 4.175,
+"text": "The flat wall could tilt up and down. But it could not turn.",
+"wav": "audio/vo/tilt_bbfcfd3c.wav"
+},
+{
+"id": "rotation",
+"ch": "2",
+"t": 119.113,
+"d": 6.35,
+"text": "To sweep across the sky, it relied on something much bigger: the rotation of the Earth.",
+"wav": "audio/vo/rotation_84ae25a4.wav"
+},
+{
+"id": "drift",
+"ch": "2",
+"t": 125.963,
+"d": 6.466,
+"text": "As our planet turns, different regions of the sky drift through the telescope's field of view.",
+"wav": "audio/vo/drift_ee14fc8c.wav"
+},
+{
+"id": "detect",
+"ch": "2",
+"t": 133.23,
+"d": 4.19,
+"text": "The telescope was built to detect radio waves from space.",
+"wav": "audio/vo/detect_6de8827b.wav"
+},
+{
+"id": "notlight",
+"ch": "2",
+"t": 137.719,
+"d": 1.475,
+"text": "Not visible light.",
+"wav": "audio/vo/notlight_674251cc.wav"
+},
+{
+"id": "notsound",
+"ch": "2",
+"t": 139.495,
+"d": 1.11,
+"text": "Not sound.",
+"wav": "audio/vo/notsound_578510a7.wav"
+},
+{
+"id": "radio",
+"ch": "2",
+"t": 141.105,
+"d": 8.194,
+"text": "Radio waves: a form of electromagnetic radiation, just like light, but with much longer wavelengths.",
+"wav": "audio/vo/radio_9b8c8dce.wav"
+},
+{
+"id": "project",
+"ch": "2",
+"t": 150.199,
+"d": 4.998,
+"text": "And the project was chasing one particularly intriguing possibility.",
+"wav": "audio/vo/project_8ea32fcf.wav"
+},
+{
+"id": "whatif",
+"ch": "2",
+"t": 155.597,
+"d": 4.696,
+"text": "What if another civilisation was transmitting a signal that we could detect?",
+"wav": "audio/vo/whatif_50c04caf.wav"
+},
+{
+"id": "seti",
+"ch": "2",
+"t": 161.292,
+"d": 4.724,
+"text": "This was part of the search for extraterrestrial intelligence, or Seti.",
+"wav": "audio/vo/seti_37e24c0e.wav"
+},
+{
+"id": "voice",
+"ch": "2",
+"t": 166.616,
+"d": 2.935,
+"text": "The researchers were not expecting a voice.",
+"wav": "audio/vo/voice_757425e3.wav"
+},
+{
+"id": "pattern",
+"ch": "2",
+"t": 169.95,
+"d": 3.79,
+"text": "They were looking for an unusual pattern in radio data.",
+"wav": "audio/vo/pattern_5704489b.wav"
+},
+{
+"id": "narrow",
+"ch": "2",
+"t": 174.24,
+"d": 2.038,
+"text": "Something narrow in frequency.",
+"wav": "audio/vo/narrow_95d4c959.wav"
+},
+{
+"id": "stronger",
+"ch": "2",
+"t": 176.579,
+"d": 3.061,
+"text": "Something stronger than the surrounding background.",
+"wav": "audio/vo/stronger_05570480.wav"
+},
+{
+"id": "noteasily",
+"ch": "2",
+"t": 179.94,
+"d": 5.684,
+"text": "Something that might not be easily explained by ordinary astronomical sources.",
+"wav": "audio/vo/noteasily_69006551.wav"
+},
+{
+"id": "aug",
+"ch": "3",
+"t": 191.224,
+"d": 6.604,
+"text": "On August fifteenth, nineteen seventy-seven, Big Ear recorded something unusual.",
+"wav": "audio/vo/aug_1bff2623.wav"
+},
+{
+"id": "eleven",
+"ch": "3",
+"t": 198.528,
+"d": 2.403,
+"text": "It was a little after eleven at night.",
+"wav": "audio/vo/eleven_4a63fd29.wav"
+},
+{
+"id": "nobodythere",
+"ch": "3",
+"t": 201.331,
+"d": 4.006,
+"text": "No one was watching. The computer was listening alone.",
+"wav": "audio/vo/nobodythere_d61abc23.wav"
+},
+{
+"id": "freq",
+"ch": "3",
+"t": 206.237,
+"d": 6.124,
+"text": "The signal appeared near a frequency of approximately fourteen hundred and twenty megahertz.",
+"wav": "audio/vo/freq_87a0736f.wav"
+},
+{
+"id": "matters",
+"ch": "3",
+"t": 212.861,
+"d": 1.344,
+"text": "That number matters.",
+"wav": "audio/vo/matters_5c48086f.wav"
+},
+{
+"id": "hline",
+"ch": "3",
+"t": 214.605,
+"d": 3.841,
+"text": "It is close to the twenty-one centimetre hydrogen line.",
+"wav": "audio/vo/hline_8235048a.wav"
+},
+{
+"id": "abundant",
+"ch": "3",
+"t": 219.045,
+"d": 9.801,
+"text": "Hydrogen is the most abundant element in the universe, and its characteristic radio emission is extremely important in astronomy.",
+"wav": "audio/vo/abundant_e02d7154.wav"
+},
+{
+"id": "meeting",
+"ch": "3",
+"t": 229.246,
+"d": 11.603,
+"text": "It also interested Seti researchers. If anyone out there wanted to be noticed, a frequency that every astronomer already watches would be a good place to call.",
+"wav": "audio/vo/meeting_ef5a79d9.wav"
+},
+{
+"id": "remarkable",
+"ch": "3",
+"t": 241.649,
+"d": 4.182,
+"text": "But the most remarkable feature wasn't simply the frequency.",
+"wav": "audio/vo/remarkable_80f85ccd.wav"
+},
+{
+"id": "behaviour",
+"ch": "3",
+"t": 246.231,
+"d": 1.919,
+"text": "It was the signal's behaviour.",
+"wav": "audio/vo/behaviour_a6e71eb2.wav"
+},
+{
+"id": "intensity",
+"ch": "3",
+"t": 248.849,
+"d": 5.916,
+"text": "The recorded intensity rose, became stronger, reached a peak, and then fell away.",
+"wav": "audio/vo/intensity_56b807c7.wav"
+},
+{
+"id": "important",
+"ch": "3",
+"t": 255.466,
+"d": 1.867,
+"text": "That pattern was important.",
+"wav": "audio/vo/important_329ba6b5.wav"
+},
+{
+"id": "resembled",
+"ch": "3",
+"t": 257.733,
+"d": 8.484,
+"text": "Because it resembled what astronomers would expect from a distant source, passing through the telescope's beam as Earth rotated.",
+"wav": "audio/vo/resembled_b43fe0fc.wav"
+},
+{
+"id": "moved",
+"ch": "3",
+"t": 266.817,
+"d": 3.523,
+"text": "Something appeared to move through the telescope's field of view.",
+"wav": "audio/vo/moved_5663d382.wav"
+},
+{
+"id": "gone",
+"ch": "3",
+"t": 271.141,
+"d": 1.626,
+"text": "And then, it was gone.",
+"wav": "audio/vo/gone_9b0e709e.wav"
+},
+{
+"id": "daysafter",
+"ch": "4",
+"t": 277.767,
+"d": 3.42,
+"text": "A few days later, the printout reached Jerry Eeman.",
+"wav": "audio/vo/daysafter_62351674.wav"
+},
+{
+"id": "examined",
+"ch": "4",
+"t": 281.686,
+"d": 3.426,
+"text": "And as he went through the data, he noticed a sequence.",
+"wav": "audio/vo/examined_9d35d6e6.wav"
+},
+{
+"id": "c6",
+"ch": "4",
+"t": 285.712,
+"d": 0.773,
+"text": "Six.",
+"wav": "audio/vo/c6_841703e6.wav"
+},
+{
+"id": "cE",
+"ch": "4",
+"t": 286.735,
+"d": 0.676,
+"text": "E.",
+"wav": "audio/vo/cE_5dc929c7.wav"
+},
+{
+"id": "cQ",
+"ch": "4",
+"t": 287.661,
+"d": 0.766,
+"text": "Q.",
+"wav": "audio/vo/cQ_0b13709e.wav"
+},
+{
+"id": "cU",
+"ch": "4",
+"t": 288.677,
+"d": 0.721,
+"text": "U.",
+"wav": "audio/vo/cU_65eee494.wav"
+},
+{
+"id": "cJ",
+"ch": "4",
+"t": 289.648,
+"d": 0.741,
+"text": "J.",
+"wav": "audio/vo/cJ_14b5507d.wav"
+},
+{
+"id": "c5",
+"ch": "4",
+"t": 290.639,
+"d": 0.83,
+"text": "Five.",
+"wav": "audio/vo/c5_c948a1c8.wav"
+},
+{
+"id": "glance",
+"ch": "4",
+"t": 292.269,
+"d": 5.142,
+"text": "At first glance, it looks like a random combination of letters and numbers.",
+"wav": "audio/vo/glance_dbfb70e9.wav"
+},
+{
+"id": "notrandom",
+"ch": "4",
+"t": 297.711,
+"d": 1.477,
+"text": "But it wasn't random.",
+"wav": "audio/vo/notrandom_f4f286cf.wav"
+},
+{
+"id": "code",
+"ch": "4",
+"t": 299.788,
+"d": 5.703,
+"text": "Big Ear's computer used a simple code to represent signal intensity.",
+"wav": "audio/vo/code_655f0f52.wav"
+},
+{
+"id": "numbers",
+"ch": "4",
+"t": 305.991,
+"d": 2.393,
+"text": "Lower readings were written as numbers.",
+"wav": "audio/vo/numbers_0927fc9b.wav"
+},
+{
+"id": "letters",
+"ch": "4",
+"t": 308.684,
+"d": 4.132,
+"text": "When the values became larger than nine, letters were used.",
+"wav": "audio/vo/letters_46fe1b4a.wav"
+},
+{
+"id": "relative",
+"ch": "4",
+"t": 313.316,
+"d": 5.469,
+"text": "Each character represented the signal's strength, relative to the background noise.",
+"wav": "audio/vo/relative_1bd1eefc.wav"
+},
+{
+"id": "twelve",
+"ch": "4",
+"t": 319.385,
+"d": 7.757,
+"text": "And each one covered twelve seconds: about ten seconds of listening, and about two for the computer to process.",
+"wav": "audio/vo/twelve_b1ef9c16.wav"
+},
+{
+"id": "total",
+"ch": "4",
+"t": 327.742,
+"d": 2.944,
+"text": "Six characters. Seventy-two seconds.",
+"wav": "audio/vo/total_85efaf88.wav"
+},
+{
+"id": "began",
+"ch": "4",
+"t": 331.487,
+"d": 1.96,
+"text": "The sequence began with six.",
+"wav": "audio/vo/began_0fa66e89.wav"
+},
+{
+"id": "climbE",
+"ch": "4",
+"t": 333.746,
+"d": 1.499,
+"text": "Then it climbed to E.",
+"wav": "audio/vo/climbE_977ad25a.wav"
+},
+{
+"id": "thenQ",
+"ch": "4",
+"t": 335.445,
+"d": 1.027,
+"text": "Then Q.",
+"wav": "audio/vo/thenQ_e3a840d3.wav"
+},
+{
+"id": "thenU",
+"ch": "4",
+"t": 336.672,
+"d": 0.979,
+"text": "Then U.",
+"wav": "audio/vo/thenU_4e7c6fe3.wav"
+},
+{
+"id": "dropped",
+"ch": "4",
+"t": 338.251,
+"d": 2.778,
+"text": "And finally dropped, through J, and five.",
+"wav": "audio/vo/dropped_3942f220.wav"
+},
+{
+"id": "u30",
+"ch": "4",
+"t": 341.729,
+"d": 8.297,
+"text": "The letter U meant an intensity between thirty and thirty-one times the normal variation in the background noise.",
+"wav": "audio/vo/u30_f314f867.wav"
+},
+{
+"id": "strong",
+"ch": "4",
+"t": 350.526,
+"d": 3.815,
+"text": "In other words, the signal had become exceptionally strong.",
+"wav": "audio/vo/strong_f9e9bb97.wav"
+},
+{
+"id": "shape",
+"ch": "4",
+"t": 354.941,
+"d": 4.316,
+"text": "And the shape of those six readings was particularly interesting.",
+"wav": "audio/vo/shape_89645808.wav"
+},
+{
+"id": "profile",
+"ch": "4",
+"t": 359.656,
+"d": 4.846,
+"text": "It rose and fell in a pattern that closely matched the telescope's beam.",
+"wav": "audio/vo/profile_10b90218.wav"
+},
+{
+"id": "spike",
+"ch": "4",
+"t": 365.203,
+"d": 3.098,
+"text": "This was not just a random spike on a page.",
+"wav": "audio/vo/spike_084c4f77.wav"
+},
+{
+"id": "hadshape",
+"ch": "4",
+"t": 368.701,
+"d": 1.145,
+"text": "It had a shape.",
+"wav": "audio/vo/hadshape_3a77ddf4.wav"
+},
+{
+"id": "serious",
+"ch": "4",
+"t": 370.346,
+"d": 4.087,
+"text": "A shape that gave astronomers a reason to take it seriously.",
+"wav": "audio/vo/serious_9d9bfb54.wav"
+},
+{
+"id": "why72",
+"ch": "5",
+"t": 379.233,
+"d": 4.247,
+"text": "So why did the signal last approximately seventy-two seconds?",
+"wav": "audio/vo/why72_f4b4662a.wav"
+},
+{
+"id": "because",
+"ch": "5",
+"t": 384.281,
+"d": 2.852,
+"text": "Because of the way Big Ear observed the sky.",
+"wav": "audio/vo/because_e7329cc0.wav"
+},
+{
+"id": "fixed",
+"ch": "5",
+"t": 387.633,
+"d": 1.799,
+"text": "The telescope stayed still.",
+"wav": "audio/vo/fixed_12bbd02a.wav"
+},
+{
+"id": "carried",
+"ch": "5",
+"t": 389.732,
+"d": 4.15,
+"text": "Earth's rotation carried the sky across its field of view.",
+"wav": "audio/vo/carried_07dfe766.wav"
+},
+{
+"id": "enter",
+"ch": "5",
+"t": 394.482,
+"d": 7.405,
+"text": "A source would enter the beam, become stronger as it approached the centre, and then weaken as it moved out.",
+"wav": "audio/vo/enter_c08f8920.wav"
+},
+{
+"id": "consistent",
+"ch": "5",
+"t": 402.587,
+"d": 6.56,
+"text": "And that passage takes about seventy-two seconds. The Wow signal fits it almost perfectly.",
+"wav": "audio/vo/consistent_397b4f81.wav"
+},
+{
+"id": "complication",
+"ch": "5",
+"t": 409.747,
+"d": 1.832,
+"text": "But there was a complication.",
+"wav": "audio/vo/complication_d6d3e669.wav"
+},
+{
+"id": "twohorns",
+"ch": "5",
+"t": 412.079,
+"d": 5.436,
+"text": "Big Ear used two feed horns, looking at slightly different parts of the sky.",
+"wav": "audio/vo/twohorns_74ee5878.wav"
+},
+{
+"id": "twice",
+"ch": "5",
+"t": 418.014,
+"d": 7.809,
+"text": "A steady source should have appeared twice. Once in the first horn, and again, about three minutes later, in the second.",
+"wav": "audio/vo/twice_5c415043.wav"
+},
+{
+"id": "once",
+"ch": "5",
+"t": 426.424,
+"d": 2.386,
+"text": "The Wow signal appeared only once.",
+"wav": "audio/vo/once_973b1176.wav"
+},
+{
+"id": "switched",
+"ch": "5",
+"t": 429.81,
+"d": 4.142,
+"text": "Either it switched on, or it switched off, in the minutes between.",
+"wav": "audio/vo/switched_18c45392.wav"
+},
+{
+"id": "whichhorn",
+"ch": "5",
+"t": 434.452,
+"d": 3.946,
+"text": "And the data could not show which of the two horns had received it.",
+"wav": "audio/vo/whichhorn_47d25ad9.wav"
+},
+{
+"id": "pinpoint",
+"ch": "5",
+"t": 439.098,
+"d": 6.491,
+"text": "So astronomers were left with two possible patches of sky, and no way to choose between them.",
+"wav": "audio/vo/pinpoint_0374ac1c.wav"
+},
+{
+"id": "given",
+"ch": "5",
+"t": 446.189,
+"d": 3.241,
+"text": "The signal had given them something remarkable.",
+"wav": "audio/vo/given_af396e84.wav"
+},
+{
+"id": "notenough",
+"ch": "5",
+"t": 449.83,
+"d": 3.988,
+"text": "But it had not given them enough information to solve the mystery.",
+"wav": "audio/vo/notenough_451f336e.wav"
+},
+{
+"id": "tried",
+"ch": "6",
+"t": 458.818,
+"d": 4.394,
+"text": "After the discovery, astronomers tried to find the signal again.",
+"wav": "audio/vo/tried_02036340.wav"
+},
+{
+"id": "repeat",
+"ch": "6",
+"t": 463.612,
+"d": 3.217,
+"text": "But the universe did not repeat the performance.",
+"wav": "audio/vo/repeat_f6a71284.wav"
+},
+{
+"id": "fifty",
+"ch": "6",
+"t": 467.529,
+"d": 5.725,
+"text": "Big Ear's own team went back to the same region of sky, more than fifty times.",
+"wav": "audio/vo/fifty_b9415d5e.wav"
+},
+{
+"id": "vla",
+"ch": "6",
+"t": 473.854,
+"d": 7.502,
+"text": "Years later, the Very Large Array in New Mexico searched. Then a radio telescope in Tasmania.",
+"wav": "audio/vo/vla_29b84c49.wav"
+},
+{
+"id": "never",
+"ch": "6",
+"t": 481.857,
+"d": 3.875,
+"text": "Nothing resembling the original signal ever came back.",
+"wav": "audio/vo/never_cfdcffe6.wav"
+},
+{
+"id": "central",
+"ch": "6",
+"t": 486.632,
+"d": 2.328,
+"text": "And this is the central problem.",
+"wav": "audio/vo/central_bdd0fb6c.wav"
+},
+{
+"id": "single",
+"ch": "6",
+"t": 489.459,
+"d": 2.736,
+"text": "A single detection can be extraordinary.",
+"wav": "audio/vo/single_773162a1.wav"
+},
+{
+"id": "without",
+"ch": "6",
+"t": 492.595,
+"d": 6.086,
+"text": "But without a repeat observation, it is difficult to determine exactly what produced it.",
+"wav": "audio/vo/without_47c35188.wav"
+},
+{
+"id": "natural",
+"ch": "6",
+"t": 499.481,
+"d": 3.157,
+"text": "Was it a natural astronomical phenomenon?",
+"wav": "audio/vo/natural_1867b81a.wav"
+},
+{
+"id": "interference",
+"ch": "6",
+"t": 503.139,
+"d": 2.882,
+"text": "Was it interference from a human-made source?",
+"wav": "audio/vo/interference_bd643ebb.wav"
+},
+{
+"id": "technological",
+"ch": "6",
+"t": 506.52,
+"d": 3.481,
+"text": "Or was it something technological, from somewhere else?",
+"wav": "audio/vo/technological_be40ef46.wav"
+},
+{
+"id": "interesting",
+"ch": "6",
+"t": 510.901,
+"d": 3.273,
+"text": "The signal had several interesting characteristics.",
+"wav": "audio/vo/interesting_332381bf.wav"
+},
+{
+"id": "notproven",
+"ch": "6",
+"t": 514.574,
+"d": 3.19,
+"text": "But interesting is not the same as proven.",
+"wav": "audio/vo/notproven_cc8c3cf3.wav"
+},
+{
+"id": "absence",
+"ch": "6",
+"t": 518.464,
+"d": 5.237,
+"text": "And without a second detection, the most important question remained unanswered.",
+"wav": "audio/vo/absence_df1f6840.wav"
+},
+{
+"id": "imagination",
+"ch": "7",
+"t": 528.501,
+"d": 4.276,
+"text": "Naturally, one possibility captured the public imagination.",
+"wav": "audio/vo/imagination_0bdaf0b6.wav"
+},
+{
+"id": "aliens",
+"ch": "7",
+"t": 533.377,
+"d": 3.956,
+"text": "What if the signal came from an extraterrestrial civilisation?",
+"wav": "audio/vo/aliens_b374cae0.wav"
+},
+{
+"id": "notrandom7",
+"ch": "7",
+"t": 538.433,
+"d": 2.404,
+"text": "The idea wasn't completely random.",
+"wav": "audio/vo/notrandom7_74f759ac.wav"
+},
+{
+"id": "narrow7",
+"ch": "7",
+"t": 541.237,
+"d": 2.475,
+"text": "The signal was narrow in frequency.",
+"wav": "audio/vo/narrow7_43001e6a.wav"
+},
+{
+"id": "strong7",
+"ch": "7",
+"t": 543.962,
+"d": 1.921,
+"text": "It was unusually strong.",
+"wav": "audio/vo/strong7_0722fad4.wav"
+},
+{
+"id": "beam7",
+"ch": "7",
+"t": 546.133,
+"d": 6.319,
+"text": "And its intensity changed just like a distant source passing through the telescope's beam.",
+"wav": "audio/vo/beam7_6c97d87b.wav"
+},
+{
+"id": "candidate",
+"ch": "7",
+"t": 553.052,
+"d": 3.778,
+"text": "Those were interesting characteristics for a Seti candidate.",
+"wav": "audio/vo/candidate_081ab942.wav"
+},
+{
+"id": "difference",
+"ch": "7",
+"t": 557.329,
+"d": 7.906,
+"text": "But there is a major difference between a signal that is interesting, and a signal that proves intelligent life exists.",
+"wav": "audio/vo/difference_c32842e7.wav"
+},
+{
+"id": "nomessage",
+"ch": "7",
+"t": 566.035,
+"d": 1.911,
+"text": "No message was decoded.",
+"wav": "audio/vo/nomessage_ce795608.wav"
+},
+{
+"id": "nopattern",
+"ch": "7",
+"t": 568.296,
+"d": 2.376,
+"text": "No repeating pattern was confirmed.",
+"wav": "audio/vo/nopattern_c0e05228.wav"
+},
+{
+"id": "notransmitter",
+"ch": "7",
+"t": 571.022,
+"d": 2.356,
+"text": "No transmitter was identified.",
+"wav": "audio/vo/notransmitter_f32f6073.wav"
+},
+{
+"id": "nosecond",
+"ch": "7",
+"t": 573.727,
+"d": 4.597,
+"text": "And no second detection established that the signal was artificial.",
+"wav": "audio/vo/nosecond_cf701a61.wav"
+},
+{
+"id": "other",
+"ch": "7",
+"t": 579.225,
+"d": 2.709,
+"text": "So other possibilities have been considered.",
+"wav": "audio/vo/other_a891998d.wav"
+},
+{
+"id": "human",
+"ch": "7",
+"t": 582.434,
+"d": 8.975,
+"text": "Human-made interference is something scientists must investigate whenever they detect an unusual radio signal.",
+"wav": "audio/vo/human_61c69972.wav"
+},
+{
+"id": "comet",
+"ch": "7",
+"t": 592.008,
+"d": 6.15,
+"text": "In twenty seventeen, one researcher proposed hydrogen gas around a passing comet.",
+"wav": "audio/vo/comet_6ed348c2.wav"
+},
+{
+"id": "rejected",
+"ch": "7",
+"t": 598.658,
+"d": 8.219,
+"text": "Members of the original Big Ear team rejected that idea. The comet, they said, was not in the right place.",
+"wav": "audio/vo/rejected_5e5e7b3d.wav"
+},
+{
+"id": "cloud",
+"ch": "7",
+"t": 607.578,
+"d": 12.296,
+"text": "And in twenty twenty-four, another team proposed something stranger: a cold cloud of hydrogen, suddenly made to flash by a burst of energy from a distant star.",
+"wav": "audio/vo/cloud_98dcc751.wav"
+},
+{
+"id": "testing",
+"ch": "7",
+"t": 620.573,
+"d": 3.957,
+"text": "It is a serious idea. But it has not been confirmed.",
+"wav": "audio/vo/testing_f9efb65c.wav"
+},
+{
+"id": "proposed",
+"ch": "7",
+"t": 625.13,
+"d": 4.709,
+"text": "Proposed explanations are not the same as established solutions.",
+"wav": "audio/vo/proposed_682e7443.wav"
+},
+{
+"id": "honest",
+"ch": "7",
+"t": 630.34,
+"d": 6.322,
+"text": "The honest scientific answer is that the source has not been conclusively identified.",
+"wav": "audio/vo/honest_9e53b6bf.wav"
+},
+{
+"id": "decades",
+"ch": "8",
+"t": 641.862,
+"d": 5.13,
+"text": "Decades later, the search continued with far more advanced technology.",
+"wav": "audio/vo/decades_abcce113.wav"
+},
+{
+"id": "bl",
+"ch": "8",
+"t": 647.591,
+"d": 6.11,
+"text": "In twenty twenty-two, researchers with Breakthrough Listen targeted one particular star.",
+"wav": "audio/vo/bl_58e49b1e.wav"
+},
+{
+"id": "sunlike",
+"ch": "8",
+"t": 654.201,
+"d": 8.868,
+"text": "A star remarkably similar to our own Sun, about eighteen hundred light years away, in the region the signal came from.",
+"wav": "audio/vo/sunlike_40289e30.wav"
+},
+{
+"id": "candidate8",
+"ch": "8",
+"t": 663.669,
+"d": 6.53,
+"text": "It had been picked out as a possible candidate because of its position, and its physical properties.",
+"wav": "audio/vo/candidate8_6da154a9.wav"
+},
+{
+"id": "gbt",
+"ch": "8",
+"t": 670.698,
+"d": 11.875,
+"text": "They used the Green Bank Telescope in West Virginia, and the Allen Telescope Array in California. For almost ten minutes, both were watching at the same time.",
+"wav": "audio/vo/gbt_1b7ccc72.wav"
+},
+{
+"id": "searched",
+"ch": "8",
+"t": 683.273,
+"d": 4.606,
+"text": "They searched for narrowband signals that could indicate technology.",
+"wav": "audio/vo/searched_627e4d4c.wav"
+},
+{
+"id": "result",
+"ch": "8",
+"t": 688.479,
+"d": 1.022,
+"text": "The result?",
+"wav": "audio/vo/result_39e6c0a4.wav"
+},
+{
+"id": "none",
+"ch": "8",
+"t": 690.901,
+"d": 3.145,
+"text": "No technosignature candidates were detected.",
+"wav": "audio/vo/none_1dd20a28.wav"
+},
+{
+"id": "notprove",
+"ch": "8",
+"t": 694.945,
+"d": 3.832,
+"text": "That did not prove the star had never transmitted anything.",
+"wav": "audio/vo/notprove_52a40ac1.wav"
+},
+{
+"id": "notidentify",
+"ch": "8",
+"t": 699.177,
+"d": 2.881,
+"text": "It did not identify the original source.",
+"wav": "audio/vo/notidentify_03c5d318.wav"
+},
+{
+"id": "notrule",
+"ch": "8",
+"t": 702.458,
+"d": 4.169,
+"text": "And it did not rule out every other star in that region of sky.",
+"wav": "audio/vo/notrule_9d3f878c.wav"
+},
+{
+"id": "simply",
+"ch": "8",
+"t": 707.227,
+"d": 6.043,
+"text": "It simply meant that this particular search found no evidence of an artificial signal.",
+"wav": "audio/vo/simply_c9bd70a4.wav"
+},
+{
+"id": "archive",
+"ch": "8",
+"t": 714.17,
+"d": 8.369,
+"text": "Then, in twenty twenty-five, researchers returned to Big Ear's old paper records, and measured the signal again.",
+"wav": "audio/vo/archive_63bc0bfe.wav"
+},
+{
+"id": "revised",
+"ch": "8",
+"t": 723.239,
+"d": 10.299,
+"text": "Their revised numbers suggest it was even stronger than anyone had thought. And they argue that a natural source is more likely than interference.",
+"wav": "audio/vo/revised_074cc5e9.wav"
+},
+{
+"id": "still",
+"ch": "8",
+"t": 734.138,
+"d": 4.035,
+"text": "But which natural source? That is still an open question.",
+"wav": "audio/vo/still_f123dbe7.wav"
+},
+{
+"id": "sowhat",
+"ch": "9",
+"t": 743.573,
+"d": 1.868,
+"text": "So, what was the Wow signal?",
+"wav": "audio/vo/sowhat_893d6853.wav"
+},
+{
+"id": "know1",
+"ch": "9",
+"t": 746.341,
+"d": 1.992,
+"text": "We know when it was detected.",
+"wav": "audio/vo/know1_32cd5d4d.wav"
+},
+{
+"id": "know2",
+"ch": "9",
+"t": 748.633,
+"d": 2.335,
+"text": "We know the telescope that recorded it.",
+"wav": "audio/vo/know2_abf398bc.wav"
+},
+{
+"id": "know3",
+"ch": "9",
+"t": 751.268,
+"d": 2.021,
+"text": "We know the frequency region.",
+"wav": "audio/vo/know3_043041a3.wav"
+},
+{
+"id": "know4",
+"ch": "9",
+"t": 753.589,
+"d": 5.032,
+"text": "We know the six-character sequence that recorded its changing intensity.",
+"wav": "audio/vo/know4_16cd47e5.wav"
+},
+{
+"id": "know5",
+"ch": "9",
+"t": 758.921,
+"d": 2.617,
+"text": "We know why its shape attracted attention.",
+"wav": "audio/vo/know5_679ad8a4.wav"
+},
+{
+"id": "know6",
+"ch": "9",
+"t": 761.839,
+"d": 3.395,
+"text": "And we know that later searches failed to reproduce it.",
+"wav": "audio/vo/know6_21c5c011.wav"
+},
+{
+"id": "dontknow",
+"ch": "9",
+"t": 765.934,
+"d": 2.472,
+"text": "But we still do not know what produced it.",
+"wav": "audio/vo/dontknow_c9929f35.wav"
+},
+{
+"id": "maybe1",
+"ch": "9",
+"t": 769.705,
+"d": 2.527,
+"text": "Maybe it was a rare natural event.",
+"wav": "audio/vo/maybe1_58adcdd8.wav"
+},
+{
+"id": "maybe2",
+"ch": "9",
+"t": 772.732,
+"d": 4.13,
+"text": "Maybe it was interference we never fully identified.",
+"wav": "audio/vo/maybe2_5802c41a.wav"
+},
+{
+"id": "maybe3",
+"ch": "9",
+"t": 777.363,
+"d": 5.818,
+"text": "Or perhaps it was something technological, that we have not been able to detect again.",
+"wav": "audio/vo/maybe3_20295d35.wav"
+},
+{
+"id": "notclaim",
+"ch": "9",
+"t": 784.281,
+"d": 3.183,
+"text": "We should not claim that aliens contacted Earth.",
+"wav": "audio/vo/notclaim_553bbf7b.wav"
+},
+{
+"id": "notpretend",
+"ch": "9",
+"t": 787.964,
+"d": 4.18,
+"text": "But we should not pretend that the observation never happened, either.",
+"wav": "audio/vo/notpretend_62538880.wav"
+},
+{
+"id": "somewhere",
+"ch": "9",
+"t": 792.944,
+"d": 9.867,
+"text": "Because somewhere in the data collected on one night in nineteen seventy-seven, there is a signal that still refuses to give us a definitive answer.",
+"wav": "audio/vo/somewhere_b0d0b53c.wav"
+},
+{
+"id": "six",
+"ch": "9",
+"t": 804.111,
+"d": 1.297,
+"text": "Six characters.",
+"wav": "audio/vo/six_8dd65bd2.wav"
+},
+{
+"id": "seventytwo",
+"ch": "9",
+"t": 806.109,
+"d": 1.691,
+"text": "Seventy-two seconds.",
+"wav": "audio/vo/seventytwo_84c3100d.wav"
+},
+{
+"id": "oneword",
+"ch": "9",
+"t": 808.499,
+"d": 2.19,
+"text": "One word, written in the margin.",
+"wav": "audio/vo/oneword_70b20d59.wav"
+},
+{
+"id": "wowend",
+"ch": "9",
+"t": 811.989,
+"d": 0.698,
+"text": "Wow.",
+"wav": "audio/vo/wowend_6b7062c6.wav"
+}
+]
+}

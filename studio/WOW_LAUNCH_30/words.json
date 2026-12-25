@@ -1,0 +1,295 @@
+{
+ "source": "WhisperX base.en, int8, cpu",
+ "words": [
+  {
+   "word": "He",
+   "start": 1.148,
+   "end": 1.228
+  },
+  {
+   "word": "grabbed",
+   "start": 1.268,
+   "end": 1.588
+  },
+  {
+   "word": "a",
+   "start": 1.628,
+   "end": 1.668
+  },
+  {
+   "word": "red",
+   "start": 1.728,
+   "end": 1.908
+  },
+  {
+   "word": "pen",
+   "start": 1.968,
+   "end": 2.269
+  },
+  {
+   "word": "and",
+   "start": 2.529,
+   "end": 2.609
+  },
+  {
+   "word": "wrote",
+   "start": 2.649,
+   "end": 2.869
+  },
+  {
+   "word": "one",
+   "start": 2.989,
+   "end": 3.109
+  },
+  {
+   "word": "word.",
+   "start": 3.149,
+   "end": 3.469
+  },
+  {
+   "word": "Wow.",
+   "start": 4.05,
+   "end": 4.41
+  },
+  {
+   "word": "A",
+   "start": 5.67,
+   "end": 5.71
+  },
+  {
+   "word": "telescope",
+   "start": 5.77,
+   "end": 6.351
+  },
+  {
+   "word": "in",
+   "start": 6.391,
+   "end": 6.471
+  },
+  {
+   "word": "Ohio",
+   "start": 6.531,
+   "end": 6.991
+  },
+  {
+   "word": "had",
+   "start": 7.031,
+   "end": 7.131
+  },
+  {
+   "word": "heard",
+   "start": 7.171,
+   "end": 7.371
+  },
+  {
+   "word": "something,",
+   "start": 7.451,
+   "end": 7.852
+  },
+  {
+   "word": "and",
+   "start": 8.332,
+   "end": 8.432
+  },
+  {
+   "word": "nobody",
+   "start": 8.532,
+   "end": 8.992
+  },
+  {
+   "word": "was",
+   "start": 9.052,
+   "end": 9.192
+  },
+  {
+   "word": "there.",
+   "start": 9.232,
+   "end": 9.512
+  },
+  {
+   "word": "It",
+   "start": 11.253,
+   "end": 11.313
+  },
+  {
+   "word": "climbed",
+   "start": 11.353,
+   "end": 11.794
+  },
+  {
+   "word": "to",
+   "start": 11.834,
+   "end": 11.934
+  },
+  {
+   "word": "30",
+   "start": 12.074,
+   "end": 12.294
+  },
+  {
+   "word": "times",
+   "start": 12.334,
+   "end": 12.674
+  },
+  {
+   "word": "stronger",
+   "start": 12.734,
+   "end": 13.134
+  },
+  {
+   "word": "than",
+   "start": 13.174,
+   "end": 13.294
+  },
+  {
+   "word": "the",
+   "start": 13.314,
+   "end": 13.394
+  },
+  {
+   "word": "empty",
+   "start": 13.494,
+   "end": 13.755
+  },
+  {
+   "word": "sky.",
+   "start": 13.815,
+   "end": 14.975
+  },
+  {
+   "word": "72",
+   "start": 15.015,
+   "end": 15.195
+  },
+  {
+   "word": "seconds",
+   "start": 15.255,
+   "end": 15.616
+  },
+  {
+   "word": "later,",
+   "start": 15.656,
+   "end": 15.976
+  },
+  {
+   "word": "it",
+   "start": 16.216,
+   "end": 16.276
+  },
+  {
+   "word": "was",
+   "start": 16.316,
+   "end": 16.416
+  },
+  {
+   "word": "gone.",
+   "start": 16.476,
+   "end": 16.856
+  },
+  {
+   "word": "They",
+   "start": 17.136,
+   "end": 17.236
+  },
+  {
+   "word": "went",
+   "start": 17.276,
+   "end": 17.417
+  },
+  {
+   "word": "back",
+   "start": 17.457,
+   "end": 17.697
+  },
+  {
+   "word": "and",
+   "start": 17.757,
+   "end": 17.837
+  },
+  {
+   "word": "listened",
+   "start": 17.877,
+   "end": 18.277
+  },
+  {
+   "word": "more",
+   "start": 18.657,
+   "end": 18.797
+  },
+  {
+   "word": "than",
+   "start": 18.817,
+   "end": 18.957
+  },
+  {
+   "word": "50",
+   "start": 19.017,
+   "end": 19.297
+  },
+  {
+   "word": "times.",
+   "start": 19.358,
+   "end": 19.778
+  },
+  {
+   "word": "Nothing.",
+   "start": 20.598,
+   "end": 21.018
+  },
+  {
+   "word": "Nature,",
+   "start": 22.099,
+   "end": 22.599
+  },
+  {
+   "word": "us,",
+   "start": 23.119,
+   "end": 23.44
+  },
+  {
+   "word": "or",
+   "start": 23.82,
+   "end": 23.92
+  },
+  {
+   "word": "someone",
+   "start": 24.0,
+   "end": 24.36
+  },
+  {
+   "word": "else.",
+   "start": 24.42,
+   "end": 24.62
+  },
+  {
+   "word": "The",
+   "start": 26.261,
+   "end": 26.341
+  },
+  {
+   "word": "story",
+   "start": 26.381,
+   "end": 26.741
+  },
+  {
+   "word": "of",
+   "start": 26.781,
+   "end": 26.821
+  },
+  {
+   "word": "the",
+   "start": 26.861,
+   "end": 26.941
+  },
+  {
+   "word": "wow",
+   "start": 26.981,
+   "end": 27.302
+  },
+  {
+   "word": "signal.",
+   "start": 27.542,
+   "end": 27.902
+  }
+ ]
+}

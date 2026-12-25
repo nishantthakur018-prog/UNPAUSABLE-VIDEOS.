@@ -1,0 +1,172 @@
+# id | pause after (s) | text     (spoken form; numbers written as words)
+@1
+imagine|0.7|Imagine listening to the universe for years.
+silence|0.35|Thousands of hours of silence.
+stars|0.35|Thousands of stars.
+freqs|1.0|Millions of radio frequencies.
+night|0.9|And then, one night, something happens.
+appears|0.5|A signal appears.
+rises|0.8|It rises out of the background noise, grows stronger, reaches an extraordinary peak, and disappears.
+lasts|1.0|It lasts just seventy-two seconds.
+ehman|0.5|When astronomer Jerry Eeman later examines the computer printout, he sees something unusual.
+sequence|0.5|A sequence of six characters.
+famous|0.6|Six symbols that would become famous in the search for extraterrestrial intelligence.
+circles|0.4|He circles them.
+writes|0.7|And writes one word beside them.
+wow|2.2|Wow!
+strange|0.4|But here's the strange part.
+nobody|0.9|Nobody ever detected that signal again.
+what|2.6|So what exactly did Earth hear in August, nineteen seventy-seven?
+@2
+ohio|0.6|To understand what happened, we need to go to Ohio, in the United States.
+bigear|0.7|In nineteen seventy-seven, Ohio State University operated a radio observatory known as Big Ear.
+unlike|0.5|It looked nothing like the giant dishes that swing around to follow the stars.
+walls|0.5|Big Ear was two enormous metal walls, facing each other across a field.
+path|0.6|A flat reflector, more than a hundred metres long, caught radio waves from the sky and sent them to a curved one, which focused them into two metal horns.
+tilt|0.4|The flat wall could tilt up and down. But it could not turn.
+rotation|0.5|To sweep across the sky, it relied on something much bigger: the rotation of the Earth.
+drift|0.8|As our planet turns, different regions of the sky drift through the telescope's field of view.
+detect|0.3|The telescope was built to detect radio waves from space.
+notlight|0.3|Not visible light.
+notsound|0.5|Not sound.
+radio|0.9|Radio waves: a form of electromagnetic radiation, just like light, but with much longer wavelengths.
+project|0.4|And the project was chasing one particularly intriguing possibility.
+whatif|1.0|What if another civilisation was transmitting a signal that we could detect?
+seti|0.6|This was part of the search for extraterrestrial intelligence, or Seti.
+voice|0.4|The researchers were not expecting a voice.
+pattern|0.5|They were looking for an unusual pattern in radio data.
+narrow|0.3|Something narrow in frequency.
+stronger|0.3|Something stronger than the surrounding background.
+noteasily|2.2|Something that might not be easily explained by ordinary astronomical sources.
+@3
+aug|0.7|On August fifteenth, nineteen seventy-seven, Big Ear recorded something unusual.
+eleven|0.4|It was a little after eleven at night.
+nobodythere|0.9|No one was watching. The computer was listening alone.
+freq|0.5|The signal appeared near a frequency of approximately fourteen hundred and twenty megahertz.
+matters|0.4|That number matters.
+hline|0.6|It is close to the twenty-one centimetre hydrogen line.
+abundant|0.4|Hydrogen is the most abundant element in the universe, and its characteristic radio emission is extremely important in astronomy.
+meeting|0.8|It also interested Seti researchers. If anyone out there wanted to be noticed, a frequency that every astronomer already watches would be a good place to call.
+remarkable|0.4|But the most remarkable feature wasn't simply the frequency.
+behaviour|0.7|It was the signal's behaviour.
+intensity|0.7|The recorded intensity rose, became stronger, reached a peak, and then fell away.
+important|0.4|That pattern was important.
+resembled|0.6|Because it resembled what astronomers would expect from a distant source, passing through the telescope's beam as Earth rotated.
+moved|0.8|Something appeared to move through the telescope's field of view.
+gone|2.4|And then, it was gone.
+@4
+daysafter|0.5|A few days later, the printout reached Jerry Eeman.
+examined|0.6|And as he went through the data, he noticed a sequence.
+c6|0.25|Six.
+cE|0.25|E.
+cQ|0.25|Q.
+cU|0.25|U.
+cJ|0.25|J.
+c5|0.8|Five.
+glance|0.3|At first glance, it looks like a random combination of letters and numbers.
+notrandom|0.6|But it wasn't random.
+code|0.5|Big Ear's computer used a simple code to represent signal intensity.
+numbers|0.3|Lower readings were written as numbers.
+letters|0.5|When the values became larger than nine, letters were used.
+relative|0.6|Each character represented the signal's strength, relative to the background noise.
+twelve|0.6|And each one covered twelve seconds: about ten seconds of listening, and about two for the computer to process.
+total|0.8|Six characters. Seventy-two seconds.
+began|0.3|The sequence began with six.
+climbE|0.2|Then it climbed to E.
+thenQ|0.2|Then Q.
+thenU|0.6|Then U.
+dropped|0.7|And finally dropped, through J, and five.
+u30|0.5|The letter U meant an intensity between thirty and thirty-one times the normal variation in the background noise.
+strong|0.6|In other words, the signal had become exceptionally strong.
+shape|0.4|And the shape of those six readings was particularly interesting.
+profile|0.7|It rose and fell in a pattern that closely matched the telescope's beam.
+spike|0.4|This was not just a random spike on a page.
+hadshape|0.5|It had a shape.
+serious|2.2|A shape that gave astronomers a reason to take it seriously.
+@5
+why72|0.8|So why did the signal last approximately seventy-two seconds?
+because|0.5|Because of the way Big Ear observed the sky.
+fixed|0.3|The telescope stayed still.
+carried|0.6|Earth's rotation carried the sky across its field of view.
+enter|0.7|A source would enter the beam, become stronger as it approached the centre, and then weaken as it moved out.
+consistent|0.6|And that passage takes about seventy-two seconds. The Wow signal fits it almost perfectly.
+complication|0.5|But there was a complication.
+twohorns|0.5|Big Ear used two feed horns, looking at slightly different parts of the sky.
+twice|0.6|A steady source should have appeared twice. Once in the first horn, and again, about three minutes later, in the second.
+once|1.0|The Wow signal appeared only once.
+switched|0.5|Either it switched on, or it switched off, in the minutes between.
+whichhorn|0.7|And the data could not show which of the two horns had received it.
+pinpoint|0.6|So astronomers were left with two possible patches of sky, and no way to choose between them.
+given|0.4|The signal had given them something remarkable.
+notenough|2.2|But it had not given them enough information to solve the mystery.
+@6
+tried|0.4|After the discovery, astronomers tried to find the signal again.
+repeat|0.7|But the universe did not repeat the performance.
+fifty|0.6|Big Ear's own team went back to the same region of sky, more than fifty times.
+vla|0.5|Years later, the Very Large Array in New Mexico searched. Then a radio telescope in Tasmania.
+never|0.9|Nothing resembling the original signal ever came back.
+central|0.5|And this is the central problem.
+single|0.4|A single detection can be extraordinary.
+without|0.8|But without a repeat observation, it is difficult to determine exactly what produced it.
+natural|0.5|Was it a natural astronomical phenomenon?
+interference|0.5|Was it interference from a human-made source?
+technological|0.9|Or was it something technological, from somewhere else?
+interesting|0.4|The signal had several interesting characteristics.
+notproven|0.7|But interesting is not the same as proven.
+absence|2.2|And without a second detection, the most important question remained unanswered.
+@7
+imagination|0.6|Naturally, one possibility captured the public imagination.
+aliens|1.1|What if the signal came from an extraterrestrial civilisation?
+notrandom7|0.4|The idea wasn't completely random.
+narrow7|0.25|The signal was narrow in frequency.
+strong7|0.25|It was unusually strong.
+beam7|0.6|And its intensity changed just like a distant source passing through the telescope's beam.
+candidate|0.5|Those were interesting characteristics for a Seti candidate.
+difference|0.8|But there is a major difference between a signal that is interesting, and a signal that proves intelligent life exists.
+nomessage|0.35|No message was decoded.
+nopattern|0.35|No repeating pattern was confirmed.
+notransmitter|0.35|No transmitter was identified.
+nosecond|0.9|And no second detection established that the signal was artificial.
+other|0.5|So other possibilities have been considered.
+human|0.6|Human-made interference is something scientists must investigate whenever they detect an unusual radio signal.
+comet|0.5|In twenty seventeen, one researcher proposed hydrogen gas around a passing comet.
+rejected|0.7|Members of the original Big Ear team rejected that idea. The comet, they said, was not in the right place.
+cloud|0.7|And in twenty twenty-four, another team proposed something stranger: a cold cloud of hydrogen, suddenly made to flash by a burst of energy from a distant star.
+testing|0.6|It is a serious idea. But it has not been confirmed.
+proposed|0.5|Proposed explanations are not the same as established solutions.
+honest|2.4|The honest scientific answer is that the source has not been conclusively identified.
+@8
+decades|0.6|Decades later, the search continued with far more advanced technology.
+bl|0.5|In twenty twenty-two, researchers with Breakthrough Listen targeted one particular star.
+sunlike|0.6|A star remarkably similar to our own Sun, about eighteen hundred light years away, in the region the signal came from.
+candidate8|0.5|It had been picked out as a possible candidate because of its position, and its physical properties.
+gbt|0.7|They used the Green Bank Telescope in West Virginia, and the Allen Telescope Array in California. For almost ten minutes, both were watching at the same time.
+searched|0.6|They searched for narrowband signals that could indicate technology.
+result|1.4|The result?
+none|0.9|No technosignature candidates were detected.
+notprove|0.4|That did not prove the star had never transmitted anything.
+notidentify|0.4|It did not identify the original source.
+notrule|0.6|And it did not rule out every other star in that region of sky.
+simply|0.9|It simply meant that this particular search found no evidence of an artificial signal.
+archive|0.7|Then, in twenty twenty-five, researchers returned to Big Ear's old paper records, and measured the signal again.
+revised|0.6|Their revised numbers suggest it was even stronger than anyone had thought. And they argue that a natural source is more likely than interference.
+still|2.2|But which natural source? That is still an open question.
+@9
+sowhat|0.9|So, what was the Wow signal?
+know1|0.3|We know when it was detected.
+know2|0.3|We know the telescope that recorded it.
+know3|0.3|We know the frequency region.
+know4|0.3|We know the six-character sequence that recorded its changing intensity.
+know5|0.3|We know why its shape attracted attention.
+know6|0.7|And we know that later searches failed to reproduce it.
+dontknow|1.3|But we still do not know what produced it.
+maybe1|0.5|Maybe it was a rare natural event.
+maybe2|0.5|Maybe it was interference we never fully identified.
+maybe3|1.1|Or perhaps it was something technological, that we have not been able to detect again.
+notclaim|0.5|We should not claim that aliens contacted Earth.
+notpretend|0.8|But we should not pretend that the observation never happened, either.
+somewhere|1.3|Because somewhere in the data collected on one night in nineteen seventy-seven, there is a signal that still refuses to give us a definitive answer.
+six|0.7|Six characters.
+seventytwo|0.7|Seventy-two seconds.
+oneword|1.3|One word, written in the margin.
+wowend|7.5|Wow.

@@ -1,0 +1,1056 @@
+1
+00:00:00,450 --> 00:00:02,789
+A man is checking pages of numbers.
+
+2
+00:00:02,909 --> 00:00:04,016
+Then, he stops.
+
+3
+00:00:04,565 --> 00:00:05,692
+Six characters.
+
+4
+00:00:05,992 --> 00:00:08,713
+He grabs a red pen, and writes one word.
+
+5
+00:00:09,063 --> 00:00:10,063
+Wow!
+
+6
+00:00:10,722 --> 00:00:12,630
+It was nineteen seventy-seven.
+
+7
+00:00:12,881 --> 00:00:15,376
+The signal lasted seventy-two seconds.
+
+8
+00:00:15,676 --> 00:00:17,443
+And it has never been heard again.
+
+9
+00:00:17,993 --> 00:00:20,991
+So let's go back, to one summer night in
+Ohio.
+
+10
+00:00:21,341 --> 00:00:23,389
+There was nobody at the controls.
+
+11
+00:00:23,640 --> 00:00:26,601
+Just a telescope, bigger than a football
+field,
+
+12
+00:00:26,601 --> 00:00:27,601
+listening.
+
+13
+00:00:27,680 --> 00:00:30,253
+Night after night, it heard the same
+thing.
+
+14
+00:00:30,253 --> 00:00:31,253
+Static.
+
+15
+00:00:31,273 --> 00:00:33,580
+Then, at eleven sixteen p.m.,
+
+16
+00:00:33,729 --> 00:00:35,591
+something rose out of the noise.
+
+17
+00:00:35,892 --> 00:00:40,441
+It climbed, and climbed, until it was
+thirty times stronger than the empty
+
+18
+00:00:40,441 --> 00:00:41,136
+sky.
+
+19
+00:00:41,136 --> 00:00:44,540
+Then it faded. Seventy-two seconds, start
+to finish.
+
+20
+00:00:44,990 --> 00:00:48,561
+Astronomers went back and listened, more
+than fifty times.
+
+21
+00:00:48,812 --> 00:00:49,956
+They found nothing.
+
+22
+00:00:50,856 --> 00:00:51,894
+So, what was it?
+
+23
+00:00:52,144 --> 00:00:53,114
+Nature?
+
+24
+00:00:53,114 --> 00:00:53,929
+Us?
+
+25
+00:00:53,929 --> 00:00:55,071
+Or someone else?
+
+26
+00:00:55,820 --> 00:00:58,144
+This is the story of the Wow! signal.
+
+27
+00:01:01,044 --> 00:01:05,274
+To understand what happened, you have to
+start with the machine that heard it.
+
+28
+00:01:05,714 --> 00:01:09,735
+It was called Big Ear, and it stood in a
+quiet field in Ohio.
+
+29
+00:01:10,225 --> 00:01:14,762
+It looked nothing like the giant dishes
+that swing around to follow the stars.
+
+30
+00:01:15,303 --> 00:01:20,732
+Big Ear was two enormous metal walls,
+facing each other across a metal floor.
+
+31
+00:01:21,222 --> 00:01:24,562
+One flat wall, more than a hundred metres
+long,
+
+32
+00:01:24,562 --> 00:01:27,404
+caught radio waves falling from the sky.
+
+33
+00:01:27,844 --> 00:01:30,834
+It threw them across the field to a curved
+wall,
+
+34
+00:01:30,834 --> 00:01:34,571
+and the curved wall squeezed them down
+into two metal horns.
+
+35
+00:01:35,160 --> 00:01:39,775
+The flat wall could tilt up and down. But
+the telescope could never turn.
+
+36
+00:01:40,265 --> 00:01:43,996
+So to sweep across the sky, it used
+something much bigger.
+
+37
+00:01:43,996 --> 00:01:45,604
+It used the whole planet.
+
+38
+00:01:46,094 --> 00:01:48,925
+As the Earth turned, the stars slid past,
+
+39
+00:01:48,925 --> 00:01:51,135
+one thin strip of sky at a time.
+
+40
+00:01:51,875 --> 00:01:55,602
+It wasn't looking for light. And it wasn't
+listening for sound.
+
+41
+00:01:56,042 --> 00:02:00,102
+It was catching radio waves, the same kind
+of thing as light,
+
+42
+00:02:00,102 --> 00:02:03,296
+but with waves far too long for our eyes
+to see.
+
+43
+00:02:04,036 --> 00:02:07,499
+The hunt had started years earlier, with a
+simple idea.
+
+44
+00:02:08,039 --> 00:02:12,558
+In nineteen fifty-nine, two physicists
+asked a dangerous question.
+
+45
+00:02:12,558 --> 00:02:15,366
+If somebody out there wanted to be found,
+
+46
+00:02:15,366 --> 00:02:16,941
+how would they call us?
+
+47
+00:02:17,481 --> 00:02:20,806
+Their answer was radio. And they ended
+with a warning.
+
+48
+00:02:21,347 --> 00:02:24,527
+If we never search, the chance of success
+is zero.
+
+49
+00:02:25,366 --> 00:02:28,527
+So people started to search. They called
+it SETI:
+
+50
+00:02:28,527 --> 00:02:31,429
+the search for extraterrestrial
+intelligence.
+
+51
+00:02:32,019 --> 00:02:35,368
+Big Ear joined that search in nineteen
+seventy-three.
+
+52
+00:02:35,368 --> 00:02:38,211
+It kept listening for more than twenty
+years.
+
+53
+00:02:38,611 --> 00:02:41,533
+Nobody at Big Ear was expecting a voice.
+
+54
+00:02:41,533 --> 00:02:43,360
+Or a picture. Or a hello.
+
+55
+00:02:43,800 --> 00:02:46,015
+They were hunting for something much
+simpler.
+
+56
+00:02:46,455 --> 00:02:49,625
+A signal that was narrow. A signal that
+was strong.
+
+57
+00:02:50,064 --> 00:02:53,830
+And a signal that ordinary space could not
+easily explain.
+
+58
+00:02:56,731 --> 00:02:59,515
+August fifteenth, nineteen seventy-seven.
+
+59
+00:03:00,055 --> 00:03:04,652
+It is late. Nobody is watching. One
+computer is listening alone.
+
+60
+00:03:05,193 --> 00:03:08,720
+It chops the radio sky into fifty narrow
+channels,
+
+61
+00:03:08,720 --> 00:03:12,176
+and measures every one of them, again, and
+again,
+
+62
+00:03:12,176 --> 00:03:13,176
+and again.
+
+63
+00:03:13,370 --> 00:03:15,774
+Then, in channel two, something appears.
+
+64
+00:03:16,364 --> 00:03:19,690
+It comes in near fourteen hundred and
+twenty megahertz.
+
+65
+00:03:19,690 --> 00:03:21,142
+And that number matters.
+
+66
+00:03:21,632 --> 00:03:25,413
+It sits right beside the natural radio
+glow of hydrogen,
+
+67
+00:03:25,413 --> 00:03:28,113
+the most common element in the universe.
+
+68
+00:03:28,703 --> 00:03:31,952
+Any astronomer, anywhere, would know that
+frequency.
+
+69
+00:03:32,442 --> 00:03:35,470
+So if you wanted to be noticed across the
+galaxy,
+
+70
+00:03:35,470 --> 00:03:37,819
+it might be a very good place to call.
+
+71
+00:03:38,559 --> 00:03:41,376
+But the strangest part wasn't the
+frequency.
+
+72
+00:03:41,376 --> 00:03:43,552
+It was the way the signal behaved.
+
+73
+00:03:44,042 --> 00:03:46,988
+It rose. It grew stronger. It reached a
+peak.
+
+74
+00:03:46,988 --> 00:03:48,493
+And then, it fell away.
+
+75
+00:03:49,183 --> 00:03:53,217
+That is exactly what you would expect from
+something very far away,
+
+76
+00:03:53,217 --> 00:03:56,648
+drifting through the telescope's view as
+the Earth turns.
+
+77
+00:03:57,238 --> 00:03:59,892
+It came from the direction of Sagittarius,
+
+78
+00:03:59,892 --> 00:04:02,735
+a constellation near the heart of our
+galaxy.
+
+79
+00:04:03,325 --> 00:04:04,667
+And then, it was gone.
+
+80
+00:04:05,707 --> 00:04:10,788
+Five days later, by pure coincidence,
+humans launched a message of their own.
+
+81
+00:04:11,278 --> 00:04:14,668
+Voyager Two left Earth, carrying a golden
+record,
+
+82
+00:04:14,668 --> 00:04:16,675
+in case anyone ever finds it.
+
+83
+00:04:19,575 --> 00:04:24,749
+Back in Ohio, no alarm had gone off. The
+computer simply printed the numbers,
+
+84
+00:04:24,749 --> 00:04:25,749
+and moved on.
+
+85
+00:04:26,162 --> 00:04:30,792
+The pages were collected, and carried to a
+volunteer named Jerry Ehman.
+
+86
+00:04:31,332 --> 00:04:35,540
+He read them by hand. Line after line.
+Page after page.
+
+87
+00:04:36,030 --> 00:04:39,248
+And there, buried in all those quiet
+little numbers,
+
+88
+00:04:39,248 --> 00:04:40,248
+he saw this.
+
+89
+00:04:40,581 --> 00:04:41,422
+Six.
+
+90
+00:04:41,422 --> 00:04:42,154
+E.
+
+91
+00:04:42,154 --> 00:04:42,941
+Q.
+
+92
+00:04:42,941 --> 00:04:43,691
+U.
+
+93
+00:04:43,691 --> 00:04:44,502
+J.
+
+94
+00:04:44,502 --> 00:04:45,502
+Five.
+
+95
+00:04:46,071 --> 00:04:50,746
+He circled all six, and in the margin, he
+wrote the word that would give the
+
+96
+00:04:50,746 --> 00:04:51,746
+signal its name.
+
+97
+00:04:52,280 --> 00:04:54,695
+It looks like a secret code. It isn't.
+
+98
+00:04:55,285 --> 00:04:59,718
+It is a measurement. Each character says
+how strong the signal was,
+
+99
+00:04:59,718 --> 00:05:02,232
+compared with the empty sky behind it.
+
+100
+00:05:02,772 --> 00:05:05,578
+For weak readings, the computer used
+numbers.
+
+101
+00:05:05,578 --> 00:05:08,072
+One, two, three, all the way up to nine.
+
+102
+00:05:08,562 --> 00:05:11,330
+But this signal got too strong for one
+digit.
+
+103
+00:05:11,330 --> 00:05:13,545
+So the computer switched to letters.
+
+104
+00:05:14,035 --> 00:05:16,886
+A meant ten. B meant eleven. And U meant
+thirty.
+
+105
+00:05:17,426 --> 00:05:21,276
+Most of that page is ones and twos. And in
+the middle of it,
+
+106
+00:05:21,276 --> 00:05:22,276
+a thirty.
+
+107
+00:05:22,595 --> 00:05:26,171
+Each character covered twelve seconds. Six
+characters.
+
+108
+00:05:26,171 --> 00:05:27,496
+Seventy-two seconds.
+
+109
+00:05:28,136 --> 00:05:29,364
+Now look at the shape.
+
+110
+00:05:29,804 --> 00:05:32,265
+Six. Up to E. Up to Q. Up to U.
+
+111
+00:05:32,655 --> 00:05:34,651
+Then down, through J, to five.
+
+112
+00:05:35,291 --> 00:05:38,200
+That isn't one random spike. That is a
+hill.
+
+113
+00:05:38,741 --> 00:05:41,523
+And the hill matched the telescope's own
+beam,
+
+114
+00:05:41,523 --> 00:05:42,551
+almost perfectly.
+
+115
+00:05:43,140 --> 00:05:45,814
+This is the moment it stopped being noise,
+
+116
+00:05:45,814 --> 00:05:47,151
+and became a mystery.
+
+117
+00:05:50,052 --> 00:05:52,964
+But why seventy-two seconds? Why not ten?
+
+118
+00:05:52,964 --> 00:05:54,314
+Why not a thousand?
+
+119
+00:05:54,904 --> 00:05:59,056
+Because that is how long Big Ear could see
+any single point in the sky.
+
+120
+00:05:59,596 --> 00:06:02,836
+Imagine you are standing still, holding a
+flashlight,
+
+121
+00:06:02,836 --> 00:06:05,098
+while the stars slide past your beam.
+
+122
+00:06:05,638 --> 00:06:08,062
+A star touches the edge, and it's faint.
+
+123
+00:06:08,062 --> 00:06:10,425
+It reaches the middle, and it's bright.
+
+124
+00:06:10,425 --> 00:06:12,425
+Then it slips out the other side.
+
+125
+00:06:13,066 --> 00:06:15,878
+That trip takes about seventy-two seconds.
+
+126
+00:06:15,878 --> 00:06:18,757
+And the Wow! signal fits it almost
+exactly.
+
+127
+00:06:19,446 --> 00:06:21,553
+But there was a problem. A big one.
+
+128
+00:06:22,094 --> 00:06:25,329
+Remember those two horns? They sat side by
+side,
+
+129
+00:06:25,329 --> 00:06:29,036
+and each one watched a slightly different
+patch of sky.
+
+130
+00:06:29,576 --> 00:06:32,144
+So a steady signal should show up twice.
+
+131
+00:06:32,144 --> 00:06:36,060
+Once in the first horn, and again, about
+three minutes later,
+
+132
+00:06:36,060 --> 00:06:37,060
+in the second.
+
+133
+00:06:37,599 --> 00:06:39,484
+The Wow! signal showed up once.
+
+134
+00:06:40,523 --> 00:06:43,460
+Somewhere in those few minutes, it either
+switched on,
+
+135
+00:06:43,460 --> 00:06:44,494
+or it switched off.
+
+136
+00:06:45,135 --> 00:06:47,896
+And the printout could not say which horn
+had caught it.
+
+137
+00:06:48,486 --> 00:06:51,610
+So astronomers were left with two patches
+of sky,
+
+138
+00:06:51,610 --> 00:06:53,778
+and no way to choose between them.
+
+139
+00:06:56,678 --> 00:06:59,357
+So they did the obvious thing. They went
+back,
+
+140
+00:06:59,357 --> 00:07:00,754
+and they listened again.
+
+141
+00:07:01,244 --> 00:07:04,631
+Big Ear's own team searched the same part
+of the sky,
+
+142
+00:07:04,631 --> 00:07:06,037
+more than fifty times.
+
+143
+00:07:06,527 --> 00:07:11,101
+In New Mexico, the giant dishes of the
+Very Large Array took a look.
+
+144
+00:07:11,591 --> 00:07:14,457
+On the far side of the world, in Tasmania,
+
+145
+00:07:14,457 --> 00:07:16,368
+another telescope tried too.
+
+146
+00:07:16,908 --> 00:07:17,908
+Nothing.
+
+147
+00:07:18,903 --> 00:07:20,971
+And then, Big Ear itself was gone.
+
+148
+00:07:21,511 --> 00:07:24,248
+In nineteen ninety-eight, it was torn
+down,
+
+149
+00:07:24,248 --> 00:07:26,221
+to make room for a golf course.
+
+150
+00:07:26,911 --> 00:07:31,226
+The only machine that ever heard the
+signal does not exist any more.
+
+151
+00:07:31,966 --> 00:07:34,774
+And this is the real problem. In science,
+
+152
+00:07:34,774 --> 00:07:36,075
+once is not enough.
+
+153
+00:07:36,615 --> 00:07:40,599
+One sighting can be extraordinary. But if
+it never happens again,
+
+154
+00:07:40,599 --> 00:07:41,702
+you can't test it.
+
+155
+00:07:42,242 --> 00:07:43,578
+You can only wonder.
+
+156
+00:07:46,478 --> 00:07:48,195
+So let's line up the suspects.
+
+157
+00:07:48,736 --> 00:07:51,883
+Suspect number one. The one everybody
+wants.
+
+158
+00:07:51,883 --> 00:07:52,883
+Aliens.
+
+159
+00:07:53,074 --> 00:07:55,496
+And honestly, the idea isn't crazy.
+
+160
+00:07:55,986 --> 00:08:00,763
+The signal was narrow. It was strong. And
+it seemed to move with the stars.
+
+161
+00:08:01,302 --> 00:08:05,129
+On paper, it looked a lot like the thing
+they had been waiting for.
+
+162
+00:08:05,719 --> 00:08:07,670
+But space has fooled us before.
+
+163
+00:08:08,070 --> 00:08:13,296
+In nineteen sixty-seven, astronomers found
+a radio pulse that ticked as
+
+164
+00:08:13,296 --> 00:08:17,491
+steadily as a clock. Half joking, they
+labelled it L.G.M.
+
+165
+00:08:17,491 --> 00:08:18,742
+Little green men.
+
+166
+00:08:19,092 --> 00:08:21,632
+It was a new kind of star. A pulsar.
+
+167
+00:08:22,232 --> 00:08:25,215
+Because interesting is not the same as
+proven.
+
+168
+00:08:25,805 --> 00:08:27,872
+No message was ever decoded.
+
+169
+00:08:28,262 --> 00:08:30,265
+No pattern was ever confirmed.
+
+170
+00:08:30,655 --> 00:08:32,613
+No transmitter was ever found.
+
+171
+00:08:33,003 --> 00:08:35,009
+And nobody ever heard it twice.
+
+172
+00:08:35,749 --> 00:08:38,965
+Even Jerry Ehman, the man who wrote the
+word,
+
+173
+00:08:38,965 --> 00:08:43,610
+refused to say it was aliens. He would not
+draw vast conclusions,
+
+174
+00:08:43,610 --> 00:08:45,683
+he said, from half vast data.
+
+175
+00:08:46,283 --> 00:08:48,008
+Suspect number two. Us.
+
+176
+00:08:48,548 --> 00:08:51,818
+Our own planet is noisy. Satellites,
+aircraft,
+
+177
+00:08:51,818 --> 00:08:53,809
+radar, all shouting at once.
+
+178
+00:08:54,349 --> 00:08:57,647
+And we have fooled ourselves before. For
+years,
+
+179
+00:08:57,647 --> 00:09:02,278
+a telescope in Australia kept catching
+mysterious bursts of radio.
+
+180
+00:09:02,868 --> 00:09:05,852
+In twenty fifteen, they finally found the
+source.
+
+181
+00:09:06,392 --> 00:09:08,961
+Somebody was opening the microwave oven,
+
+182
+00:09:08,961 --> 00:09:10,438
+before it had finished.
+
+183
+00:09:11,278 --> 00:09:14,639
+But the frequency of the Wow! signal is
+protected.
+
+184
+00:09:14,639 --> 00:09:19,210
+It's kept clear for astronomy. Nobody is
+supposed to transmit there.
+
+185
+00:09:19,851 --> 00:09:21,966
+Suspect number three. A comet.
+
+186
+00:09:22,455 --> 00:09:27,762
+In twenty seventeen, one researcher blamed
+the hydrogen gas around a passing
+
+187
+00:09:27,762 --> 00:09:28,762
+comet.
+
+188
+00:09:28,772 --> 00:09:32,087
+Members of the original Big Ear team
+disagreed.
+
+189
+00:09:32,087 --> 00:09:35,261
+The comet, they said, was in the wrong
+place.
+
+190
+00:09:36,000 --> 00:09:39,329
+And suspect number four is the strangest
+of them all.
+
+191
+00:09:39,869 --> 00:09:44,576
+In twenty twenty-four, a team proposed a
+cold cloud of hydrogen,
+
+192
+00:09:44,576 --> 00:09:46,268
+drifting in deep space.
+
+193
+00:09:46,759 --> 00:09:50,251
+Then, a sudden burst of energy from a
+distant star,
+
+194
+00:09:50,251 --> 00:09:53,537
+and the whole cloud flashes, like a camera
+bulb.
+
+195
+00:09:54,227 --> 00:09:58,234
+It's a serious idea. But so far, nobody
+has confirmed it.
+
+196
+00:09:58,874 --> 00:10:02,722
+Four suspects. And not enough evidence to
+convict any of them.
+
+197
+00:10:05,623 --> 00:10:09,198
+In twenty twelve, thirty-five years after
+that night,
+
+198
+00:10:09,198 --> 00:10:11,019
+people even sent an answer.
+
+199
+00:10:11,559 --> 00:10:14,528
+Thousands of short messages from the
+public,
+
+200
+00:10:14,528 --> 00:10:17,969
+beamed into space from a giant dish in
+Puerto Rico.
+
+201
+00:10:18,709 --> 00:10:21,965
+And then, in twenty twenty-two, the search
+came back,
+
+202
+00:10:21,965 --> 00:10:23,316
+with much better ears.
+
+203
+00:10:23,856 --> 00:10:27,276
+A project called Breakthrough Listen
+picked out one star.
+
+204
+00:10:27,816 --> 00:10:31,832
+It's a lot like our own Sun, eighteen
+hundred light years away,
+
+205
+00:10:31,832 --> 00:10:33,680
+in the right part of the sky.
+
+206
+00:10:34,270 --> 00:10:37,222
+Two telescopes, on opposite sides of
+America,
+
+207
+00:10:37,222 --> 00:10:41,158
+stared at it. For almost ten minutes, they
+watched together.
+
+208
+00:10:41,748 --> 00:10:44,217
+They searched for any trace of technology.
+
+209
+00:10:44,707 --> 00:10:45,707
+The result?
+
+210
+00:10:46,811 --> 00:10:47,811
+Silence.
+
+211
+00:10:48,570 --> 00:10:51,158
+That doesn't prove that nobody is there.
+
+212
+00:10:51,158 --> 00:10:54,327
+It only means that this search, of this
+one star,
+
+213
+00:10:54,327 --> 00:10:55,327
+found nothing.
+
+214
+00:10:55,823 --> 00:11:01,067
+Then, in twenty twenty-five, researchers
+opened Big Ear's old paper records,
+
+215
+00:11:01,067 --> 00:11:03,137
+and measured everything again.
+
+216
+00:11:03,678 --> 00:11:08,202
+And the Wow! signal got bigger. It was
+even stronger than anyone had thought.
+
+217
+00:11:08,892 --> 00:11:12,689
+They argue that nature is now a better
+suspect than we are.
+
+218
+00:11:13,279 --> 00:11:16,005
+But which part of nature? Nobody knows.
+
+219
+00:11:18,905 --> 00:11:20,604
+So. What was the Wow! signal?
+
+220
+00:11:21,244 --> 00:11:22,505
+We know when it came.
+
+221
+00:11:22,895 --> 00:11:24,133
+We know what heard it.
+
+222
+00:11:24,523 --> 00:11:25,921
+We know the frequency.
+
+223
+00:11:26,311 --> 00:11:28,441
+We know what those six characters mean.
+
+224
+00:11:28,831 --> 00:11:30,817
+And we know that it never came back.
+
+225
+00:11:31,557 --> 00:11:33,536
+But we still do not know what made it.
+
+226
+00:11:34,676 --> 00:11:36,782
+Maybe it was something rare in nature.
+
+227
+00:11:37,322 --> 00:11:38,522
+Maybe it was us.
+
+228
+00:11:39,062 --> 00:11:42,813
+Or maybe it was something we have not been
+able to hear again.
+
+229
+00:11:43,853 --> 00:11:46,135
+We can't claim that aliens called Earth.
+
+230
+00:11:46,725 --> 00:11:48,900
+But we can't pretend that nothing
+happened,
+
+231
+00:11:48,900 --> 00:11:49,900
+either.
+
+232
+00:11:50,194 --> 00:11:52,832
+Because somewhere in a stack of old paper,
+
+233
+00:11:52,832 --> 00:11:57,732
+from one summer night, there is a signal
+that still refuses to explain itself.
+
+234
+00:11:58,872 --> 00:11:59,999
+Six characters.
+
+235
+00:12:00,639 --> 00:12:02,111
+Seventy-two seconds.
+
+236
+00:12:02,751 --> 00:12:04,843
+And one word, written in the margin.
+
+237
+00:12:06,083 --> 00:12:07,083
+Wow!

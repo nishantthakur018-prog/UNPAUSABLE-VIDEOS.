@@ -1,0 +1,12 @@
+pen|4|pen,|2.0|He grabbed a red pen, and wrote one word.
+wow|0|Wow!|4.0|Wow!
+ohio|3|Ohio|6.5|A telescope in Ohio had heard something.
+nobody|1|nobody|8.5|And nobody was there.
+climb|3|thirty|12.0|It climbed, to thirty times stronger than the empty sky.
+gone|6|gone.|16.5|Seventy-two seconds later, it was gone.
+fifty|7|fifty|19.0|They went back and listened, more than fifty times.
+nothing|0|Nothing.|20.5|Nothing.
+nature|0|Nature?|22.0|Nature?
+us|0|Us?|23.0|Us?
+else|1|someone|24.0|Or someone else?
+title|4|Wow!|27.0|The story of the Wow! signal.
