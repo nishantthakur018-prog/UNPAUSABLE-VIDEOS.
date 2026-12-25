@@ -278,7 +278,7 @@ def floaters(f):
             sh=KF(f,SPD)>.3;p.z+=(.004*abs(sin(f*1.7+h*9)) if sh else 0)+(.02*exp(-(f-286)/2)*h if 286<=f<300 else 0)
         else:
             # weightless: drift up slowly, turning
-            t=max(0,f-470-del_*20);up=.0009*h*t+.0000035*t*t*h;p.z+=min(up,.9*h)
+            t=max(0,f-470-del_*20);up=.003*h*t+.00002*t*t*h;p.z+=min(up,.9*h)
             p.x+=.0006*sp[0]*t;p.y+=.0006*sp[1]*t;r=r+Vector(sp)*.012*t
             if f>=590:  # moving away from the centre: gravity is back, and it points at the ceiling
                 g=f-590;p.z=min(2.32,p.z+.00055*g*g);r=r+Vector(sp)*.02*g*(p.z<2.32)
