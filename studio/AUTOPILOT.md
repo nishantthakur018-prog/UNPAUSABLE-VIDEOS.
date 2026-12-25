@@ -61,7 +61,15 @@ post must always be ready by tonight's report. If a limit is hit, do it on the n
 2. Going Down Part 4, The Other Side -> 9 Jan (the ending). Part 3 ends: car passed the centre, things fell UP to the ceiling,
    display counts back up (-6291 km at the end). Part 4: rising through core and mantle to the other side, doors open, we see who
    pressed the button. Start from source3/p3.py (same car, hand dent, display).
-3. Then new ideas chosen from the scoreboard: body questions and "your eyes/brain are fooled" first.
+   Recipe applied (see GOING_DOWN/STORY.md "Part 4 plan"): 25-30 s, frame 1 = doors already opening a crack with light
+   pouring in, question "Who pressed the button?"; job = "guess before the doors open, comment it"; ending loops into
+   Part 1's first shot. Also the series finale: last 2 s say what the next series is.
+3. Then new ideas chosen from the scoreboard: body questions and "your eyes/brain are fooled" first. Each one has a job:
+   - Blind spot test: "Close your left eye. Where did the dot go?" (job: do the test; facts: optic nerve blind spot).
+   - "Count the cyan balls" attention test with something odd walking through (job: count; payoff: did you see it?). Own scene,
+     not a copy of any known test video.
+   - "Which line is longer?" built live in 3D, then rotated to show the trick (job: pick one before the turn).
+   Fact-check each before scripting (sources in the script file).
 Build at most one video per run, and only while fewer than 7 days are scheduled ahead OR a queue item above is unbuilt.
 A long render may continue over several runs: push finished frames/segments or notes so the next run resumes.
 Before the full render check 6-8 cheap stills. QC: 1080x1920, no unplanned black, peak below -1 dB, captions readable.
@@ -77,13 +85,32 @@ If QC fails, do not post; say so in the report. Upload route: push the MP4 (<95 
 6. We posted balloon and glass twice on Instagram and TikTok. Never again.
 Small sample: treat these as working rules to test, not proof.
 
-## Build rules from that
+## Build rules from that (updated 25 Dec evening after the chart review, Nishant: "learn from your mistakes")
 - 20-35 s. Over 45 s only when a test says it holds.
-- Frame 1 = the strangest image, already moving, with a question of max 7 words. No logo, intro or slow fade.
+- Frame 1 = the strangest image, already moving, with a question of max 7 words, about the VIEWER ("you", "your") where possible.
+  No logo, intro or slow fade.
+- GIVE THE VIEWER A JOB. Every top video had one (pause it, spot it, guess before the answer, test your memory/eyes).
+  The job is set in the first 3 s and paid off at the end. A video with no job is not built.
 - Something new every 2-3 s. The answer comes in the last 3 s and the last frame flows into the first (loop).
-- One reason to share or comment inside the video (a test, a bet, a "send this to...").
-- One reason to follow: a named series and a real next part.
+- One reason to share or comment inside the video, tied to the job ("what did you get?", "send this to someone who fails it").
+- One reason to follow: a named series and a real next part, said on screen in the last 2 s ("Part 2 tomorrow").
 - Change ONE thing per test (hook, length, topic or ending) and write down which.
+
+## Mistakes we made -> what we do now
+| Mistake | Proof | Now |
+|---|---|---|
+| Long explainers (60-90 s) | 21-35% watched on YT, under 210 IG views | 20-35 s only |
+| Good topic, slow start (Feet smell 40 s) | 25% IG watched | strangest image + question on frame 1, no build-up |
+| Videos that only explain | the 5 videos over 1,000 IG views all gave a job or looped | every video gives the viewer a job |
+| Same video posted twice (glass, balloon) | duplicates on IG/TikTok | vidiq_social_post_list before every post |
+| No reason to follow | 6 YT subs from ~8,500 views | named series + "Part N tomorrow" on screen |
+| Title too long for phones (Ep 1, 62 chars) | cut off on mobile | titles max ~55 characters |
+| Evening run had no credits for stats (25 Dec: balance 4) | no numbers that night | the free daily credits are for stats only; no other run spends them |
+
+## Pre-build checklist (answer all 6 in the script file before any render; if one is "no", fix the script first)
+1. Is it 20-35 s?  2. What is on frame 1, and is it already moving?  3. What is the on-screen question (max 7 words)?
+4. What is the viewer's job, and where is it paid off?  5. Does the last frame flow into the first?
+6. What makes them follow (series name + next part)?
 
 ## Finished videos stay as they are (Nishant, 25 Dec)
 "Don't cut the videos or anything, keep them as they are, don't change them." Never cut, shorten, re-edit or swap a finished video,

@@ -37,3 +37,15 @@ Rendered with `p2.py`, `post2.py`, `audio2.py`.
   although the car never turned around. Part 4 = The Other Side.
 - The elevator, the liquid seen through glass and the crystals are a fictional 3D illustration; nobody can go there.
 Rendered with `source3/p3.py` (Blender 5.3 via pip bpy), `post3.py`, `audio_p3.py` (helpers_audio.py). 690 frames, 24 fps, 28.75 s.
+
+## Part 4 plan (written 25 Dec evening, with the new build rules: viewer job, frame-1 question, loop)
+Not built yet. Start from source3/p3.py (same car, hand dent, display). Target 25-30 s.
+- Frame 1 (0-2 s): doors already open a crack, light pouring in, display racing up toward 0 km. On screen: "WHO PRESSED THE BUTTON?"
+- 2-4 s, the job: "Guess before the doors open. Comment it." (small caption, stays up 2 s).
+- 4-20 s: rising back through core, mantle and crust in fast beats (new thing every 2-3 s): orange glow -> green mantle rock ->
+  dark crust -> the knocking from Part 2 again, now from OUTSIDE the doors. Display counts up to 0.
+- 20-26 s: doors open on the same ocean-floor lobby as Part 1's first shot (the reveal of who pressed it lives here: decide the
+  reveal in the script with the pre-build checklist; keep it fiction and no real people).
+- 26-28 s: the call button lights up again by itself -> last frame = Part 1's first frame (loop the whole series).
+  Last 2 s text: "GOING DOWN. Start from Part 1." plus the next series name once chosen.
+Facts: re-use Part 2/3 sources (crust, mantle, core depths). Description says it is fiction based on research.
