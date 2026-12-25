@@ -79,3 +79,4 @@
   Pipeline still ON HOLD (BRAINQUAKE switch) -> nothing built. Stats/followers: none (vidIQ stats tools are paid) -> milestones unchanged.
   Comments: not replied (vidIQ comment tools are paid; no PC). vidIQ credits used: 0.
 - 2026-12-25 01:30 Berlin (chat): Skeleton lake, One Second 1-4, Going Down 1-2 scheduled on TikTok/IG/FB for 1-7 Jan. YouTube uploads queued in AUTOPILOT.md. Autopilot rules written.
+- 2026-12-25 01:45 Berlin (chat): SEO pass on 12 YouTube drafts. Instagram captions cut to 5 hashtags (Jupiter, asteroid, ghost ship, Ep 2-5). Ep 5 Instagram now uses the 30 s cut.

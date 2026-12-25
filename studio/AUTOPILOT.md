@@ -17,11 +17,19 @@ The old OBJECT/PAUSE plan (plan_30d.csv) and longform_plan.csv are retired. Neve
 
 ## YouTube queue (max 3 uploads a day, resets 09:00 Berlin)
 TikTok, Instagram and Facebook are ALREADY scheduled for all of these. Only the YouTube destination is open.
-Read the draft, use its current revision, publish only the YouTube publicationId, set publishAt if it is missing.
-Two separate one-off tasks upload ghost ship, Ep 1, Ep 2 (25 Dec 09:12) and Ep 3, Ep 4 (26 Dec 09:12): check, do not double them.
+Titles, descriptions and tags were SEO-checked on 25 Dec and are saved in the drafts (copies in studio/SEO). Do not rewrite them.
+BEFORE EVERY YouTube publish: call vidiq_social_post_draft_update with that YouTube destination, privacyStatus "public" and publishAt =
+the go-live time below, check that the answer shows that scheduledFor time, then publish only that publicationId with the new revision.
+Without a publishAt the video would go public at once. First check vidiq_social_post_list: never upload one twice.
+(Two older one-off tasks at 09:12 on 25 and 26 Dec may have uploaded some of the first five, or skipped them because the text changed.)
 
-| Upload on | Video | Goes live 18:00 | postId | YouTube publicationId |
+| Upload on | Video | Goes live 18:00 Berlin | postId | YouTube publicationId |
 |---|---|---|---|---|
+| 25 Dec | Mary Celeste | 27 Dec | 8db02bb9-a0a0-449d-807e-d255a5e97391 | 44894260-bac7-4674-a046-2ab1a7571db9 |
+| 25 Dec | Ep 1 Darker square | 28 Dec | b097a311-b2a1-44dd-9b13-489625c6c6ed | 9ceb04cf-0de7-4a9f-be29-504595a13b35 |
+| 25 Dec | Ep 2 False memory | 29 Dec | b512e0b6-e3d3-459e-baf7-df7167f8fa50 | a992ee4b-e457-4d5c-8617-6f2a15b08232 |
+| 26 Dec | Ep 3 Tickle | 30 Dec | 50a033b2-a872-429d-aeb5-ca2a09165043 | 63116ca4-8bcb-430c-912e-9325ee6597af |
+| 26 Dec | Ep 4 Moving rocks | 31 Dec | 2f44b764-2ecc-4e31-a675-f9aee5c08c5e | 71c72710-e1bd-41e6-9d19-e4e365672ea5 |
 | 26 Dec | Ep 5 Skeleton lake | 1 Jan | 4d82a095-283e-479c-ad68-b537128c77ed | 98a88653-53c9-48b1-90ea-c9a61041251e |
 | 27 Dec | One Second 1 | 2 Jan | 2bc68a1e-2535-4075-b4b8-60c17f4095a4 | 2daf3844-cd6d-499d-9577-3bcc47405579 |
 | 27 Dec | One Second 2 | 3 Jan | 950f3f6f-42f3-490d-8e38-6505a165fbd0 | f2467874-8d35-4853-89cc-0d024099109e |
@@ -29,6 +37,21 @@ Two separate one-off tasks upload ghost ship, Ep 1, Ep 2 (25 Dec 09:12) and Ep 3
 | 28 Dec | One Second finale | 5 Jan | 6ff6d727-cb4f-4fcf-ab7f-ab64ac70ef52 | 1c18c22a-5bca-47e6-9e77-a3070e84bc79 |
 | 28 Dec | Going Down 1 | 6 Jan | 60aee117-2356-4877-b709-22091eed0d5e | 494827ce-33ab-4d09-8ee8-2ec80f170447 |
 | 28 Dec | Going Down 2 | 7 Jan | adad3f00-a844-41ff-85d9-3b4f0cebc043 | e4b0b2a2-42d7-4078-97ec-1c5a9cba3ef3 |
+
+Rolling rule after that: when one video has gone out, prepare and schedule the next. Nothing has to be scheduled far ahead; tomorrow's
+post must always be ready by tonight's report. If a limit is hit, do it on the next run.
+
+## SEO for every new video (load the yt-seo, yt-title and yt-human skills if listed)
+- Pick one main search phrase and 2-3 others: what a person would type. Once a week, one vidiq_keyword_research call (5 credits) if credits allow.
+- YouTube title: main phrase + curiosity, up to 60 characters or so, no hashtags in it. Never promise what the video doesn't show.
+- YouTube description: main phrase in the first sentence (first 150 characters), what happens, one question, sources, the
+  "may not be 100% exact" line, 3 hashtags (2 topic + #shorts). Tags: phrase, variations, misspellings, under 500 characters.
+- Instagram: main phrase in the first line, hard limit 5 hashtags. TikTok: one or two lines with the phrase, 4-5 hashtags. Facebook: 3-4.
+- The phrase should also be on screen or spoken in the first seconds: the apps read that too.
+- Long videos: chapters from 0:00, at least three, each 10 s or longer. Curiosity thumbnail (2-4 words).
+- Run seocheck.py and humanizer.py; fix what they flag. Write captions fresh for each platform.
+- SEO helps search. Shorts, Reels and TikTok mostly spread through the feed, so hook and watch time come first.
+- When changing a SCHEDULED post, send its media id again: without it the old post is cancelled and nothing replaces it.
 
 ## Build queue (top first)
 1. Going Down Part 3, The Core -> 8 Jan. Source and story: branch claude/lucid-volta-jeup4q, studio/GOING_DOWN
