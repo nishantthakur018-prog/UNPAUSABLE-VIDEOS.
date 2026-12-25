@@ -57,3 +57,9 @@
 ## 2026-12-25 - first real numbers (all three platforms)
 - See AUTOPILOT.md 'What the numbers say' and scoreboard.csv. Main mistake: long explainers; viewers leave after 6-13 s.
 - Change now: new videos 20-35 s, question in frame 1, looping end.
+
+## 2026-12-25 - build notes from Going Down Part 3
+- Cloud render works without Blender: `pip install bpy==5.3.1` in a venv; 540x960 at 12 spp ~17 s/frame on 2 cores (690 frames ~3.3 h).
+- AgX turns bright emission pale/white: keep emission strengths around 1-2 for coloured glow (orange stays orange).
+- ffmpeg alimiter needs `level=0`, otherwise it auto-normalises to 0 dB. Use `volume=1.3,alimiter=limit=0.6:level=0`.
+- Floating needs visible lift (shadow gap): small rises read as "lying on the floor" in stills.

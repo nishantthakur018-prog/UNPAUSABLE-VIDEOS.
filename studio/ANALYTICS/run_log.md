@@ -86,3 +86,9 @@
   Today's 18:00 Jupiter: TikTok + IG + FB scheduled 17:00 UTC, YT 4RcLT-lUkmY uploaded -> all four set. Daily credits already claimed
   today (nothing added); 0 credits spent. Build: Going Down Part 3 The Core started: facts sourced (NatGeo, Illinois Physics Van),
   script/captions, p3.py, audio, post written; stills checked; full render running (frames pushed to autopilot/going-down-3-frames).
+- 2026-12-25 ~14:55 Berlin (same run, continued): Going Down Part 3 The Core FINISHED. Render 540x960 12 spp (bpy 5.3.1, ~17 s/frame),
+  post to 1080x1920 with captions, sound by audio_p3.py. QC passed: 1080x1920, 24 fps, 28.75 s, no black frames, peak -4.2 dB, mean -17.2 dB,
+  48 MB, captions checked on 8 stills. Facts sourced (NatGeo Core, Illinois Physics Van). Posted: postId bc7e4231-8991-4c5d-b676-fbb60d53b3dc,
+  TikTok + IG + FB scheduled 8 Jan 17:00 UTC; YouTube draft 6c80ed8c (upload with the 29 Dec batch, queue row added).
+  Test note (one change): weightless scene + "falls up" twist as the series hook; compare Part 3 retention vs Part 2.
+  Frames kept on branch autopilot/going-down-3-frames. vidIQ credits used: 0.

@@ -37,6 +37,7 @@ Without a publishAt the video would go public at once. First check vidiq_social_
 | 28 Dec | One Second finale | 5 Jan | 6ff6d727-cb4f-4fcf-ab7f-ab64ac70ef52 | 1c18c22a-5bca-47e6-9e77-a3070e84bc79 |
 | 28 Dec | Going Down 1 | 6 Jan | 60aee117-2356-4877-b709-22091eed0d5e | 494827ce-33ab-4d09-8ee8-2ec80f170447 |
 | 28 Dec | Going Down 2 | 7 Jan | adad3f00-a844-41ff-85d9-3b4f0cebc043 | e4b0b2a2-42d7-4078-97ec-1c5a9cba3ef3 |
+| 29 Dec | Going Down 3 The Core | 8 Jan | bc7e4231-8991-4c5d-b676-fbb60d53b3dc | 6c80ed8c-a68a-48b5-adf5-c98c992d2329 |
 
 Rolling rule after that: when one video has gone out, prepare and schedule the next. Nothing has to be scheduled far ahead; tomorrow's
 post must always be ready by tonight's report. If a limit is hit, do it on the next run.
@@ -54,9 +55,11 @@ post must always be ready by tonight's report. If a limit is hit, do it on the n
 - When changing a SCHEDULED post, send its media id again: without it the old post is cancelled and nothing replaces it.
 
 ## Build queue (top first)
-1. Going Down Part 3, The Core -> 8 Jan. IN PROGRESS: script, facts, code and sound on main in studio/GOING_DOWN
-   (STORY.md 'Part 3 facts', source3/BUILD_NOTES.md). Frames render on branch autopilot/going-down-3-frames; resume there.
-2. Going Down Part 4, The Other Side -> 9 Jan (the ending; Part 3 ends on a cliffhanger).
+1. DONE 25 Dec: Going Down Part 3, The Core (studio/GOING_DOWN/PART_3_THE_CORE.mp4, 28.75 s). TikTok/IG/FB scheduled 8 Jan 18:00;
+   YouTube in the queue above. Code in studio/GOING_DOWN/source3 (p3.py, post3.py, audio_p3.py, BUILD_NOTES.md).
+2. Going Down Part 4, The Other Side -> 9 Jan (the ending). Part 3 ends: car passed the centre, things fell UP to the ceiling,
+   display counts back up (-6291 km at the end). Part 4: rising through core and mantle to the other side, doors open, we see who
+   pressed the button. Start from source3/p3.py (same car, hand dent, display).
 3. Then new ideas chosen from the scoreboard: body questions and "your eyes/brain are fooled" first.
 Build at most one video per run, and only while fewer than 7 days are scheduled ahead OR a queue item above is unbuilt.
 A long render may continue over several runs: push finished frames/segments or notes so the next run resumes.
