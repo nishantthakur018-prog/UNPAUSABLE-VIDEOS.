@@ -10,7 +10,7 @@ Grid: 120 BPM (one beat = 15 frames). Made from the same file that drives the pi
 | 18 | tension, hats get faster | hard questions |
 | 22 / 24 / 26 | three heavy hits | 365 / 12 / 8,760 |
 | 28 | collapse, tail | everything falls into one point |
-| 29.2 - 30.4 | near silence | dark |
+| 29.3 - 30.4 | near silence | dark |
 | 30.5 | piano, long reverb | quiet talk |
 | 41 | motif returns warmer | notebook |
 | 50 | snare build, rising noise | the road |

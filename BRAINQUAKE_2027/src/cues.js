@@ -21,7 +21,7 @@ const E=(t,name,g=1)=>({t:at(t),name,g});
 export const STEPS=[59.0,59.5,60.0,60.5,61.0].map(x=>at(x)).concat([63,63.75,64.5,65.25].map(x=>at(x)));
 // sound events (one per visible action) -> tools/make_sfx.py
 export const SFX=[E(.0,'key'),E(1,'boot'),E(2,'impact'),E(3.0,'shatter',.7),E(4,'impact',.9),E(6.4,'whoosh'),E(7.35,'click'),
- E(21,'glitch'),E(21.3,'riser_short'),E(22,'impact'),E(23.55,'pages'),E(24,'impact',.9),E(26,'impact'),E(26,'swarm'),E(28,'collapse'),E(29,'sub',.9),
+ E(21,'glitch'),E(21.3,'riser_short'),E(22,'impact'),E(23.55,'pages'),E(24,'impact',.9),E(26,'impact'),E(26,'swarm'),E(28,'collapse'),E(29,'sub',.22),
  E(38,'sub',.55),E(40.2,'cloth',.6),E(41.6,'book'),E(42.55,'pen_up'),E(49.35,'line'),E(50,'tick_soft'),E(52,'impact'),E(53.6,'whoosh',.6),
  E(55,'lid'),E(56.5,'clock'),E(57.5,'chair'),E(61.5,'handle'),E(62,'door'),E(62,'impact',.8),E(66,'impact',.7),E(67.0,'impact',.8),E(68,'line'),E(68.5,'impact',.6),E(70.5,'whoosh',.5),E(73,'brand')];
 CHAT.forEach(m=>{(m.keys||[]).forEach((t,i)=>SFX.push({t,name:m.text[i]===' '?'space':'key',g:.75+rnd(i*7+t)*.4,v:Math.floor(rnd(i*3+t*11)*6)}));SFX.push({t:m.t,name:m.who==='me'?'send':'reply',g:1});if(m.who==='me')SFX.push({t:m.t-.03,name:'enter',g:1})});

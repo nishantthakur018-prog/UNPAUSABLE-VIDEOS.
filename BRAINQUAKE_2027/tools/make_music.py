@@ -116,7 +116,7 @@ ir_t=T(3.4);ir=rg.normal(size=(len(ir_t),2))*np.exp(-ir_t*2.1)[:,None];ir=filt(f
 def gate(x,a,b,g,f=.012):
     i,j=int(a*SR),int(b*SR);n=int(f*SR);x[i-n:i]*=np.linspace(1,g,n)[:,None];x[i:j]*=g;x[j:j+n]*=np.linspace(g,1,n)[:,None]
 m=music*duck[:,None]
-gate(m,27.92,28.0,0);gate(dry,27.92,28,0);gate(m,28.05,29.9,.15);gate(wv,29.15,30.3,.10,.4)
+gate(m,27.92,28.0,0);gate(dry,27.92,28,0);gate(m,28.05,29.95,.04);gate(dry,28.9,30.3,.0,.5);gate(wv,29.0,30.4,.03,.5)
 gate(m,51.88,52,0);gate(dry,51.88,52,0);gate(m,55.0,55.5,.0);gate(wv,55.05,56.2,.12,.15);gate(m,61.80,62,0);gate(wv,61.80,62,.15);gate(m,72.6,73,0);gate(dry,72.6,73,0)
 mix=(m+dry+wv*.55)[:N]
 # lid closes at 55: the whole track is swallowed between 54 and 55 by a closing low-pass
