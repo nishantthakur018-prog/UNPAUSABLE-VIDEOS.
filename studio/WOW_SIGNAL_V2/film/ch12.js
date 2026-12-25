@@ -4,8 +4,8 @@ const { C, THREE, stage, light, paper, grp, lit, stars, sky, planet, rays, word,
 const Z = id => at(id, -1); caps({ a15: 0 });
 /** chapter(id, start, number, words, art): a magazine cover for each chapter */
 export function chapter(id, a, n, txt, [c1, c2, c3], art, tr = 'page') { shot(id, a, () => {
-  const S = stage({ key: [-.75, .85, 1.0], int: 2.7, span: 12, fill: .7, bg: c2 }); light(0, .5, -5, c3, .8, 6); paper(shape(rect(44, 26)), { color: c2, z: -4 }); const ry = rays(20, 24, c1, { z: -3.6, tr: .9 }); const g = art(S) || {}; const no = grp(null, -6.0, 3.2, 1.2); paper(shape(star(1.25, .82, 14)), { color: C.red, parent: no }); word(String(n), { font: 'S', size: 1.5, color: C.cream, parent: no, y: -.52, z: .12 });
-  const w = word(txt, { font: 'S', size: Math.min(2.7, 20.5 / txt.length), color: C.cream, layers: [[C.red, .09], [C.brown, .18]], th: .3, y: -3.0, z: 1.4 }); const T = a + .45; ev(T, 'slapx4', .9); ev(a + .25, 'stamp', .6);
+  const S = stage({ key: [-.75, .85, 1.0], int: 2.7, span: 12, fill: .7, bg: c2 }); light(0, .5, -5, c3, .8, 6); paper(shape(rect(44, 26)), { color: c2, z: -4 }); const ry = rays(20, 24, c1, { z: -3.6, tr: .9 }); const g = art(S) || {}; const no = grp(null, -6.0, 3.2, 1.2); paper(shape(star(1.25, .82, 14)), { color: c1 === C.red ? C.deep : C.red, parent: no }); word(String(n), { font: 'S', size: 1.5, color: C.cream, parent: no, y: -.52, z: .12 });
+  const w = word(txt, { font: 'S', size: Math.min(2.7, 20.5 / txt.length), color: C.cream, layers: [[C.red, .09], [C.brown, .18]], th: .3, y: -3.0, z: 1.4 }); if (w.w > 12.9) w.scale.setScalar(12.4 / w.w); const T = a + .45; ev(T, 'slapx4', .9); ev(a + .25, 'stamp', .6);
   return (u, t, d) => { ry.rotation.z = t * .12; g.run?.(u, t); drop(no, t, a + .22, { seed: 3 }); slap(w, t, T, .035, 2.5); look([lerp(-1.6, .6, out(u / d)), lerp(-1.4, 0, out(u / d)), lerp(9.6, 12.4, out(u / d))], [0, -.1, 0], 42, lerp(-.07, .012, out(u / d))); shake(t, T + .2, .1); return { focus: [0, 0, 1], blur: .4 }; };
 }, { tr, d: .5 }); }
 const EARC = ['#1c7a78', C.teal, C.must], NIGHTC = ['#2a2f63', '#191b45', C.pink];
