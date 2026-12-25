@@ -97,3 +97,12 @@ Lessons from the numbers go into NEW videos only.
 - Sunday evening: weekly review in ANALYTICS/learnings.md. Best 2, worst 2, why (look at the first 3 s), the mistake we repeated,
   what the last test showed, ONE change for next week. Update "Build rules" here and delete rules the data disproves.
 - Never invent numbers. Missing = "not available". Never use fake engagement, bait or misleading claims to get views.
+
+## Open fixes (25 Dec SEO audit with yt-seo, yt-title, yt-human)
+- All 13 YouTube descriptions pass: main phrase in the first 150 characters, 3 hashtags, tags under 500, human score 89-98.
+- Ep 1 title is 62 characters and gets cut on phones. New title: "Which Square Is Darker? This Illusion Fools Your Brain" (54).
+  Video weQq-GJtJo8 is already uploaded: vidiq_update_video costs 5 credits. Do it on the first run with >=5 credits to spare
+  (or Nishant does it in Studio).
+- Profile kit (studio/BRAND_IDENTITY/PROFILE_KIT) is ready but not applied: needs a session on Nishant's PC (browser signed in).
+- Never add hashtags that are unrelated to the video or that use a real person's name (e.g. #aryankelvin): YouTube treats that as
+  misleading metadata.
