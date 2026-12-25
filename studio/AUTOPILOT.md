@@ -1,0 +1,72 @@
+# BRAINQUAKE AUTOPILOT (from 25 Dec 2026) - read this first, it replaces everything older
+
+Nishant, 25 Dec: "Just automate everything, I don't want to remind you again and again, learn from time to time
+what mistakes we are making, improve and get views." Older PIPELINE.md sections are background only (tools, QC, audio tips).
+The old OBJECT/PAUSE plan (plan_30d.csv) and longform_plan.csv are retired. Never build from them.
+
+## Fixed rules
+- One 3D video a day, 18:00 Berlin, on YouTube, TikTok, Instagram, Facebook Page. Series run on back-to-back days.
+- Accounts: YOUTUBE UCjy08h-O2M7B57d-hCTBBNg | TIKTOK _000u38lmSvRuGTQstj85yrQjUjaAXkHvtLO | INSTAGRAM 30210819465192553 | FACEBOOK_PAGES 227446734588756
+- YouTube public (publishAt = post time), category 28. TikTok public, comments on, music terms accepted. Instagram max 5 hashtags.
+- Every description says it is based on research and may not be 100% exact; fiction is called fiction.
+- "Unmade" and "Nobody Saw This" are dropped: never post them.
+- Never post the same video twice on a platform. Check vidiq_social_post_list first.
+- BRAINQUAKE look: #080B12, #35D9E8, #8667FF, #FFB547, #EDF4FA; Space Grotesk / Inter / IBM Plex Mono.
+- Script comes before render (research, explanation, story, check, visuals, then Blender). Facts need sources.
+- No real people, brands or logos. No medical advice. No paid tools beyond the free daily credits below.
+
+## YouTube queue (max 3 uploads a day, resets 09:00 Berlin)
+TikTok, Instagram and Facebook are ALREADY scheduled for all of these. Only the YouTube destination is open.
+Read the draft, use its current revision, publish only the YouTube publicationId, set publishAt if it is missing.
+Two separate one-off tasks upload ghost ship, Ep 1, Ep 2 (25 Dec 09:12) and Ep 3, Ep 4 (26 Dec 09:12): check, do not double them.
+
+| Upload on | Video | Goes live 18:00 | postId | YouTube publicationId |
+|---|---|---|---|---|
+| 26 Dec | Ep 5 Skeleton lake | 1 Jan | 4d82a095-283e-479c-ad68-b537128c77ed | 98a88653-53c9-48b1-90ea-c9a61041251e |
+| 27 Dec | One Second 1 | 2 Jan | 2bc68a1e-2535-4075-b4b8-60c17f4095a4 | 2daf3844-cd6d-499d-9577-3bcc47405579 |
+| 27 Dec | One Second 2 | 3 Jan | 950f3f6f-42f3-490d-8e38-6505a165fbd0 | f2467874-8d35-4853-89cc-0d024099109e |
+| 27 Dec | One Second 3 | 4 Jan | 8afa2d50-b758-4791-87ca-38eb2fd6f368 | 632a998b-56f8-4206-be48-63c7a7f579ab |
+| 28 Dec | One Second finale | 5 Jan | 6ff6d727-cb4f-4fcf-ab7f-ab64ac70ef52 | 1c18c22a-5bca-47e6-9e77-a3070e84bc79 |
+| 28 Dec | Going Down 1 | 6 Jan | 60aee117-2356-4877-b709-22091eed0d5e | 494827ce-33ab-4d09-8ee8-2ec80f170447 |
+| 28 Dec | Going Down 2 | 7 Jan | adad3f00-a844-41ff-85d9-3b4f0cebc043 | e4b0b2a2-42d7-4078-97ec-1c5a9cba3ef3 |
+
+## Build queue (top first)
+1. Going Down Part 3, The Core -> 8 Jan. Source and story: branch claude/lucid-volta-jeup4q, studio/GOING_DOWN
+   (STORY.md, source/p2.py, post2.py, audio3.py). Same look, about 28 s.
+2. Going Down Part 4, The Other Side -> 9 Jan (the ending; Part 3 ends on a cliffhanger).
+3. Then new ideas chosen from the scoreboard: body questions and "your eyes/brain are fooled" first.
+Build at most one video per run, and only while fewer than 7 days are scheduled ahead OR a queue item above is unbuilt.
+A long render may continue over several runs: push finished frames/segments or notes so the next run resumes.
+Before the full render check 6-8 cheap stills. QC: 1080x1920, no unplanned black, peak below -1 dB, captions readable.
+If QC fails, do not post; say so in the report. Upload route: push the MP4 (<95 MB) here, then vidiq_video_upload with the raw URL.
+
+## What the numbers say (25 Dec, YouTube + Instagram + TikTok)
+1. People watch 6-13 s of our long explainers whatever their length. Keyboard 76 s: 22% (YT), 9% (IG). Controller 91 s: 21% / 11%.
+2. Short and loopable wins. Sunburn 35 s: 113% on YT, 1,627 IG views. Reverse the Spin 12 s: 93%, 2,505 IG views, 10 shares (best reel).
+   Glass 20 s: 80% on YT.
+3. About half the viewers swipe away at once (YT engaged views are 41-55% of views on the main Shorts; IG skip rate 33-63%).
+4. Almost nobody shares or follows: 5 YouTube subscribers gained from about 7,000 views.
+5. Feet (40 s) held only 25% on IG with 178 views, so topic alone is not enough: the first 3 s and pace decide.
+6. We posted balloon and glass twice on Instagram and TikTok. Never again.
+Small sample: treat these as working rules to test, not proof.
+
+## Build rules from that
+- 20-35 s. Over 45 s only when a test says it holds.
+- Frame 1 = the strangest image, already moving, with a question of max 7 words. No logo, intro or slow fade.
+- Something new every 2-3 s. The answer comes in the last 3 s and the last frame flows into the first (loop).
+- One reason to share or comment inside the video (a test, a bet, a "send this to...").
+- One reason to follow: a named series and a real next part.
+- Change ONE thing per test (hook, length, topic or ending) and write down which.
+
+## Watch-outs
+- Episodes 2-4 run 75, 92 and 128 s, against rule 1. After Ep 1 and Ep 2 have 24 h of numbers (check 30 Dec), if both hold under 35%
+  on Instagram, cut a version of at most 35 s of any still-unposted long episode (for Ep 5 use publish/ep005_short.mp4 on branch
+  brainquake-brand) and swap it into the scheduled TikTok/IG/FB posts, same date and caption. Report the swap.
+
+## Learning loop
+- Daily: vidiq_daily_credits_claim (free, 20 a day). Spend at most 15 a day: Instagram post analytics (5), TikTok (5), YouTube
+  vidiq_channel_analytics top_videos with averageViewPercentage + engagedViews (5). Never go below 0 or buy credits.
+- Add one scoreboard row per video to ANALYTICS/scoreboard.csv at about 24 h and 72 h.
+- Sunday evening: weekly review in ANALYTICS/learnings.md. Best 2, worst 2, why (look at the first 3 s), the mistake we repeated,
+  what the last test showed, ONE change for next week. Update "Build rules" here and delete rules the data disproves.
+- Never invent numbers. Missing = "not available". Never use fake engagement, bait or misleading claims to get views.

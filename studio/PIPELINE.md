@@ -1,3 +1,5 @@
+# STOP: read studio/AUTOPILOT.md first. It replaces the plan, schedule, credit rules and style below (25 Dec 2026).
+
 # INSIDE THE OBJECT — automated daily pipeline (read this at the start of every run)
 
 ## ⛔ ON HOLD (24 Dec 2026 morning run) — read first

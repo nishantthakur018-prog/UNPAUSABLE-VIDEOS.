@@ -53,3 +53,7 @@
   with the count, hidden "YOU GOT IT" by the star on the 4 perfect frames 361-364). New: a counter (n/24) instead of %, bulbs light
   in random order with 2 fake-outs (a bulb goes OFF again at 204 and 290), star only lights at 24/24, overload blink, then the star
   launches as a firework + "MERRY CHRISTMAS!" and the tree relights for a warm ending. Seasonal topic: compare against PAU002/003.
+
+## 2026-12-25 - first real numbers (all three platforms)
+- See AUTOPILOT.md 'What the numbers say' and scoreboard.csv. Main mistake: long explainers; viewers leave after 6-13 s.
+- Change now: new videos 20-35 s, question in frame 1, looping end.
