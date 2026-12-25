@@ -97,3 +97,12 @@
   New Year film "Give me 2026 back" V2 effects-only (no music), Nishant's choice: postId 8e18bf8f-f685-42e2-8fad-dc70b362c6d4,
   TikTok + IG + FB scheduled 1 Jan 00:00 Berlin (2026-12-31T23:00Z). YouTube refused today (3/3 uploads used): queued for 27 Dec.
   Queue shifted: OS3 + OS finale + GD1 on 28 Dec, GD2 + GD3 on 29 Dec (all still before go-live).
+- 2026-12-25 22:11 Berlin (cloud evening report): free delivery check via vidiq_social_post_list.
+  Jupiter LIVE: TikTok 7723288904450854177 (18:06), IG DhYRvegT-sw (18:08), FB reel 1182649141081706 (18:06), YT 4RcLT-lUkmY
+  (uploaded 24 Dec with publishAt; public status not re-checked, stats call costs 5). One old IG duplicate destination was cancelled
+  on purpose at 01:29 (caption swap), not a failure -> no retries.
+  Tomorrow 26 Dec asteroid-ocean: TikTok + IG + FB scheduled 17:00 UTC, YT 8cpAPMT7CaU uploaded -> all four set.
+  Credits: daily claim already used today; balance 4 (renewable 0, resets 15 Jan) -> every stats tool (5) unaffordable.
+  Stats: only free YouTube channel totals: 6 subscribers, 8,532 views, 14 videos. TikTok/IG/FB followers and per-video
+  numbers NOT available -> no scoreboard rows added (never invent). Milestones: none reached (YT 6 < 50).
+  Ep 1 title fix (5 credits) still open. Not Sunday -> no weekly review. Nothing built (evening report run).
