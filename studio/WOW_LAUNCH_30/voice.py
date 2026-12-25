@@ -1,4 +1,4 @@
-# voice.py <scratch>: script.txt (id|anchor word index|word|beat it lands on|line) -> voiceover.wav + words.json. Stand-in voice; word times by speech recognition.
+# voice.py <scratch>: script.txt (id|anchor word index|word|beat it lands on|line) -> voiceover.wav. Stand-in voice; then run words.sh for words.json
 import sys,os,json; S=sys.argv[1]; H=os.path.dirname(os.path.abspath(__file__)); src=open(H+'/../WOW_SIGNAL_V2/voice.py').read().split('t=LEAD; cues')[0]; exec(src)
 SR=24000; out=np.zeros(30*SR); W=[]; end=0
 for L in open(H+'/script.txt'):
@@ -7,4 +7,4 @@ for L in open(H+'/script.txt'):
     print(f"{t:6.2f}-{t+len(a)/sr:6.2f} {'OVERLAP' if t<end else ''} {x} > {h}"); end=t+len(a)/sr; p=int(t*sr); out[p:p+len(a)]+=a
     T=[t+u for _,u in ws]+[end]
     W+=[dict(word=w,start=round(T[j],3),end=round(min(T[j+1],end),3),line=i) for j,(w,_) in enumerate(ws)]
-sf.write(H+'/voiceover.wav',out/np.abs(out).max()*.8,SR); json.dump(dict(source='NeMo CTC speech recognition (stand-in until WhisperX can run)',words=W),open(H+'/words.json','w'),indent=1)
+sf.write(H+'/voiceover.wav',out/np.abs(out).max()*.8,SR)

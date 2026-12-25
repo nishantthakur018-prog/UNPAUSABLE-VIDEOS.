@@ -24,5 +24,5 @@ Every cut time is copied from `beats.json`. Captions are 1 to 4 words, timed fro
 
 Facts kept straight: nobody claims it was aliens; the far world is labelled as imagined; 72 s, about 30x background and 50+ follow-up searches match the sources in `../WOW_SIGNAL/deliver/FACTS.md`.
 
-Stand-ins until the real files arrive: `song.mp3` (original, 120 BPM), `voiceover.wav` (computer voice), `words.json` (another speech recogniser, not WhisperX).
+Stand-ins until the real files arrive: `song.mp3` (original, 120 BPM), `voiceover.wav` (computer voice). `words.json` is real WhisperX output for that voice.
 Still blank in the request: the website whose hero entrance should be copied. Shot 14 is where it would go.
