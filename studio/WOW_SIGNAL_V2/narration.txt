@@ -1,0 +1,23 @@
+man|0.12|A man is checking pages of numbers.
+stops|0.55|Then, he stops.
+six|0.30|Six characters.
+grabs|0.35|He grabs a red pen, and writes one word.
+wow|1.05|Wow!
+y1977|0.25|It was nineteen seventy-seven.
+s72|0.30|The signal lasted seventy-two seconds.
+never|0.55|And it has never been heard again.
+back|0.35|So let's go back, to one summer night in Ohio.
+nobody|0.25|There was nobody at the controls.
+scope|0.45|Just a telescope, bigger than a football field, listening.
+static|0.60|Night after night, it heard the same thing. Static.
+clock|0.15|Then, at eleven sixteen p.m.,
+rose|0.30|something rose out of the noise.
+climb|0.45|It climbed, and climbed, until it was thirty times stronger than the empty sky.
+fade|0.45|Then it faded. Seventy-two seconds, start to finish.
+fifty|0.25|Astronomers went back and listened, more than fifty times.
+nothing|0.90|They found nothing.
+what|0.25|So, what was it?
+nature|0.20|Nature?
+us|0.25|Us?
+else|0.75|Or someone else?
+story|2.60|This is the story of the Wow! signal.
