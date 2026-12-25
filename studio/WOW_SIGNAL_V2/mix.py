@@ -223,7 +223,7 @@ for e in sorted(I['ev'], key=lambda e: e['t']):
     elif s == 'zap': x = T(.32); p(np.sign(np.sin(2 * np.pi * np.cumsum(1600 * np.exp(-x / .08) + 110 + 300 * rng.random(len(x))) / SR)) * np.exp(-x / .09) * .09, 1, pn, .3)
     elif s == 'plane': p(lp(sum(saw(q * T(d)) for q in (88, 89.4, 176)), 700) * env(T(d), d, .6, .8) * .09, 1, .3)
     elif s == 'beeps': [p(np.sin(2 * np.pi * 1420 * T(.09)) * env(T(.09), .09, .004, .02) * .11, 1, -.3 + (i % 3) * .3, .4, i * .24) for i in range(int(d / .24) or 1)]
-    elif s == 'comet': p(swp(d, 700, 2200, .8) * .16, 1, 0, .3); p(cut(L('wind2'), d, .8, 1.), .3)
+    elif s == 'comet': p(swp(d, 700, 2200, .8) * .1, 1, 0, .3); p(cut(L('wind2'), d, .8, 1.), .3)
     elif s == 'door': p(L('latch'), .6, 0, .1); p(L('creak2')[:int(.5 * SR)], .25)
     elif s == 'ovenhum': x = T(d); p((np.sin(2 * np.pi * 100 * x) + .4 * np.sin(2 * np.pi * 200 * x) + .2 * lp(noise(d), 900)) * env(x, d, .15, .02) * .1)
     elif s == 'sniff': [p(bp(noise(.13), 1500, 5000) * np.hanning(int(.13 * SR)) * .13, 1, 0, 0, i * .3 + (i // 3) * .3) for i in range(6)]
@@ -248,7 +248,7 @@ hush = np.ones(N)
 for a, b in HUSH: i, j = int(a * SR), int(b * SR); hush[i:j] = 0
 hush = uniform_filter1d(hush, int(.25 * SR))
 sos = lambda x: float(np.sqrt(np.mean(x ** 2)))
-mu = MU * (duck * hush)[:, None]; fx = FX * (1 - .3 * sp)[:, None] * (.15 + .85 * hush)[:, None]
+mu = MU * (duck * hush)[:, None]; fx = FX * (1 - .42 * sp)[:, None] * (.15 + .85 * hush)[:, None]
 sv = sos(VO[lev > .01]); mu *= .215 * sv / .125 / max(1e-9, sos(mu[sp > .9])) * .125; fx *= 1.0
 print('speech rms %.3f  music under speech %.3f  effects %.3f' % (sv, sos(mu[sp > .9]), sos(fx)))
 Y = VO[:, None] + mu + fx * .8 + hiss * hush[:, None]
