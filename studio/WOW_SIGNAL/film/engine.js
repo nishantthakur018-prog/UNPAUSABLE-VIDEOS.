@@ -26,11 +26,10 @@ export const cam = new THREE.PerspectiveCamera(40, W / H, .01, 9000); cam.up.set
 export function look(p, q, fov = 40, roll = 0) { cam.fov = fov; cam.position.set(...p); cam.up.set(0, 0, 1); cam.lookAt(...q); if (roll) cam.rotateZ(roll); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
 const _v = new THREE.Vector3();
 export function P(x, y, z) { _v.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); const d = -_v.z; if (d < .02) return null; _v.applyMatrix4(cam.projectionMatrix); return [(_v.x * .5 + .5) * W, (.5 - _v.y * .5) * H, d]; }
-export const lensFov = l => 2 * Math.atan(18 / l * H / W) * 180 / Math.PI;
 
 // ------------------------------------------------------------------ frame lifecycle
 export function clear(c = COL.bg) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; g.fillStyle = c; g.fillRect(0, 0, W, H); }
-export function bgGlow(x, y, r, c, a) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, c); q.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.globalAlpha = a; g.fillStyle = q; g.fillRect(0, 0, W, H); g.restore(); }
+export function bgGlow(x, y, r, c, a) { if (a <= 0) return; const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, c); q.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.globalAlpha = a; g.fillStyle = q; g.fillRect(0, 0, W, H); g.restore(); }
 export function gl(scene, a = 1) { R.render(scene, cam); g.save(); g.globalAlpha = a; g.drawImage(R.domElement, 0, 0); g.restore(); }
 export function finish(o = {}) { // bloom + vignette
   g.setTransform(1, 0, 0, 1, 0, 0);
@@ -42,7 +41,7 @@ export function finish(o = {}) { // bloom + vignette
     g.save(); g.globalCompositeOperation = 'screen'; g.imageSmoothingQuality = 'high'; g.globalAlpha = k * .6; g.filter = 'blur(5px)'; g.drawImage(b1, 0, 0, W, H); g.filter = 'none';
     g.globalAlpha = k * .75; g.drawImage(b2, 0, 0, W, H); g.restore();
   }
-  const v = o.vig ?? .55; if (v) { const q = g.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * 1.12); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(1, `rgba(1,2,5,${v})`); g.fillStyle = q; g.fillRect(0, 0, W, H); }
+  { const q = g.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * 1.12); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(1, `rgba(1,2,5,.55)`); g.fillStyle = q; g.fillRect(0, 0, W, H); }
   if (o.black) { g.fillStyle = `rgba(3,4,8,${o.black})`; g.fillRect(0, 0, W, H); }
 }
 
@@ -58,7 +57,7 @@ export function txt(s, x, y, size, p, o = {}) {
 }
 export const lab = (s, x, y, p, o = {}) => txt(s, x, y, o.size ?? 28, p, { font: F.m, w: 400, col: COL.mid, ls: 1.5, ...o });
 export function chapter(T, t0, title, o = {}) { const p = pr(T, t0 + .5, t0 + 1.9), q = pr(T, t0 + (o.hold ?? 5.2), t0 + (o.hold ?? 5.2) + .8); if (p <= 0 || q >= 1) return; const y = o.y ?? 930; patch(120, y - 90, 1100, 160, .5 * (1 - q) * p); txt(title, 128, y, 84, p, { w: 500, out: q }); g.save(); g.globalAlpha = 1 - q; g.fillStyle = COL.amb; g.fillRect(132, y + 34, 220 * out(p), 3); g.restore(); }
-export function patch(x, y, w, h, a) { g.save(); g.globalAlpha = a; g.filter = 'blur(40px)'; g.fillStyle = '#020408'; g.fillRect(x, y, w, h); g.restore(); }
+export function patch(x, y, w, h, a) { if (a <= 0) return; g.save(); g.globalAlpha = a; g.filter = 'blur(40px)'; g.fillStyle = '#020408'; g.fillRect(x, y, w, h); g.restore(); }
 
 // ------------------------------------------------------------------ projected lines
 export function line(pts, col, w = 2, a = 1, o = {}) { if (a <= 0 || pts.length < 2) return; g.save(); g.globalCompositeOperation = o.op ?? 'lighter'; g.strokeStyle = col; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath(); let on = 0; for (const p of pts) { if (!p) { on = 0; continue; } on ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); on = 1; } if (o.glow) { g.globalAlpha = a * .16; g.lineWidth = w * 6; g.stroke(); g.globalAlpha = a * .3; g.lineWidth = w * 2.6; g.stroke(); } if (o.dash) g.setLineDash(o.dash); g.globalAlpha = a; g.lineWidth = w; g.stroke(); g.restore(); }
@@ -74,11 +73,11 @@ vec2 scan(vec3 p){ float d = uRad>.5 ? uS-length(p-uO) : uS-dot(p,uD); if(d<-uW*
  float gh=0.; for(int i=1;i<4;i++){ float e=d-float(i)*uL1*.55; gh+=exp(-e*e/(uW*uW*.5))*exp(-float(i)*.9); }
  return vec2(f+gh*.35, s*(exp(-max(d,0.)/uL1)*.55+exp(-max(d,0.)/uL2)*.32+uBase)); }`;
 export const scanU = o => ({ uS: { value: -1e4 }, uW: { value: 1.2 }, uL1: { value: 18 }, uL2: { value: 120 }, uBase: { value: .2 }, uGain: { value: 1 }, uRad: { value: 0 }, uT: { value: 0 }, uD: { value: v3(0, 1, 0) }, uO: { value: v3(0, 0, 0) }, uC: { value: new THREE.Color('#9fd0ff') }, uWarm: { value: new THREE.Color('#FFB547') }, uFog: { value: 420 }, uDay: { value: 0 }, ...o });
-const VS = `attribute float aK; varying float vK; varying vec3 vP; varying vec3 vN; varying float vZ; void main(){ vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; vK=aK; vN=normalize(mat3(modelMatrix)*normal); vec4 m=viewMatrix*w; vZ=-m.z; gl_Position=projectionMatrix*m; }`;
-const VI = VS.replace('modelMatrix*vec4(position,1.)', 'modelMatrix*instanceMatrix*vec4(position,1.)').replace('mat3(modelMatrix)*normal', 'mat3(modelMatrix)*mat3(instanceMatrix)*normal').replace('attribute float aK;', '').replace('vK=aK;', 'vK=0.;');
-export const mLine = (U, o = {}) => new THREE.ShaderMaterial({ uniforms: { ...U, uA: { value: o.a ?? 1 }, uTint: { value: new THREE.Color(o.col ?? '#ffffff') } }, vertexShader: o.inst ? VI : VS.replace('attribute float aK;', '').replace('vK=aK;', 'vK=0.;'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fragmentShader: `precision highp float; varying vec3 vP; varying float vZ; uniform float uA; uniform vec3 uTint; ${SCAN} void main(){ vec2 s=scan(vP); vec3 c=(uC*uTint)*s.y*2.6+vec3(1.)*s.x; float a=uA*uGain*exp(-vZ/uFog); gl_FragColor=vec4(c*a, 1.); }` });
-export const mSurf = (U, o = {}) => new THREE.ShaderMaterial({ uniforms: { ...U, uRim: { value: o.rim ?? .5 }, uLit: { value: o.lit ?? .25 } }, vertexShader: o.inst ? VI : VS.replace('attribute float aK;', '').replace('vK=aK;', 'vK=0.;'), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, fragmentShader: `precision highp float; varying vec3 vP; varying vec3 vN; varying float vZ; uniform float uRim,uLit; ${SCAN} void main(){ vec2 s=scan(vP); vec3 V=normalize(cameraPosition-vP); vec3 N=normalize(vN); float nv=abs(dot(N,V)); float r=pow(1.-nv,3.)*uRim; float l=max(0.,dot(faceforward(N,-V,N),normalize(vec3(-.5,-.45,.75)))); vec3 c=vec3(.006,.010,.018)+uC*(s.y*(uLit*(.25+l)+r)+s.x*.55); gl_FragColor=vec4(c*uGain*exp(-vZ/uFog)+vec3(.004,.006,.011)*(1.-exp(-vZ/uFog)),1.); }` });
-export const mGround = (U, o = {}) => new THREE.ShaderMaterial({ uniforms: U, vertexShader: VS.replace('attribute float aK;', '').replace('vK=aK;', 'vK=0.;'), polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2, fragmentShader: `precision highp float; varying vec3 vP; varying vec3 vN; varying float vZ; ${SCAN}
+const VS = `varying vec3 vP; varying vec3 vN; varying float vZ; void main(){ vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; vN=normalize(mat3(modelMatrix)*normal); vec4 m=viewMatrix*w; vZ=-m.z; gl_Position=projectionMatrix*m; }`;
+const VI = VS.replace('modelMatrix*vec4(position,1.)', 'modelMatrix*instanceMatrix*vec4(position,1.)').replace('mat3(modelMatrix)*normal', 'mat3(modelMatrix)*mat3(instanceMatrix)*normal');
+export const mLine = (U, o = {}) => new THREE.ShaderMaterial({ uniforms: { ...U, uA: { value: o.a ?? 1 }, uTint: { value: new THREE.Color(o.col ?? '#ffffff') } }, vertexShader: o.inst ? VI : VS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fragmentShader: `precision highp float; varying vec3 vP; varying float vZ; uniform float uA; uniform vec3 uTint; ${SCAN} void main(){ vec2 s=scan(vP); vec3 c=(uC*uTint)*s.y*2.6+vec3(1.)*s.x; float a=uA*uGain*exp(-vZ/uFog); gl_FragColor=vec4(c*a, 1.); }` });
+export const mSurf = (U, o = {}) => new THREE.ShaderMaterial({ uniforms: { ...U, uRim: { value: o.rim ?? .5 }, uLit: { value: o.lit ?? .25 } }, vertexShader: o.inst ? VI : VS, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, fragmentShader: `precision highp float; varying vec3 vP; varying vec3 vN; varying float vZ; uniform float uRim,uLit; ${SCAN} void main(){ vec2 s=scan(vP); vec3 V=normalize(cameraPosition-vP); vec3 N=normalize(vN); float nv=abs(dot(N,V)); float r=pow(1.-nv,3.)*uRim; float l=max(0.,dot(faceforward(N,-V,N),normalize(vec3(-.5,-.45,.75)))); vec3 c=vec3(.006,.010,.018)+uC*(s.y*(uLit*(.25+l)+r)+s.x*.55); gl_FragColor=vec4(c*uGain*exp(-vZ/uFog)+vec3(.004,.006,.011)*(1.-exp(-vZ/uFog)),1.); }` });
+export const mGround = (U, o = {}) => new THREE.ShaderMaterial({ uniforms: U, vertexShader: VS, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2, fragmentShader: `precision highp float; varying vec3 vP; varying vec3 vN; varying float vZ; ${SCAN}
  float ln(float x,float w){ float f=fwidth(x); return (1.-smoothstep(0.,1.3,abs(fract(x-.5)-.5)/f))*w*clamp(.35/f,0.,1.); }
  void main(){ vec2 s=scan(vP); float c1=ln(vP.z/${(o.cont ?? .35).toFixed(2)},.75); float gr=max(ln(vP.x/${(o.grid ?? 20).toFixed(1)},.20),ln(vP.y/${(o.grid ?? 20).toFixed(1)},.20)); float rr=ln(length(vP.xy-uO.xy)/${(o.rings ?? 50).toFixed(1)},.5);
  float e=c1+gr+rr*.6; float fg=exp(-vZ/uFog); vec3 c=uC*s.y*(e*2.0+.16)+uC*s.x*(.35+e); gl_FragColor=vec4((c*fg*uGain+vec3(.003,.005,.010)),1.); }` });
@@ -98,7 +97,8 @@ export function bandTex() { // fbm Milky Way, dithered so the dark ramps never b
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { let n = 0, m = 0, a = .5; for (let o = 0; o < 5; o++) { const P = 8 << o; n += a * per(i / w * P, j / h * P / 3 * 1.6, P, o); m += a * per(i / w * P, j / h * P / 3 * 1.6, P, o + 9); a *= .5; } const y = (j / h - .5 + (n - .5) * .09) / .115, core = Math.exp(-y * y), wide = Math.exp(-y * y * .16), lane = E1(m * 2.3 - .75) * Math.exp(-y * y * 3); const v = (wide * .16 + core * .55 * (.35 + n)) * (1 - .8 * lane) * (.6 + .8 * n), q = (j * w + i) * 4, z = () => r() * 1.6 - .3; d.data[q] = v * 128 + z(); d.data[q + 1] = v * 126 + z(); d.data[q + 2] = v * 160 + z(); d.data[q + 3] = 255; }
   x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t; }
 const E1 = x => { x = cl(x); return x * x * (3 - 2 * x); };
-export function skyBand(rad, a = 1) { const m = new THREE.Mesh(new THREE.SphereGeometry(rad, 48, 32), new THREE.MeshBasicMaterial({ map: bandTex(), side: THREE.BackSide, color: new THREE.Color(.62, .74, 1.12), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: a })); m.rotation.set(Math.PI / 2 + 1.04, 0, 0); return m; }
+let band = null; // four worlds share one Milky Way
+export function skyBand(rad, a = 1) { const m = new THREE.Mesh(new THREE.SphereGeometry(rad, 48, 32), new THREE.MeshBasicMaterial({ map: band ??= bandTex(), side: THREE.BackSide, color: new THREE.Color(.62, .74, 1.12), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: a })); m.rotation.set(Math.PI / 2 + 1.04, 0, 0); return m; }
 
 // ------------------------------------------------------------------ assets
 export const tex = {}, img = {};
@@ -107,18 +107,18 @@ export async function loadTex(n, u, srgb = 1) { const i = await loadImg(u); img[
 
 // ------------------------------------------------------------------ Blender plate as a depth relief: the camera really moves
 export const plates = {};
-export async function loadPlate(n, ink = false) {
+export async function loadPlate(n) {
   const B = '../assets/plates/' + n, meta = await (await fetch(B + '.json')).json(), dz = await (await fetch(B + '_z.f32')).arrayBuffer(), z = new Float32Array(dz), nx = 280, ny = 158, a = 1, ta = 18 / meta.lens, pos = [], uv = [], ix = [];
-  await loadTex(n, B + '.jpg'); if (ink) await loadTex(n + '_wow', '../assets/plates/' + ink + '.jpg');
+  await loadTex(n, B + '.jpg');
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const u = i / (nx - 1), v = j / (ny - 1), d = z[j * nx + i]; pos.push((u * 2 - 1) * ta * d, (1 - v * 2) * ta * H / W * d, -d); uv.push(u, 1 - v); }
   for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const q = j * nx + i; ix.push(q, q + nx, q + 1, q + 1, q + nx, q + nx + 1); }
   const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); G.setIndex(ix);
-  const M = new THREE.ShaderMaterial({ uniforms: { a: { value: tex[n] }, b: { value: tex[ink ? n + '_wow' : n] }, m: { value: null }, k: { value: 0 }, e: { value: 1 } }, vertexShader: `varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`, fragmentShader: `uniform sampler2D a,b,m; uniform float k,e; varying vec2 v; void main(){ vec3 c=texture2D(a,v).rgb; if(k>0.) c=mix(c,texture2D(b,v).rgb,texture2D(m,v).r); gl_FragColor=vec4(c*e,1.);\n#include <colorspace_fragment>\n }` });
+  const M = new THREE.ShaderMaterial({ uniforms: { a: { value: tex[n] }, e: { value: 1 } }, vertexShader: `varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`, fragmentShader: `uniform sampler2D a; uniform float e; varying vec2 v; void main(){ vec3 c=texture2D(a,v).rgb; gl_FragColor=vec4(c*e,1.);\n#include <colorspace_fragment>\n }` });
   const me = new THREE.Mesh(G, M); me.frustumCulled = false; const s = new THREE.Scene(); s.add(me);
   const c = new THREE.PerspectiveCamera(); c.up.set(0, 0, 1); c.position.set(...meta.loc); c.lookAt(...meta.tgt); c.updateMatrixWorld(); me.applyMatrix4(c.matrixWorld); plates[n] = { s, M, meta, c };
 }
 // off = camera offset [right, up, forward] in metres, zoom>1 crops into the overscan
-export function plate(n, off = [0, 0, 0], zoom = 1.1, o = {}) { const p = plates[n], q = v3(off[0], off[1], -off[2]).applyMatrix4(p.c.matrixWorld), piv = o.piv ?? null; cam.fov = 2 * Math.atan(18 / p.meta.lens * H / W / zoom) * 180 / Math.PI; cam.up.set(0, 0, 1); cam.position.copy(q); if (piv) cam.lookAt(...piv); else cam.quaternion.copy(p.c.quaternion); if (o.roll) cam.rotateZ(o.roll); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); p.M.uniforms.e.value = o.e ?? 1; if (o.mask) { p.M.uniforms.m.value = o.mask; p.M.uniforms.k.value = 1; } else p.M.uniforms.k.value = 0; gl(p.s); }
+export function plate(n, off = [0, 0, 0], zoom = 1.1, o = {}) { const p = plates[n], q = v3(off[0], off[1], -off[2]).applyMatrix4(p.c.matrixWorld); cam.fov = 2 * Math.atan(18 / p.meta.lens * H / W / zoom) * 180 / Math.PI; cam.up.set(0, 0, 1); cam.position.copy(q); cam.quaternion.copy(p.c.quaternion); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); p.M.uniforms.e.value = o.e ?? 1; gl(p.s); }
 
 // dust in a light shaft
 export function dust(T, n, seed, o = {}) { const { x = 0, y = 0, w = W, h = H, col = '255,214,150', a = .5, wind = 12, sz = 2.2 } = o; g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < n; i++) { const r = k => hash(seed * 1000 + i * 7 + k), z = .4 + r(3) * 1.6, px = x + ((r(0) * w + T * wind * z + 40 * Math.sin(T * .3 * z + r(4) * 9)) % w + w) % w, py = y + ((r(1) * h - T * 5 * z + 26 * Math.sin(T * .4 + r(5) * 9)) % h + h) % h, b = a * (.25 + .75 * r(6)) * (.55 + .45 * Math.sin(T * (.7 + r(7)) + r(8) * 9)), s = sz * z; const q = g.createRadialGradient(px, py, 0, px, py, s * 2); q.addColorStop(0, `rgba(${col},${b})`); q.addColorStop(1, `rgba(${col},0)`); g.fillStyle = q; g.fillRect(px - s * 2, py - s * 2, s * 4, s * 4); } g.restore(); }

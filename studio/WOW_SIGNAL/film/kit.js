@@ -1,5 +1,5 @@
 // shared drawing pieces used by several chapters
-import * as E from './engine.js'; import { w } from './worlds.js'; const { g, W, H, COL, cl, mix, pr, sm, out, eo, es, TAU, P, line, dot, ring, txt, lab, hash, n1, cut } = E;
+import * as E from './engine.js'; import { w } from './worlds.js'; const { g, W, H, COL, cl, mix, pr, sm, out, TAU, P, line, hash, n1, cut } = E;
 export const SEQ = ['6', 'E', 'Q', 'U', 'J', '5'], VAL = [6, 14, 26, 30, 19, 5];
 export const beam = x => Math.exp(-x * x * 2.1);                      // telescope beam shape, x in half-passes
 export const curve = u => { const k = u * 6 - .5, i = Math.floor(k), f = k - i, v = j => j < 0 || j > 5 ? 0 : VAL[j], a = v(i - 1), b = v(i), c = v(i + 1), d = v(i + 2); return Math.max(0, .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f * f * f)); };
@@ -15,14 +15,15 @@ export function wave(a, b, T, o = {}) { const { len = 60, amp = 22, col = COL.cy
 export function pen(map, p, o = {}) { const S = E.img.pen.strokes, len = [1.5, 1, .8, .9, .35, .15], tot = len.reduce((a, b) => a + b); let q = 0; S.forEach((s, i) => { const k = cl((p * tot - q) / len[i]); q += len[i]; if (k <= 0) return; const pts = cut(s.map(z => map(z[0], z[1])), k); line(pts, o.col ?? '#c81f28', o.w ?? 7, .95, { op: 'source-over' }); }); }
 // a slow deep sky behind graphic scenes, so nothing ever sits on a flat black page
 export function deep(T, a = 1) { w.space.set({ a: .7 * a, fa: 1 * a, band: .6 * a }); const q = T * .012; E.look([60 * Math.sin(q), -40, 20 * Math.cos(q)], [60 * Math.sin(q) + 100 * Math.sin(q * 1.4 + .6), 60, 18], 50, q * .6); E.gl(w.space.s); g.save(); g.fillStyle = 'rgba(5,8,15,.24)'; g.fillRect(0, 0, W, H); g.restore(); }
+// keyframes [time, ...]: the pair around t and the eased position between them
+const seg = (t, ks) => { let i = 0; while (i < ks.length - 2 && t > ks[i + 1][0]) i++; const a = ks[i], b = ks[i + 1]; return [a, b, sm(pr(t, a[0], b[0]))]; };
+// a camera through space: keys are [time, position, target, field of view]
+export const camPath = (t, ks) => { const [a, b, u] = seg(t, ks); E.look(E.mix3(a[1], b[1], u), E.mix3(a[2], b[2], u), mix(a[3] ?? 46, b[3] ?? 46, u)); };
 // a camera for flat instruments: keys are [time, focus x, focus y, zoom, roll]; flat() returns to screen space
-export function cam2(t, keys) { let i = 0; while (i < keys.length - 2 && t > keys[i + 1][0]) i++; const a = keys[i], b = keys[i + 1], u = sm(pr(t, a[0], b[0])), v = j => mix(a[j], b[j], u), z = v(3) * (1 + .012 * Math.sin(t * .5)); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(W / 2, H / 2); g.rotate(v(4)); g.scale(z, z); g.translate(-v(1), -v(2)); }
+export function cam2(t, keys) { const [a, b, u] = seg(t, keys), v = j => mix(a[j], b[j], u), z = v(3) * (1 + .012 * Math.sin(t * .5)); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(W / 2, H / 2); g.rotate(v(4)); g.scale(z, z); g.translate(-v(1), -v(2)); }
 export const flat = () => g.setTransform(1, 0, 0, 1, 0, 0);
 export function floor(x0, x1, y0, y1, s = 1, a = .16) { for (let x = x0; x <= x1; x += s) line([P(x, y0, 0), P(x, y1, 0)], COL.ice, 1, a); for (let y = y0; y <= y1; y += s) line([P(x0, y, 0), P(x1, y, 0)], COL.ice, 1, a); }
 export const fit = i => 31 * Math.exp(-(((i - 2.57) / 1.97) ** 2));     // beam-shaped curve through the six readings
-let mk = null, mt = null, mkey = null; // ink mask texture for plates and paper
-export function inkMask(p) { if (!mk) { mk = E.mk(1024, 768); mt = new E.THREE.CanvasTexture(mk); } if (mkey !== p) { mkey = p; const x = mk.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 768); x.save(); x.scale(1024 / 4096, 768 / 3072); x.strokeStyle = '#fff'; x.lineWidth = 34; x.lineCap = x.lineJoin = 'round'; const len = [1.5, 1, .8, .9, .35, .15], tot = len.reduce((a, b) => a + b); let q = 0; E.img.pen.strokes.forEach((s, i) => { const k = cl((p * tot - q) / len[i]); q += len[i]; if (k <= 0) return; x.beginPath(); cut(s, k).forEach((z, j) => j ? x.lineTo(...z) : x.moveTo(...z)); x.stroke(); }); x.restore(); mt.needsUpdate = true; } return mt; }
 // printout glyph shown as a lit, extruded object
 export function glyph(c, x, y, s, a, o = {}) { if (a <= 0) return; g.save(); g.font = `500 ${s}px "PM"`; g.textAlign = 'center'; const d = o.depth ?? s * .10; for (let i = 8; i > 0; i--) { g.globalAlpha = a; g.fillStyle = `rgb(${70 - i * 6},${44 - i * 4},${14})`; g.fillText(c, x + d * i / 8 * (o.dx ?? .55), y + d * i / 8); } g.fillStyle = o.col ?? COL.amb; g.globalAlpha = a; if (o.glow) { g.shadowColor = COL.amb; g.shadowBlur = o.glow; } g.fillText(c, x, y); g.restore(); }
-export function vignText(s, y, size, p, o = {}) { txt(s, o.x ?? 128, y, size, p, o); }
 export function grassFG(T, a = 1, n = 150, seed = 1, hgt = 330, col = '#020305') { g.save(); g.fillStyle = col; g.globalAlpha = a; for (let i = 0; i < n; i++) { const x = hash(seed * 999 + i) * (W + 200) - 100, h = hgt * (.35 + .65 * hash(seed * 77 + i * 3)), b = 3 + 6 * hash(i * 5 + seed), w = (Math.sin(T * 1.5 + x * .006) * .5 + Math.sin(T * 2.7 + x * .013 + 1) * .25 + .45) * h * .42 + (hash(i * 11) - .5) * 60; g.beginPath(); g.moveTo(x - b, H + 10); g.quadraticCurveTo(x - b * .4 + w * .25, H - h * .55, x + w, H - h); g.quadraticCurveTo(x + b * .8 + w * .25, H - h * .5, x + b, H + 10); g.fill(); } g.restore(); }
