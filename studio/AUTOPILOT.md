@@ -31,12 +31,13 @@ Without a publishAt the video would go public at once. First check vidiq_social_
 | 26 Dec | Ep 3 Tickle | 30 Dec | 50a033b2-a872-429d-aeb5-ca2a09165043 | 63116ca4-8bcb-430c-912e-9325ee6597af |
 | 26 Dec | Ep 4 Moving rocks | 31 Dec | 2f44b764-2ecc-4e31-a675-f9aee5c08c5e | 71c72710-e1bd-41e6-9d19-e4e365672ea5 |
 | 26 Dec | Ep 5 Skeleton lake | 1 Jan | 4d82a095-283e-479c-ad68-b537128c77ed | 98a88653-53c9-48b1-90ea-c9a61041251e |
+| 27 Dec | NEW YEAR: Give me 2026 back V2, effects only (goes live 00:00 Berlin = 2026-12-31T23:00:00Z, use that as publishAt) | 1 Jan 00:00 | 8e18bf8f-f685-42e2-8fad-dc70b362c6d4 | badb02a1-aebd-40b5-9347-08dc3e394d67 |
 | 27 Dec | One Second 1 | 2 Jan | 2bc68a1e-2535-4075-b4b8-60c17f4095a4 | 2daf3844-cd6d-499d-9577-3bcc47405579 |
 | 27 Dec | One Second 2 | 3 Jan | 950f3f6f-42f3-490d-8e38-6505a165fbd0 | f2467874-8d35-4853-89cc-0d024099109e |
-| 27 Dec | One Second 3 | 4 Jan | 8afa2d50-b758-4791-87ca-38eb2fd6f368 | 632a998b-56f8-4206-be48-63c7a7f579ab |
+| 28 Dec | One Second 3 | 4 Jan | 8afa2d50-b758-4791-87ca-38eb2fd6f368 | 632a998b-56f8-4206-be48-63c7a7f579ab |
 | 28 Dec | One Second finale | 5 Jan | 6ff6d727-cb4f-4fcf-ab7f-ab64ac70ef52 | 1c18c22a-5bca-47e6-9e77-a3070e84bc79 |
 | 28 Dec | Going Down 1 | 6 Jan | 60aee117-2356-4877-b709-22091eed0d5e | 494827ce-33ab-4d09-8ee8-2ec80f170447 |
-| 28 Dec | Going Down 2 | 7 Jan | adad3f00-a844-41ff-85d9-3b4f0cebc043 | e4b0b2a2-42d7-4078-97ec-1c5a9cba3ef3 |
+| 29 Dec | Going Down 2 | 7 Jan | adad3f00-a844-41ff-85d9-3b4f0cebc043 | e4b0b2a2-42d7-4078-97ec-1c5a9cba3ef3 |
 | 29 Dec | Going Down 3 The Core | 8 Jan | bc7e4231-8991-4c5d-b676-fbb60d53b3dc | 6c80ed8c-a68a-48b5-adf5-c98c992d2329 |
 
 Rolling rule after that: when one video has gone out, prepare and schedule the next. Nothing has to be scheduled far ahead; tomorrow's

@@ -92,3 +92,8 @@
   TikTok + IG + FB scheduled 8 Jan 17:00 UTC; YouTube draft 6c80ed8c (upload with the 29 Dec batch, queue row added).
   Test note (one change): weightless scene + "falls up" twist as the series hook; compare Part 3 retention vs Part 2.
   Frames kept on branch autopilot/going-down-3-frames. vidIQ credits used: 0.
+- 2026-12-25 ~15:30 Berlin (chat, Nishant): merged all work branches into main (lucid-volta, dreamy-hawking, zen-hypatia, determined-dijkstra,
+  brainquake-brand; STORY.md kept main's version with Part 3). Frames branch left separate (render cache).
+  New Year film "Give me 2026 back" V2 effects-only (no music), Nishant's choice: postId 8e18bf8f-f685-42e2-8fad-dc70b362c6d4,
+  TikTok + IG + FB scheduled 1 Jan 00:00 Berlin (2026-12-31T23:00Z). YouTube refused today (3/3 uploads used): queued for 27 Dec.
+  Queue shifted: OS3 + OS finale + GD1 on 28 Dec, GD2 + GD3 on 29 Dec (all still before go-live).
