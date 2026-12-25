@@ -1,0 +1,8 @@
+node_modules/
+output/previews/frames/
+.hyperframes/
+renders/
+output/previews/parts/
+output/previews/test.mp4
+assets/audio/music.wav
+assets/audio/sfx.wav
