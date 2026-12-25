@@ -25,9 +25,9 @@ Without a publishAt the video would go public at once. First check vidiq_social_
 
 | Upload on | Video | Goes live 18:00 Berlin | postId | YouTube publicationId |
 |---|---|---|---|---|
-| 25 Dec | Mary Celeste | 27 Dec | 8db02bb9-a0a0-449d-807e-d255a5e97391 | 44894260-bac7-4674-a046-2ab1a7571db9 |
-| 25 Dec | Ep 1 Darker square | 28 Dec | b097a311-b2a1-44dd-9b13-489625c6c6ed | 9ceb04cf-0de7-4a9f-be29-504595a13b35 |
-| 25 Dec | Ep 2 False memory | 29 Dec | b512e0b6-e3d3-459e-baf7-df7167f8fa50 | a992ee4b-e457-4d5c-8617-6f2a15b08232 |
+| 25 Dec | Mary Celeste | 27 Dec | 8db02bb9-a0a0-449d-807e-d255a5e97391 | 44894260-bac7-4674-a046-2ab1a7571db9 DONE 25 Dec, YT Zy55I1jjWgk |
+| 25 Dec | Ep 1 Darker square | 28 Dec | b097a311-b2a1-44dd-9b13-489625c6c6ed | 9ceb04cf-0de7-4a9f-be29-504595a13b35 DONE 25 Dec, YT weQq-GJtJo8 |
+| 25 Dec | Ep 2 False memory | 29 Dec | b512e0b6-e3d3-459e-baf7-df7167f8fa50 | a992ee4b-e457-4d5c-8617-6f2a15b08232 DONE 25 Dec, YT J4L4fz4K3ss |
 | 26 Dec | Ep 3 Tickle | 30 Dec | 50a033b2-a872-429d-aeb5-ca2a09165043 | 63116ca4-8bcb-430c-912e-9325ee6597af |
 | 26 Dec | Ep 4 Moving rocks | 31 Dec | 2f44b764-2ecc-4e31-a675-f9aee5c08c5e | 71c72710-e1bd-41e6-9d19-e4e365672ea5 |
 | 26 Dec | Ep 5 Skeleton lake | 1 Jan | 4d82a095-283e-479c-ad68-b537128c77ed | 98a88653-53c9-48b1-90ea-c9a61041251e |
@@ -54,8 +54,8 @@ post must always be ready by tonight's report. If a limit is hit, do it on the n
 - When changing a SCHEDULED post, send its media id again: without it the old post is cancelled and nothing replaces it.
 
 ## Build queue (top first)
-1. Going Down Part 3, The Core -> 8 Jan. Source and story: branch claude/lucid-volta-jeup4q, studio/GOING_DOWN
-   (STORY.md, source/p2.py, post2.py, audio3.py). Same look, about 28 s.
+1. Going Down Part 3, The Core -> 8 Jan. IN PROGRESS: script, facts, code and sound on main in studio/GOING_DOWN
+   (STORY.md 'Part 3 facts', source3/BUILD_NOTES.md). Frames render on branch autopilot/going-down-3-frames; resume there.
 2. Going Down Part 4, The Other Side -> 9 Jan (the ending; Part 3 ends on a cliffhanger).
 3. Then new ideas chosen from the scoreboard: body questions and "your eyes/brain are fooled" first.
 Build at most one video per run, and only while fewer than 7 days are scheduled ahead OR a queue item above is unbuilt.

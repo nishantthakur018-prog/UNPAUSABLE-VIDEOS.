@@ -81,3 +81,8 @@
 - 2026-12-25 01:30 Berlin (chat): Skeleton lake, One Second 1-4, Going Down 1-2 scheduled on TikTok/IG/FB for 1-7 Jan. YouTube uploads queued in AUTOPILOT.md. Autopilot rules written.
 - 2026-12-25 01:45 Berlin (chat): SEO pass on 12 YouTube drafts. Instagram captions cut to 5 hashtags (Jupiter, asteroid, ghost ship, Ep 2-5). Ep 5 Instagram now uses the 30 s cut.
 - 2026-12-25 01:40 Berlin (chat): Nishant wants finished videos never cut or changed. Auto-cut rule removed; Ep 5 Instagram back to the full 2:23 version.
+- 2026-12-25 ~10:40 Berlin (cloud morning autopilot): YouTube queue: Mary Celeste (Zy55I1jjWgk, live 27 Dec 18:00), Ep 1 Darker square
+  (weQq-GJtJo8, 28 Dec), Ep 2 False memory (J4L4fz4K3ss, 29 Dec) uploaded private with publishAt; 3/3 vidIQ YouTube uploads used today.
+  Today's 18:00 Jupiter: TikTok + IG + FB scheduled 17:00 UTC, YT 4RcLT-lUkmY uploaded -> all four set. Daily credits already claimed
+  today (nothing added); 0 credits spent. Build: Going Down Part 3 The Core started: facts sourced (NatGeo, Illinois Physics Van),
+  script/captions, p3.py, audio, post written; stills checked; full render running (frames pushed to autopilot/going-down-3-frames).
