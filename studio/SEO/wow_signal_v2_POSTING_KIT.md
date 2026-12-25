@@ -62,3 +62,10 @@ Make number 1 or 2 next: both follow on from this film and can use its paper set
 
 ## Search numbers (vidIQ, searches a month)
 wow signal 187,337. wow! signal 50,452. the wow signal 44,978 (up 96%). wow signal 1977 12,986. wow signal documentary 5,121. wow signal explained 3,384.
+
+## YouTube schedule (approved by Nishant, 25 Dec)
+Goes live Sunday 3 January 2027, 08:00 Berlin, YouTube only. NOT uploaded yet: the 25 Dec limit of 3 was used.
+Draft postId d6cd1033-a663-41da-a5c0-68a41938e80a, publicationId 4ebd9ced-3d7e-4229-be2f-cef76a4b3066.
+A one-time task uploads it on 29 Dec at 11:10 Berlin (26 to 28 Dec are full). Do not upload it twice.
+Warning: a partial draft update clears publishAt. Always check scheduledFor before publishing.
+By hand in Studio: subtitles (.srt) and the pinned comment.
