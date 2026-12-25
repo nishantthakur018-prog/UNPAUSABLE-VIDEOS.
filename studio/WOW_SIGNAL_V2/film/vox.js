@@ -41,11 +41,11 @@ const DEPTH = 60;                                                // every light 
   vec2 vVog(int i,float n,float f){ float r=sqrt((float(i)+.5)/n), a=float(i)*2.39996323+f; return r*vec2(cos(a),sin(a)); }
   float vPcss(sampler2D sm, vec4 sc, float R, vec2 G){
     float f=vIgn(gl_FragCoord.xy)*6.2831853, sr=R*2.6, sum=0., n=0.;
-    for(int i=0;i<24;i++){ vec2 o=vVog(i,24.,f)*sr; float z=unpackRGBAToDepth(texture2D(sm,sc.xy+o))-dot(G,o); if(z<sc.z-.0004){ sum+=z; n+=1.; } }
+    for(int i=0;i<5;i++){ vec2 o=vVog(i,5.,f)*sr; float z=unpackRGBAToDepth(texture2D(sm,sc.xy+o))-dot(G,o); if(z<sc.z-.0004){ sum+=z; n+=1.; } }
     if(n<1.) return 1.;
     float pr=max(R*(sc.z-sum/n)*${DEPTH.toFixed(1)}, .00035), lit=0.;
-    for(int i=0;i<36;i++) { vec2 o=vVog(i,36.,f+1.7)*pr; lit+=step(sc.z,unpackRGBAToDepth(texture2D(sm,sc.xy+o))-dot(G,o)+.0002); }
-    return lit/36.;
+    for(int i=0;i<9;i++) { vec2 o=vVog(i,9.,f+1.7)*pr; lit+=step(sc.z,unpackRGBAToDepth(texture2D(sm,sc.xy+o))-dot(G,o)+.0002); }
+    return lit/9.;
   }`);
   s = s.replace('float shadow = 1.0;', 'float shadow = 1.0; vec3 sdx = dFdx( shadowCoord.xyz ), sdy = dFdy( shadowCoord.xyz ); float sdt = sdx.x * sdy.y - sdx.y * sdy.x; vec2 sG = abs( sdt ) < 1e-14 ? vec2( 0. ) : clamp( vec2( sdy.y * sdx.z - sdx.y * sdy.z, sdx.x * sdy.z - sdy.x * sdx.z ) / sdt, -2.5, 2.5 );');
   s = s.replace('#if defined( SHADOWMAP_TYPE_PCF )', 'shadow = vPcss( shadowMap, shadowCoord, shadowRadius, sG );\n#elif defined( SHADOWMAP_TYPE_PCF )').replace('#elif defined( SHADOWMAP_TYPE_PCF )', '#if 1\n#elif 0');
@@ -63,7 +63,7 @@ function moveLamp(l, x, z, span) { l.target.position.set(x, 0, z); l.position.se
 const renderer = new THREE.WebGLRenderer({ canvas: document.createElement('canvas'), antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-const MAXA = renderer.capabilities.getMaxAnisotropy();
+const MAXA = Math.min(3, renderer.capabilities.getMaxAnisotropy());
 const texture = (cv, srgb = true) => { const t = new THREE.CanvasTexture(cv); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = MAXA; t.needsUpdate = true; return t; };
 
 // ---------------------------------------------------------------- paper: fibres you can see in the raking light

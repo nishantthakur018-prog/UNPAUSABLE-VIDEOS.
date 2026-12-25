@@ -20,4 +20,146 @@ what|0.25|So, what was it?
 nature|0.20|Nature?
 us|0.25|Us?
 else|0.75|Or someone else?
-story|2.60|This is the story of the Wow! signal.
+story|2.90|This is the story of the Wow! signal.
+a1|0.44|To understand what happened, you have to start with the machine that heard it.
+a2|0.49|It was called Big Ear, and it stood in a quiet field in Ohio.
+a3|0.54|It looked nothing like the giant dishes that swing around to follow the stars.
+a4|0.49|Big Ear was two enormous metal walls, facing each other across a metal floor.
+a5|0.44|One flat wall, more than a hundred metres long, caught radio waves falling from the sky.
+a6|0.59|It threw them across the field to a curved wall, and the curved wall squeezed them down into two metal horns.
+a7|0.49|The flat wall could tilt up and down. But the telescope could never turn.
+a8|0.49|So to sweep across the sky, it used something much bigger. It used the whole planet.
+a9|0.74|As the Earth turned, the stars slid past, one thin strip of sky at a time.
+a10|0.44|It wasn't looking for light. And it wasn't listening for sound.
+a11|0.74|It was catching radio waves, the same kind of thing as light, but with waves far too long for our eyes to see.
+a12|0.54|The hunt had started years earlier, with a simple idea.
+a13|0.54|In nineteen fifty-nine, two physicists asked a dangerous question. If somebody out there wanted to be found, how would they call us?
+a14|0.54|Their answer was radio. And they ended with a warning.
+a15|0.84|If we never search, the chance of success is zero.
+a16|0.59|So people started to search. They called it Seti: the search for extraterrestrial intelligence.
+ax|0.40|Big Ear joined that search in nineteen seventy-three. It kept listening for more than twenty years.
+a17|0.44|Nobody at Big Ear was expecting a voice. Or a picture. Or a hello.
+a18|0.44|They were hunting for something much simpler.
+a19|0.44|A signal that was narrow. A signal that was strong.
+a20|2.90|And a signal that ordinary space could not easily explain.
+b1|0.54|August fifteenth, nineteen seventy-seven.
+b2|0.54|It is late. Nobody is watching. One computer is listening alone.
+b3|0.49|It chops the radio sky into fifty narrow channels, and measures every one of them, again, and again, and again.
+b4|0.59|Then, in channel two, something appears.
+b5|0.49|It comes in near fourteen hundred and twenty megahertz. And that number matters.
+b6|0.59|It sits right beside the natural radio glow of hydrogen, the most common element in the universe.
+b7|0.49|Any astronomer, anywhere, would know that frequency.
+b8|0.74|So if you wanted to be noticed across the galaxy, it might be a very good place to call.
+b9|0.49|But the strangest part wasn't the frequency. It was the way the signal behaved.
+b10|0.69|It rose. It grew stronger. It reached a peak. And then, it fell away.
+b11|0.59|That is exactly what you would expect from something very far away, drifting through the telescope's view as the Earth turns.
+b12|0.59|It came from the direction of Sagittarius, a constellation near the heart of our galaxy.
+b13|1.04|And then, it was gone.
+b14|0.49|Five days later, by pure coincidence, humans launched a message of their own.
+b15|2.90|Voyager Two left Earth, carrying a golden record, in case anyone ever finds it.
+c1|0.54|Back in Ohio, no alarm had gone off. The computer simply printed the numbers, and moved on.
+c2|0.54|The pages were collected, and carried to a volunteer named Jerry Eeman.
+c3|0.49|He read them by hand. Line after line. Page after page.
+c4|0.59|And there, buried in all those quiet little numbers, he saw this.
+c5|0.16|Six.
+c6|0.16|E.
+c7|0.16|Q.
+c8|0.16|U.
+c9|0.16|J.
+c10|0.84|Five.
+cx|0.55|He circled all six, and in the margin, he wrote the word that would give the signal its name.
+c11|0.59|It looks like a secret code. It isn't.
+c12|0.54|It is a measurement. Each character says how strong the signal was, compared with the empty sky behind it.
+c13|0.49|For weak readings, the computer used numbers. One, two, three, all the way up to nine.
+c14|0.49|But this signal got too strong for one digit. So the computer switched to letters.
+c15|0.54|A meant ten. B meant eleven. And U meant thirty.
+c16|0.74|Most of that page is ones and twos. And in the middle of it, a thirty.
+c17|0.64|Each character covered twelve seconds. Six characters. Seventy-two seconds.
+c18|0.44|Now look at the shape.
+c19|0.39|Six. Up to E. Up to Q. Up to U.
+c20|0.64|Then down, through J, to five.
+c21|0.54|That isn't one random spike. That is a hill.
+c22|0.59|And the hill matched the telescope's own beam, almost perfectly.
+c23|2.90|This is the moment it stopped being noise, and became a mystery.
+d1|0.59|But why seventy-two seconds? Why not ten? Why not a thousand?
+d2|0.54|Because that is how long Big Ear could see any single point in the sky.
+d3|0.54|Imagine you are standing still, holding a flashlight, while the stars slide past your beam.
+d4|0.64|A star touches the edge, and it's faint. It reaches the middle, and it's bright. Then it slips out the other side.
+d5|0.69|That trip takes about seventy-two seconds. And the Wow signal fits it almost exactly.
+d6|0.54|But there was a problem. A big one.
+d7|0.54|Remember those two horns? They sat side by side, and each one watched a slightly different patch of sky.
+d8|0.64|So a steady signal should show up twice. Once in the first horn, and again, about three minutes later, in the second.
+d9|1.04|The Wow signal showed up once.
+d10|0.64|Somewhere in those few minutes, it either switched on, or it switched off.
+d11|0.59|And the printout could not say which horn had caught it.
+d12|2.90|So astronomers were left with two patches of sky, and no way to choose between them.
+e1|0.49|So they did the obvious thing. They went back, and they listened again.
+e2|0.49|Big Ear's own team searched the same part of the sky, more than fifty times.
+e3|0.49|In New Mexico, the giant dishes of the Very Large Array took a look.
+e4|0.54|On the far side of the world, in Tasmania, another telescope tried too.
+e5|1.24|Nothing.
+e6|0.54|And then, Big Ear itself was gone.
+e7|0.69|In nineteen ninety-eight, it was torn down, to make room for a golf course.
+e8|0.74|The only machine that ever heard the signal does not exist any more.
+e9|0.54|And this is the real problem. In science, once is not enough.
+e10|0.54|One sighting can be extraordinary. But if it never happens again, you can't test it.
+e11|2.90|You can only wonder.
+f1|0.54|So let's line up the suspects.
+f2|0.69|Suspect number one. The one everybody wants. Aliens.
+f3|0.49|And honestly, the idea isn't crazy.
+f4|0.54|The signal was narrow. It was strong. And it seemed to move with the stars.
+f5|0.59|On paper, it looked a lot like the thing they had been waiting for.
+fx|0.40|But space has fooled us before.
+fy|0.35|In nineteen sixty-seven, astronomers found a radio pulse that ticked as steadily as a clock. Half joking, they labelled it L G M. Little green men.
+fz|0.60|It was a new kind of star. A pulsar.
+f6|0.59|Because interesting is not the same as proven.
+f7|0.39|No message was ever decoded.
+f8|0.39|No pattern was ever confirmed.
+f9|0.39|No transmitter was ever found.
+f10|0.74|And nobody ever heard it twice.
+fw|0.60|Even Jerry Eeman, the man who wrote the word, refused to say it was aliens. He would not draw vast conclusions, he said, from half vast data.
+f11|0.54|Suspect number two. Us.
+f12|0.54|Our own planet is noisy. Satellites, aircraft, radar, all shouting at once.
+f13|0.59|And we have fooled ourselves before. For years, a telescope in Australia kept catching mysterious bursts of radio.
+f14|0.54|In twenty fifteen, they finally found the source.
+f15|0.84|Somebody was opening the microwave oven, before it had finished.
+f16|0.64|But the frequency of the Wow signal is protected. It's kept clear for astronomy. Nobody is supposed to transmit there.
+f17|0.49|Suspect number three. A comet.
+f18|0.59|In twenty seventeen, one researcher blamed the hydrogen gas around a passing comet.
+f19|0.74|Members of the original Big Ear team disagreed. The comet, they said, was in the wrong place.
+f20|0.54|And suspect number four is the strangest of them all.
+f21|0.49|In twenty twenty-four, a team proposed a cold cloud of hydrogen, drifting in deep space.
+f22|0.69|Then, a sudden burst of energy from a distant star, and the whole cloud flashes, like a camera bulb.
+f23|0.64|It's a serious idea. But so far, nobody has confirmed it.
+f24|2.90|Four suspects. And not enough evidence to convict any of them.
+g1|0.54|In twenty twelve, thirty-five years after that night, people even sent an answer.
+g2|0.74|Thousands of short messages from the public, beamed into space from a giant dish in Puerto Rico.
+g3|0.54|And then, in twenty twenty-two, the search came back, with much better ears.
+g4|0.54|A project called Breakthrough Listen picked out one star.
+g5|0.59|It's a lot like our own Sun, eighteen hundred light years away, in the right part of the sky.
+g6|0.59|Two telescopes, on opposite sides of America, stared at it. For almost ten minutes, they watched together.
+g7|0.49|They searched for any trace of technology.
+g8|1.24|The result?
+g9|0.94|Silence.
+g10|0.59|That doesn't prove that nobody is there. It only means that this search, of this one star, found nothing.
+g11|0.54|Then, in twenty twenty-five, researchers opened Big Ear's old paper records, and measured everything again.
+g12|0.69|And the Wow signal got bigger. It was even stronger than anyone had thought.
+g13|0.59|They argue that nature is now a better suspect than we are.
+g14|2.90|But which part of nature? Nobody knows.
+h1|0.64|So. What was the Wow signal?
+h2|0.39|We know when it came.
+h3|0.39|We know what heard it.
+h4|0.39|We know the frequency.
+h5|0.39|We know what those six characters mean.
+h6|0.74|And we know that it never came back.
+h7|1.14|But we still do not know what made it.
+h8|0.54|Maybe it was something rare in nature.
+h9|0.54|Maybe it was us.
+h10|1.04|Or maybe it was something we have not been able to hear again.
+h11|0.59|We can't claim that aliens called Earth.
+h12|0.94|But we can't pretend that nothing happened, either.
+h13|1.14|Because somewhere in a stack of old paper, from one summer night, there is a signal that still refuses to explain itself.
+h14|0.64|Six characters.
+h15|0.64|Seventy-two seconds.
+h16|1.24|And one word, written in the margin.
+h17|9.00|Wow.

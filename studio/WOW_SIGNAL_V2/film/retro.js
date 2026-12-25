@@ -26,7 +26,7 @@ function glowMat(m, tr) {
 const V2 = (x, y) => new THREE.Vector2(x, y);
 export const wob = (pts, a = .02, seed = 1) => pts.map(([x, y], i) => [x + (hash(seed * 31 + i) - .5) * a, y + (hash(seed * 57 + i) - .5) * a]);
 export const shape = (pts, holes = []) => { const s = new THREE.Shape(pts.map(p => V2(...p))); s.holes = holes.map(h => new THREE.Path(h.map(p => V2(...p)))); return s; };
-export const disc = (r, n = 0, seed = 1, cx = 0, cy = 0, a = .012) => { n = n || Math.max(20, Math.round(26 + r * 12)); return Array.from({ length: n }, (_, i) => { const u = i / n * 6.28319, q = r * (1 + (hash(seed * 7 + i) - .5) * a); return [cx + Math.cos(u) * q, cy + Math.sin(u) * q]; }); };
+export const disc = (r, n = 0, seed = 1, cx = 0, cy = 0, a = .012) => { n = n || Math.max(24, Math.min(150, Math.round(34 + r * 24))); return Array.from({ length: n }, (_, i) => { const u = i / n * 6.28319, q = r * (1 + (hash(seed * 7 + i) - .5) * a); return [cx + Math.cos(u) * q, cy + Math.sin(u) * q]; }); };
 export const arc = (r, a, b, n = 40, cx = 0, cy = 0) => Array.from({ length: n + 1 }, (_, i) => { const u = (a + (b - a) * i / n) * RAD; return [cx + Math.cos(u) * r, cy + Math.sin(u) * r]; });
 export const rect = (w, h, x = 0, y = 0, s = 1) => wob([[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]], .03, s);
 export const rrect = (w, h, r, x = 0, y = 0) => [...arc(r, 180, 270, 6, x - w / 2 + r, y - h / 2 + r), ...arc(r, 270, 360, 6, x + w / 2 - r, y - h / 2 + r), ...arc(r, 0, 90, 6, x + w / 2 - r, y + h / 2 - r), ...arc(r, 90, 180, 6, x - w / 2 + r, y + h / 2 - r)];
@@ -90,17 +90,28 @@ export function look(p, q, fov = 38, roll = 0) { camera.fov = fov; camera.up.set
 export function cam(K, t, e = io) { let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const a = K[i], b = K[i + 1] || a, k = b === a ? 0 : e((t - a[0]) / (b[0] - a[0])), m = (p, q) => p.map((v, j) => lerp(v, q[j], k)); look(m(a[1], b[1]), m(a[2], b[2]), lerp(a[3] ?? 38, b[3] ?? a[3] ?? 38, k), lerp(a[4] ?? 0, b[4] ?? a[4] ?? 0, k)); }
 export function shake(t, t0, a = .12, d = 9) { const u = t - t0; if (u < 0 || u > 1) return; const k = a * Math.exp(-u * d); camera.position.x += Math.sin(u * 71) * k; camera.position.y += Math.cos(u * 59) * k; camera.rotateZ(Math.sin(u * 47) * k * .08); camera.updateMatrixWorld(); }
 const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType }); rt.depthTexture = new THREE.DepthTexture(W, H); rt.depthTexture.type = THREE.UnsignedIntType;
-const U = { uC: { value: rt.texture }, uD: { value: rt.depthTexture }, uN: { value: V2(0, 0) }, uF: { value: 10 }, uB: { value: 1 }, uV: { value: .5 } };
-const quad = new THREE.Scene(); quad.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, depthTest: false, vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: `varying vec2 vU; uniform sampler2D uC,uD; uniform vec2 uN; uniform float uF,uB,uV;
+const FN = `uniform sampler2D uC,uD; uniform vec2 uN; uniform float uF,uB;
  float zAt(vec2 u){ float d=texture2D(uD,u).r*2.-1.; return 2.*uN.x*uN.y/(uN.y+uN.x-d*(uN.y-uN.x)); }
- float coc(float z){ return clamp((abs(z-uF)-uF*.10)/z*uB*26.,0.,13.); }
- void main(){ vec2 px=1./vec2(1920.,1080.); float z0=zAt(vU), c0=coc(z0), f=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.283; vec3 s=min(texture2D(uC,vU).rgb,vec3(6.)); float n=1.;
-  if(uB>0.) for(int i=0;i<34;i++){ float r=sqrt((float(i)+.5)/34.)*13., a=float(i)*2.39996+f; vec2 u=vU+vec2(cos(a),sin(a))*r*px; float z=zAt(u), c=coc(z); if(z>z0) c=min(c,c0*1.2); float w=smoothstep(r-1.,r+.5,c)/max(1.,c*.35); s+=min(texture2D(uC,u).rgb,vec3(6.))*w; n+=w; }
-  vec3 c=s/n; vec2 q=vU-.5; c*=1.-uV*smoothstep(.18,.62,dot(q,q)*1.9);
+ float coc(float z){ return clamp((abs(z-uF)-uF*.10)/z*uB*26.,0.,13.); }`, VS = 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }';
+const rh = new THREE.WebGLRenderTarget(W / 2, H / 2, { type: THREE.HalfFloatType, depthBuffer: false });
+const U = { uC: { value: rt.texture }, uD: { value: rt.depthTexture }, uH: { value: rh.texture }, uN: { value: V2(0, 0) }, uF: { value: 10 }, uB: { value: 1 }, uV: { value: .5 } };
+const pass = f => { const q = new THREE.Scene(); q.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false, vertexShader: VS, fragmentShader: f }))); return q; };
+/* out-of-focus parts are gathered at half size (they are soft anyway), then laid under the sharp ones */
+const qBlur = pass(`varying vec2 vU; ${FN} void main(){ vec2 px=1./vec2(1920.,1080.); float z0=zAt(vU), c0=coc(z0), f=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.283; vec3 s=min(texture2D(uC,vU).rgb,vec3(6.)); float n=1.;
+  for(int i=0;i<16;i++){ float r=sqrt((float(i)+.5)/16.)*13., a=float(i)*2.39996+f; vec2 u=vU+vec2(cos(a),sin(a))*r*px; float z=zAt(u), c=coc(z); if(z>z0) c=min(c,c0*1.2); float w=smoothstep(r-1.5,r+.5,c)/max(1.,c*.35); s+=min(texture2D(uC,u).rgb,vec3(6.))*w; n+=w; }
+  gl_FragColor=vec4(s/n, smoothstep(.4,2.2,max(c0,(n-1.)*1.6))); }`);
+const quad = pass(`varying vec2 vU; ${FN} uniform sampler2D uH; uniform float uV; void main(){ vec3 c=min(texture2D(uC,vU).rgb,vec3(6.)); if(uB>0.){ vec4 h=texture2D(uH,vU); c=mix(c,h.rgb,h.a); }
+  vec2 q=vU-.5; c*=1.-uV*smoothstep(.18,.62,dot(q,q)*1.9);
   c=c/(1.+max(c-.80,0.)*.62);
   c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));
   float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.12); c=mix(c,c*c*(3.-2.*c),.30);
   c=c*vec3(.955,.94,.90)+vec3(.030,.022,.026); /* old ink: blacks never quite black, whites a little yellow */
-  gl_FragColor=vec4(c,1.); }` })));
+  gl_FragColor=vec4(c,1.); }`);
+const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide });
+export const clock = { t: 0 };
 const oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-export function shoot(set, { focus = null, blur = .7, vig = .5 } = {}) { U.uN.value.set(camera.near, camera.far); U.uF.value = focus == null ? camera.position.length() : typeof focus === 'number' ? focus : camera.position.distanceTo(new V3(...focus)); U.uB.value = blur; U.uV.value = vig; renderer.setRenderTarget(rt); renderer.render(set.scene, camera); renderer.setRenderTarget(null); renderer.render(quad, oc); }
+export function shoot(set, { focus = null, blur = .7, vig = .5 } = {}) { U.uN.value.set(camera.near, camera.far); U.uF.value = focus == null ? camera.position.length() : typeof focus === 'number' ? focus : camera.position.distanceTo(new V3(...focus)); U.uB.value = blur; U.uV.value = vig; const st = stepOf(clock.t); renderer.shadowMap.autoUpdate = false; if (set.st !== st || set.stT == null) { renderer.shadowMap.needsUpdate = true; set.st = st; set.stT = 1; } renderer.setRenderTarget(rt);
+  /* depth first, so each pixel is lit once. Clear sheets (ink, lamp beams) must not count as solid there */
+  const clear = []; set.scene.traverseVisible(m => { if (!m.isMesh) return; const L = Array.isArray(m.material) ? m.material : [m.material]; for (const x of L) if (!x._p) { x._p = 1; if (x.isMeshStandardMaterial || x.isMeshBasicMaterial) x.depthFunc = THREE.LessEqualDepth; } if (L[0].transparent) clear.push(m); }); clear.forEach(m => { m.visible = false; });
+  renderer.autoClear = true; set.scene.overrideMaterial = depthOnly; renderer.render(set.scene, camera); set.scene.overrideMaterial = null; clear.forEach(m => { m.visible = true; }); const bg = set.scene.background; renderer.autoClear = false; renderer.clearColor(); renderer.setRenderTarget(rt); renderer.setClearColor(bg, 1); renderer.clear(true, false, false); set.scene.background = null; renderer.render(set.scene, camera); set.scene.background = bg; renderer.autoClear = true;
+  if (blur > 0) { renderer.setRenderTarget(rh); renderer.render(qBlur, oc); } renderer.setRenderTarget(null); renderer.render(quad, oc); }
