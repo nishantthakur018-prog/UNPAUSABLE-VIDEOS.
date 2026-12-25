@@ -103,10 +103,33 @@ Small sample: treat these as working rules to test, not proof.
 - One reason to follow: a named series and a real next part, said on screen in the last 2 s ("Part 2 tomorrow").
 - Change ONE thing per test (hook, length, topic or ending) and write down which.
 
+## Long videos: what went wrong and the playbook (Nishant, 25 Dec: "learn from the mistakes and improve long videos")
+Diagnosis from the on-screen text of our two long ones (SCRIPTS/ito_post.py Controller, ito_post_002.py Keyboard):
+- Both spent about 4-16 s on SETUP: "LET'S OPEN IT UP", "LET'S ZOOM INTO ONE SWITCH", "6 PARTS DO ALL THE WORK",
+  "5 PARTS IN EVERY KEY". That is exactly the 6-13 s window where most viewers left. A table of contents answers nothing and
+  opens nothing.
+- The best surprises were buried: stick drift (Controller, ~52 s), "ghost keys" (Keyboard, ~55 s). Most people never got there.
+- Chapters were labels ("PART 3: THE STICKS"), not questions. Several facts came as lists (3 kinds of switch in a row).
+- The endings were slogans ("EVERY PRESS. EVERY TIME."), not a payoff, so nothing made people rewatch or comment.
+Playbook for every video over 45 s:
+1. First 15 s: no setup lines at all. Banned: "let's open it up", "let's zoom in", "N parts", "in this video", greetings.
+   Start in the middle of the most surprising moment, about the viewer ("Your controller is drifting. Here's the part that's dying.").
+2. Put a strong surprise in the first 10 s and keep a BIGGER one for the end. Say early that it is coming ("...and the last one
+   explains why your old one broke").
+3. Chapters are questions the viewer wants answered ("Why does your stick drift?"), never labels. Each chapter ends on a
+   cliffhanger into the next.
+4. One fact per beat, then a "wait, what?" before the next. No lists of three in a row.
+5. Re-hook every 20-30 s with a pattern break: new scale (zoom to tiny / huge), sound change, a number on screen, a "test yourself".
+6. Show, don't tell: each fact has a visual that changes. A caption over a still shot is a dead beat.
+7. The ending pays off the opening question with the biggest surprise, then one comment question tied to it and the next part.
+8. Before render, read the loop map's first 15 s out loud: if any line could be cut without losing a question, cut it.
+After posting: when credits allow, pull the YouTube audience_retention curve and compare the drop second with the loop map line.
+
 ## Mistakes we made -> what we do now
 | Mistake | Proof | Now |
 |---|---|---|
 | Long explainers that only explained (60-90 s) | 21-35% watched on YT, under 210 IG views; people left at 6-13 s | keep long if informative, but every scene opens a new question (loop map) |
+| Setup lines in the first 15 s of long videos ("let's open it up", "6 parts") | exactly where people left (6-13 s) | banned; start mid-surprise (long-video playbook) |
 | Good topic, slow start (Feet smell 40 s) | 25% IG watched | strangest image + question on frame 1, no build-up |
 | Videos that only explain | the 5 videos over 1,000 IG views all gave a job or looped | curiosity chain in every video; a viewer job where it fits |
 | Same video posted twice (glass, balloon) | duplicates on IG/TikTok | vidiq_social_post_list before every post |
