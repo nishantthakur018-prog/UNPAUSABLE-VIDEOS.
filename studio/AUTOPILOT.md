@@ -86,11 +86,18 @@ If QC fails, do not post; say so in the report. Upload route: push the MP4 (<95 
 Small sample: treat these as working rules to test, not proof.
 
 ## Build rules from that (updated 25 Dec evening after the chart review, Nishant: "learn from your mistakes")
-- 20-35 s. Over 45 s only when a test says it holds.
+- LENGTH IS FREE (Nishant, 25 Dec: "not mandatory to keep 30 s, it should be informative"). Informative and long is fine.
+  The length has to be earned by the curiosity chain below: if a scene doesn't open a new question, cut that scene, not the topic.
+- THE CURIOSITY CHAIN (open-loop method, load the open-loop-script skill when writing a script): every scene answers the last
+  question AND opens a new one ("wait, what?"). Never close a question without opening the next in the same or very next line.
+  A new beat every 2-4 s. Each new chapter of a long video starts with a mini cliffhanger ("...and that's where it gets weird").
+  Hold the biggest answer until the last seconds. Every question must really be answered in the video: no fake bait.
+- Before render, write the LOOP MAP in the script file: # | line | answers | opens. Every row but the last has something in
+  "opens". Read each line alone: if a viewer could think "ok, got it" with nothing left open, rewrite or cut it.
 - Frame 1 = the strangest image, already moving, with a question of max 7 words, about the VIEWER ("you", "your") where possible.
   No logo, intro or slow fade.
-- GIVE THE VIEWER A JOB. Every top video had one (pause it, spot it, guess before the answer, test your memory/eyes).
-  The job is set in the first 3 s and paid off at the end. A video with no job is not built.
+- Give the viewer a job where it fits (best for short ones). Every top video had one (pause it, spot it, guess before the answer, test your memory/eyes).
+  Set in the first 3 s, paid off at the end. In long videos the open questions are the job.
 - Something new every 2-3 s. The answer comes in the last 3 s and the last frame flows into the first (loop).
 - One reason to share or comment inside the video, tied to the job ("what did you get?", "send this to someone who fails it").
 - One reason to follow: a named series and a real next part, said on screen in the last 2 s ("Part 2 tomorrow").
@@ -99,17 +106,17 @@ Small sample: treat these as working rules to test, not proof.
 ## Mistakes we made -> what we do now
 | Mistake | Proof | Now |
 |---|---|---|
-| Long explainers (60-90 s) | 21-35% watched on YT, under 210 IG views | 20-35 s only |
+| Long explainers that only explained (60-90 s) | 21-35% watched on YT, under 210 IG views; people left at 6-13 s | keep long if informative, but every scene opens a new question (loop map) |
 | Good topic, slow start (Feet smell 40 s) | 25% IG watched | strangest image + question on frame 1, no build-up |
-| Videos that only explain | the 5 videos over 1,000 IG views all gave a job or looped | every video gives the viewer a job |
+| Videos that only explain | the 5 videos over 1,000 IG views all gave a job or looped | curiosity chain in every video; a viewer job where it fits |
 | Same video posted twice (glass, balloon) | duplicates on IG/TikTok | vidiq_social_post_list before every post |
 | No reason to follow | 6 YT subs from ~8,500 views | named series + "Part N tomorrow" on screen |
 | Title too long for phones (Ep 1, 62 chars) | cut off on mobile | titles max ~55 characters |
 | Evening run had no credits for stats (25 Dec: balance 4) | no numbers that night | the free daily credits are for stats only; no other run spends them |
 
 ## Pre-build checklist (answer all 6 in the script file before any render; if one is "no", fix the script first)
-1. Is it 20-35 s?  2. What is on frame 1, and is it already moving?  3. What is the on-screen question (max 7 words)?
-4. What is the viewer's job, and where is it paid off?  5. Does the last frame flow into the first?
+1. Does the loop map have an open question in every row but the last?  2. What is on frame 1, and is it already moving?  3. What is the on-screen question (max 7 words)?
+4. What is the viewer's job or the big held-back answer, and where is it paid off?  5. Does the last frame flow into the first?
 6. What makes them follow (series name + next part)?
 
 ## Finished videos stay as they are (Nishant, 25 Dec)
@@ -121,6 +128,8 @@ Lessons from the numbers go into NEW videos only.
 - Daily: vidiq_daily_credits_claim (free, 20 a day). Spend at most 15 a day: Instagram post analytics (5), TikTok (5), YouTube
   vidiq_channel_analytics top_videos with averageViewPercentage + engagedViews (5). Never go below 0 or buy credits.
 - Add one scoreboard row per video to ANALYTICS/scoreboard.csv at about 24 h and 72 h.
+- For videos over 45 s, check once a week (when credits allow, 5) the YouTube audience_retention curve of the newest long one:
+  find the second people leave, compare it with that line of the loop map, and note which beat failed to open a question.
 - Sunday evening: weekly review in ANALYTICS/learnings.md. Best 2, worst 2, why (look at the first 3 s), the mistake we repeated,
   what the last test showed, ONE change for next week. Update "Build rules" here and delete rules the data disproves.
 - Never invent numbers. Missing = "not available". Never use fake engagement, bait or misleading claims to get views.

@@ -39,7 +39,7 @@ Rendered with `p2.py`, `post2.py`, `audio2.py`.
 Rendered with `source3/p3.py` (Blender 5.3 via pip bpy), `post3.py`, `audio_p3.py` (helpers_audio.py). 690 frames, 24 fps, 28.75 s.
 
 ## Part 4 plan (written 25 Dec evening, with the new build rules: viewer job, frame-1 question, loop)
-Not built yet. Start from source3/p3.py (same car, hand dent, display). Target 25-30 s.
+Not built yet. Start from source3/p3.py (same car, hand dent, display). Length is free: as long as every beat opens a new question (write the loop map first).
 - Frame 1 (0-2 s): doors already open a crack, light pouring in, display racing up toward 0 km. On screen: "WHO PRESSED THE BUTTON?"
 - 2-4 s, the job: "Guess before the doors open. Comment it." (small caption, stays up 2 s).
 - 4-20 s: rising back through core, mantle and crust in fast beats (new thing every 2-3 s): orange glow -> green mantle rock ->
