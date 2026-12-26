@@ -5,7 +5,7 @@ what mistakes we are making, improve and get views." Older PIPELINE.md sections 
 The old OBJECT/PAUSE plan (plan_30d.csv) and longform_plan.csv are retired. Never build from them.
 
 ## Fixed rules
-- One 3D video a day, 18:00 Berlin, on YouTube, TikTok, Instagram, Facebook Page. Series run on back-to-back days.
+- One 3D video a day, 15:00 Berlin (Nishant, 26 Dec; was 18:00), on YouTube, TikTok, Instagram, Facebook Page. Series run on back-to-back days.
 - Accounts: YOUTUBE UCjy08h-O2M7B57d-hCTBBNg | TIKTOK _000u38lmSvRuGTQstj85yrQjUjaAXkHvtLO | INSTAGRAM 30210819465192553 | FACEBOOK_PAGES 227446734588756
 - YouTube public (publishAt = post time), category 28. TikTok public, comments on, music terms accepted. Instagram max 5 hashtags.
 - Every description says it is based on research and may not be 100% exact; fiction is called fiction.
@@ -23,7 +23,7 @@ the go-live time below, check that the answer shows that scheduledFor time, then
 Without a publishAt the video would go public at once. First check vidiq_social_post_list: never upload one twice.
 (Two older one-off tasks at 09:12 on 25 and 26 Dec may have uploaded some of the first five, or skipped them because the text changed.)
 
-| Upload on | Video | Goes live 18:00 Berlin | postId | YouTube publicationId |
+| Upload on | Video | Goes live 15:00 Berlin (27-29 Dec: YouTube already uploaded for 18:00) | postId | YouTube publicationId |
 |---|---|---|---|---|
 | 25 Dec | Mary Celeste | 27 Dec | 8db02bb9-a0a0-449d-807e-d255a5e97391 | 44894260-bac7-4674-a046-2ab1a7571db9 DONE 25 Dec, YT Zy55I1jjWgk |
 | 25 Dec | Ep 1 Darker square | 28 Dec | b097a311-b2a1-44dd-9b13-489625c6c6ed | 9ceb04cf-0de7-4a9f-be29-504595a13b35 DONE 25 Dec, YT weQq-GJtJo8 |
@@ -56,7 +56,7 @@ post must always be ready by tonight's report. If a limit is hit, do it on the n
 - When changing a SCHEDULED post, send its media id again: without it the old post is cancelled and nothing replaces it.
 
 ## Build queue (top first)
-1. DONE 25 Dec: Going Down Part 3, The Core (studio/GOING_DOWN/PART_3_THE_CORE.mp4, 28.75 s). TikTok/IG/FB scheduled 8 Jan 18:00;
+1. DONE 25 Dec: Going Down Part 3, The Core (studio/GOING_DOWN/PART_3_THE_CORE.mp4, 28.75 s). TikTok/IG/FB scheduled 8 Jan 15:00;
    YouTube in the queue above. Code in studio/GOING_DOWN/source3 (p3.py, post3.py, audio_p3.py, BUILD_NOTES.md).
 2. Going Down Part 4, The Other Side -> 9 Jan (the ending). Part 3 ends: car passed the centre, things fell UP to the ceiling,
    display counts back up (-6291 km at the end). Part 4: rising through core and mantle to the other side, doors open, we see who

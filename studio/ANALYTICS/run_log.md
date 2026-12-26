@@ -106,3 +106,7 @@
   Stats: only free YouTube channel totals: 6 subscribers, 8,532 views, 14 videos. TikTok/IG/FB followers and per-video
   numbers NOT available -> no scoreboard rows added (never invent). Milestones: none reached (YT 6 < 50).
   Ep 1 title fix (5 credits) still open. Not Sunday -> no weekly review. Nothing built (evening report run).
+- 2026-12-26 ~05:50 Berlin (chat, Nishant): posting time moved from 18:00 to 15:00 Berlin. TikTok + IG + FB for 26 Dec to 8 Jan rescheduled
+  (same captions, videos re-imported from this repo, old schedules cancelled). New Year film stays 1 Jan 00:00. The 10 open YouTube drafts
+  (30 Dec to 8 Jan) now carry 15:00 as planned time, not uploaded yet. YouTube 26-29 Dec already uploaded for 18:00: Nishant can change in Studio.
+  Morning run prompt updated to 15:00. vidIQ credits used: 0. Trial reels on Instagram: waiting for Nishant to check the Trial switch.
