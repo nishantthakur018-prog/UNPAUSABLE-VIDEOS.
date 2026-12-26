@@ -5,7 +5,7 @@ what mistakes we are making, improve and get views." Older PIPELINE.md sections 
 The old OBJECT/PAUSE plan (plan_30d.csv) and longform_plan.csv are retired. Never build from them.
 
 ## Fixed rules
-- One 3D video a day, 18:00 Berlin, on YouTube, TikTok, Instagram, Facebook Page. Series run on back-to-back days.
+- One 3D video a day, 15:00 Berlin (Nishant, 26 Dec; was 18:00), on YouTube, TikTok, Instagram, Facebook Page. Series run on back-to-back days.
 - Accounts: YOUTUBE UCjy08h-O2M7B57d-hCTBBNg | TIKTOK _000u38lmSvRuGTQstj85yrQjUjaAXkHvtLO | INSTAGRAM 30210819465192553 | FACEBOOK_PAGES 227446734588756
 - YouTube public (publishAt = post time), category 28. TikTok public, comments on, music terms accepted. Instagram max 5 hashtags.
 - Every description says it is based on research and may not be 100% exact; fiction is called fiction.
@@ -23,14 +23,14 @@ the go-live time below, check that the answer shows that scheduledFor time, then
 Without a publishAt the video would go public at once. First check vidiq_social_post_list: never upload one twice.
 (Two older one-off tasks at 09:12 on 25 and 26 Dec may have uploaded some of the first five, or skipped them because the text changed.)
 
-| Upload on | Video | Goes live 18:00 Berlin | postId | YouTube publicationId |
+| Upload on | Video | Goes live 15:00 Berlin (27-29 Dec: YouTube already uploaded for 18:00) | postId | YouTube publicationId |
 |---|---|---|---|---|
 | 25 Dec | Mary Celeste | 27 Dec | 8db02bb9-a0a0-449d-807e-d255a5e97391 | 44894260-bac7-4674-a046-2ab1a7571db9 DONE 25 Dec, YT Zy55I1jjWgk |
 | 25 Dec | Ep 1 Darker square | 28 Dec | b097a311-b2a1-44dd-9b13-489625c6c6ed | 9ceb04cf-0de7-4a9f-be29-504595a13b35 DONE 25 Dec, YT weQq-GJtJo8 |
 | 25 Dec | Ep 2 False memory | 29 Dec | b512e0b6-e3d3-459e-baf7-df7167f8fa50 | a992ee4b-e457-4d5c-8617-6f2a15b08232 DONE 25 Dec, YT J4L4fz4K3ss |
-| 26 Dec | Ep 3 Tickle | 30 Dec | 50a033b2-a872-429d-aeb5-ca2a09165043 | 63116ca4-8bcb-430c-912e-9325ee6597af |
-| 26 Dec | Ep 4 Moving rocks | 31 Dec | 2f44b764-2ecc-4e31-a675-f9aee5c08c5e | 71c72710-e1bd-41e6-9d19-e4e365672ea5 |
-| 26 Dec | Ep 5 Skeleton lake | 1 Jan | 4d82a095-283e-479c-ad68-b537128c77ed | 98a88653-53c9-48b1-90ea-c9a61041251e |
+| 26 Dec | Ep 3 Tickle | 30 Dec | 50a033b2-a872-429d-aeb5-ca2a09165043 | 63116ca4-8bcb-430c-912e-9325ee6597af DONE 26 Dec 15:00, YT NQeH6I6ODPw |
+| 26 Dec | Ep 4 Moving rocks | 31 Dec | 2f44b764-2ecc-4e31-a675-f9aee5c08c5e | 71c72710-e1bd-41e6-9d19-e4e365672ea5 DONE 26 Dec 15:00, YT m6YppY3khOg |
+| 26 Dec | Ep 5 Skeleton lake | 1 Jan | 4d82a095-283e-479c-ad68-b537128c77ed | 98a88653-53c9-48b1-90ea-c9a61041251e DONE 26 Dec 15:00, YT eDa2pYQoYb0 |
 | 27 Dec | NEW YEAR: Give me 2026 back V2, effects only (goes live 00:00 Berlin = 2026-12-31T23:00:00Z, use that as publishAt) | 1 Jan 00:00 | 8e18bf8f-f685-42e2-8fad-dc70b362c6d4 | badb02a1-aebd-40b5-9347-08dc3e394d67 |
 | 27 Dec | One Second 1 | 2 Jan | 2bc68a1e-2535-4075-b4b8-60c17f4095a4 | 2daf3844-cd6d-499d-9577-3bcc47405579 |
 | 27 Dec | One Second 2 | 3 Jan | 950f3f6f-42f3-490d-8e38-6505a165fbd0 | f2467874-8d35-4853-89cc-0d024099109e |
@@ -56,15 +56,17 @@ post must always be ready by tonight's report. If a limit is hit, do it on the n
 - When changing a SCHEDULED post, send its media id again: without it the old post is cancelled and nothing replaces it.
 
 ## Build queue (top first)
-1. DONE 25 Dec: Going Down Part 3, The Core (studio/GOING_DOWN/PART_3_THE_CORE.mp4, 28.75 s). TikTok/IG/FB scheduled 8 Jan 18:00;
+1. DONE 25 Dec: Going Down Part 3, The Core (studio/GOING_DOWN/PART_3_THE_CORE.mp4, 28.75 s). TikTok/IG/FB scheduled 8 Jan 15:00;
    YouTube in the queue above. Code in studio/GOING_DOWN/source3 (p3.py, post3.py, audio_p3.py, BUILD_NOTES.md).
-2. Going Down Part 4, The Other Side -> 9 Jan (the ending). Part 3 ends: car passed the centre, things fell UP to the ceiling,
+2. IN PROGRESS 26 Dec: Going Down Part 4, The Other Side -> 9 Jan (the ending). Script + loop map: GOING_DOWN/PART_4_SCRIPT.md;
+   code GOING_DOWN/source4 (p4.py + p4_world.py + p4_time.py, post4.py, audio_p4.py). If unfinished, resume the render (see source4/BUILD_NOTES.md). Part 3 ends: car passed the centre, things fell UP to the ceiling,
    display counts back up (-6291 km at the end). Part 4: rising through core and mantle to the other side, doors open, we see who
    pressed the button. Start from source3/p3.py (same car, hand dent, display).
    Recipe applied (see GOING_DOWN/STORY.md "Part 4 plan"): 25-30 s, frame 1 = doors already opening a crack with light
    pouring in, question "Who pressed the button?"; job = "guess before the doors open, comment it"; ending loops into
    Part 1's first shot. Also the series finale: last 2 s say what the next series is.
 3. Then new ideas chosen from the scoreboard: body questions and "your eyes/brain are fooled" first. Each one has a job:
+   - BUILT 26 Dec (BRAINQUAKE_BLIND_SPOT/), do NOT rebuild. Do NOT post until Nishant has tried it on a phone and says yes. A longer 52 s version is in `BRAINQUAKE_BLIND_SPOT/film52/` (previews only, waiting for approval; no final render before Nishant approves).
    - Blind spot test: "Close your left eye. Where did the dot go?" (job: do the test; facts: optic nerve blind spot).
    - "Count the cyan balls" attention test with something odd walking through (job: count; payoff: did you see it?). Own scene,
      not a copy of any known test video.
@@ -136,6 +138,10 @@ After posting: when credits allow, pull the YouTube audience_retention curve and
 | No reason to follow | 6 YT subs from ~8,500 views | named series + "Part N tomorrow" on screen |
 | Title too long for phones (Ep 1, 62 chars) | cut off on mobile | titles max ~55 characters |
 | Evening run had no credits for stats (25 Dec: balance 4) | no numbers that night | the free daily credits are for stats only; no other run spends them |
+
+## Hook rules (Nishant, 26 Dec: apply in every chat)
+Read studio/HOOK_RULES.md before writing any script. It decides the first 10 seconds and the loop; where another line here differs, it wins.
+Niche is fixed: science, facts and mysteries. No gaming, gadget or pause-game videos.
 
 ## Pre-build checklist (answer all 6 in the script file before any render; if one is "no", fix the script first)
 1. Does the loop map have an open question in every row but the last?  2. What is on frame 1, and is it already moving?  3. What is the on-screen question (max 7 words)?
