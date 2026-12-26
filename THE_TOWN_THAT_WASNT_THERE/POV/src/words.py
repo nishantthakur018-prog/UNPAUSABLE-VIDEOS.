@@ -22,7 +22,7 @@ def over(t):
     if not im.getbbox():return None
     sh=Image.new('RGBA',(W,H),(0,0,0,0));sh.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(12*K)).point(lambda v:int(v*.7)));return Image.alpha_composite(sh,im)
 if __name__=='__main__':
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-ss',str(A),'-t',str(B-A),'-i','POV/audio/mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',OUT],stdin=subprocess.PIPE);miss=0;last=Image.new('RGB',(W,H))
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-ss',str(A),'-t',str(B-A),'-i','POV/audio/mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-crf',os.environ.get('CRF','17'),'-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',OUT],stdin=subprocess.PIPE);miss=0;last=Image.new('RGB',(W,H))
     for i in range(round(A*30),round(B*30)):
         f=f'{FR}/{i:05d}.jpg'
         if i/30>=END:last=Image.new('RGB',(W,H))
