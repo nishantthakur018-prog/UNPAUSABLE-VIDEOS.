@@ -39,6 +39,8 @@ Without a publishAt the video would go public at once. First check vidiq_social_
 | 28 Dec | Going Down 1 | 6 Jan | 60aee117-2356-4877-b709-22091eed0d5e | 494827ce-33ab-4d09-8ee8-2ec80f170447 |
 | 29 Dec | Going Down 2 | 7 Jan | adad3f00-a844-41ff-85d9-3b4f0cebc043 | e4b0b2a2-42d7-4078-97ec-1c5a9cba3ef3 |
 | 29 Dec | Going Down 3 The Core | 8 Jan | bc7e4231-8991-4c5d-b676-fbb60d53b3dc | 6c80ed8c-a68a-48b5-adf5-c98c992d2329 |
+| 30 Dec | Going Down 4 The Other Side (Nishant's PC version, DONE) | 9 Jan | 23f3986d-4f34-4ebc-b7f2-1e957cde679b | af66cf49-f282-45a7-9c10-b6cbf0fde575 |
+| 30 Dec | The Eyes That Should Not Exist (fiction, 74.8 s) | 10 Jan | 90941a48-1354-43d0-8706-53dd57d970c7 | 2a47e9d8-08ec-4efe-b99c-27c5f693831c |
 
 Rolling rule after that: when one video has gone out, prepare and schedule the next. Nothing has to be scheduled far ahead; tomorrow's
 post must always be ready by tonight's report. If a limit is hit, do it on the next run.
@@ -58,7 +60,11 @@ post must always be ready by tonight's report. If a limit is hit, do it on the n
 ## Build queue (top first)
 1. DONE 25 Dec: Going Down Part 3, The Core (studio/GOING_DOWN/PART_3_THE_CORE.mp4, 28.75 s). TikTok/IG/FB scheduled 8 Jan 15:00;
    YouTube in the queue above. Code in studio/GOING_DOWN/source3 (p3.py, post3.py, audio_p3.py, BUILD_NOTES.md).
-2. IN PROGRESS 26 Dec: Going Down Part 4, The Other Side -> 9 Jan (the ending). Script + loop map: GOING_DOWN/PART_4_SCRIPT.md;
+2. DONE, STOP BUILDING: Going Down Part 4 already exists. Nishant finished it on his PC and approved it on 26 Dec
+   (studio/GOING_DOWN/PART_4_THE_OTHER_SIDE.mp4, 28.75 s). TikTok/IG/FB scheduled 9 Jan 15:00, YouTube in the queue above.
+   Do NOT finish, post or schedule the cloud version (source4, branch autopilot/going-down-4-frames).
+   The Eyes That Should Not Exist (studio/THE_EYES, fiction) is scheduled 10 Jan 15:00. Next free day: 11 Jan.
+   Old notes for the cloud version, background only: Going Down Part 4, The Other Side -> 9 Jan (the ending). Script + loop map: GOING_DOWN/PART_4_SCRIPT.md;
    code GOING_DOWN/source4 (p4.py + p4_world.py + p4_time.py, post4.py, audio_p4.py). If unfinished, resume the render (see source4/BUILD_NOTES.md). Part 3 ends: car passed the centre, things fell UP to the ceiling,
    display counts back up (-6291 km at the end). Part 4: rising through core and mantle to the other side, doors open, we see who
    pressed the button. Start from source3/p3.py (same car, hand dent, display).
