@@ -116,3 +116,4 @@
 - 2026-12-26 ~11:20 Berlin (chat, Nishant): New Year film swapped for his own version with music (same picture, 48 s, uploadId 161bb99f).
   TikTok + IG + FB rescheduled for 1 Jan 00:00 with new publicationIds; old ones cancelled. YouTube draft badb02a1 has the new video, upload 27 Dec.
   The music is not ours: after the YouTube upload, watch for a copyright claim and tell Nishant.
+- 2026-12-26 ~17:00 Berlin (chat, Nishant): built studio/VIDEO_LIST (34 videos, xlsx + csv). Morning and evening runs keep it updated, see AUTOPILOT.md. vidIQ credits used: 5 (free daily ones).

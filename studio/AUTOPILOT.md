@@ -46,6 +46,16 @@ Without a publishAt the video would go public at once. First check vidiq_social_
 Rolling rule after that: when one video has gone out, prepare and schedule the next. Nothing has to be scheduled far ahead; tomorrow's
 post must always be ready by tonight's report. If a limit is hit, do it on the next run.
 
+## Video list (Nishant, 26 Dec: "keep updating the sheet") - do this at the END of every morning and evening run
+studio/VIDEO_LIST holds one sheet with every video, its date, time and links (BRAINQUAKE_VIDEOS.xlsx and .csv).
+1. vidiq_social_post_list (free): from 2026-12-10 (later: at most 100 days before `to`), to = 60 days ahead, limit 50 (follow nextCursor and merge
+   the destinations), statuses scheduled, draft, completed, failed, submitted, inProgress, reconciliationRequired. Save it as posts.json.
+2. In videos.json: add a short name and length for each new post (key = first 8 characters of the postId), its youtube_upload_day,
+   a line at the top of "whats_new" when something was added or changed, and keep "waiting" true. This repo is public: no private notes.
+3. `python3 build_list.py posts.json` (pip install openpyxl if missing). Add youtube.json only if vidiq_user_videos was called anyway (5 credits).
+   Never edit the .xlsx by hand and never rename the files: Nishant's link and his Google Sheet read them.
+4. Recalculate the xlsx with LibreOffice if it is there, commit and push state.json, videos.json, the .xlsx and the .csv to main.
+
 ## SEO for every new video (load the yt-seo, yt-title and yt-human skills if listed)
 - Pick one main search phrase and 2-3 others: what a person would type. Once a week, one vidiq_keyword_research call (5 credits) if credits allow.
 - YouTube title: main phrase + curiosity, up to 60 characters or so, no hashtags in it. Never promise what the video doesn't show.

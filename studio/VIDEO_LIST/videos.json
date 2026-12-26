@@ -1,0 +1,49 @@
+{
+ "names": {
+  "baf35ca6": ["Inside a game controller", "1:30"], "d5d90323": ["Inside a gaming mouse", "1:00"], "e0cde599": ["Pause challenge: balloon", "0:20"],
+  "02a37f10": ["V12 supercar engine", "0:38"], "c2ecbb2d": ["Why mechanical keys click", "1:15"], "5382c35e": ["LONG: How gravity really works", "3:29"],
+  "245c842a": ["Pause challenge: full glass", "0:20"], "86cd9456": ["TV remote's invisible light", "0:45"], "8e66e302": ["Pause challenge: loading bar 100%", "0:20"],
+  "012463ba": ["Why feet smell like cheese", "0:40"], "66370a71": ["Christmas puzzle: 24 lights", "0:20"], "c98e91dc": ["What if you fell into Jupiter?", "0:45"],
+  "43620dec": ["Asteroid hits the ocean", "0:45"], "c4630d73": ["LONG: Deepest part of the ocean", "12:55"], "8db02bb9": ["Ghost ship Mary Celeste", "0:55"],
+  "b097a311": ["Ep 1: Which square is darker?", "1:00"], "b512e0b6": ["Ep 2: False memory test", "1:15"], "50a033b2": ["Ep 3: Why you can't tickle yourself", "1:32"],
+  "2f44b764": ["Ep 4: Moving rocks of Death Valley", "2:08"], "8e18bf8f": ["New Year: Give me 2026 back (with music)", "0:48"], "4d82a095": ["Ep 5: Skeleton Lake", "2:24"],
+  "2bc68a1e": ["One Second, part 1", "0:22"], "950f3f6f": ["One Second, part 2", "0:22"], "8afa2d50": ["One Second, part 3", "0:22"], "6ff6d727": ["One Second, finale", "0:24"],
+  "d6cd1033": ["LONG: What was the Wow! Signal?", "12:15"], "60aee117": ["Going Down, part 1: The Ocean", "0:28"], "adad3f00": ["Going Down, part 2: The Rock", "0:29"],
+  "bc7e4231": ["Going Down, part 3: The Core", "0:29"], "23f3986d": ["Going Down, part 4: The Other Side", "0:29"], "90941a48": ["The Eyes That Should Not Exist", "1:15"],
+  "39aa3cea": ["What if the Sun disappeared?", "1:03"]
+ },
+ "skip": ["d44c8428", "1dd09bc7"],
+ "notes": {
+  "02a37f10": "TikTok never confirmed this post. Check in the TikTok app.",
+  "8e18bf8f": "Your version with music.",
+  "90941a48": "Fictional story."
+ },
+ "youtube_upload_day": {"8e18bf8f": "2026-12-27", "2bc68a1e": "2026-12-27", "950f3f6f": "2026-12-27", "8afa2d50": "2026-12-28", "6ff6d727": "2026-12-28", "60aee117": "2026-12-28",
+  "adad3f00": "2026-12-29", "bc7e4231": "2026-12-29", "d6cd1033": "2026-12-29", "23f3986d": "2026-12-30", "90941a48": "2026-12-30", "39aa3cea": "2026-12-31"},
+ "extra": [
+  {"name": "Which way are they spinning?", "length": "0:12", "youtube": "sDP6AK1r_7k", "note": "Posted by hand: Instagram and TikTok links are not in my records."},
+  {"name": "What sunburn does to your skin", "length": "0:34", "youtube": "rMPU3aF5IM0", "note": "Posted by hand: Instagram and TikTok links are not in my records."},
+  {"id": "d6cd1033", "name": "LONG: What was the Wow! Signal?", "length": "12:15", "at": "2027-01-03T08:00:00+01:00"}
+ ],
+ "whats_new": [
+  ["2026-12-26", "What if the Sun disappeared?", "New video, 1:03", "Scheduled 11 Jan, 15:00"],
+  ["2026-12-26", "The Eyes That Should Not Exist", "Found on your computer, uploaded", "Scheduled 10 Jan, 15:00"],
+  ["2026-12-26", "Going Down, part 4: The Other Side", "Found on your computer, uploaded", "Scheduled 9 Jan, 15:00"],
+  ["2026-12-26", "New Year film with your music", "Replaced the version without music", "Scheduled 1 Jan, 00:00"],
+  ["2026-12-26", "The Town That Wasn't There, part 1", "New preview through Daniel's eyes, 0:45", "Not scheduled, waiting for your OK"],
+  ["2026-12-26", "The Disappearing Dot", "Finished, 0:20", "Not scheduled, try it on your phone first"],
+  ["2026-12-26", "Blind spot film", "Preview, 0:52", "Not scheduled, waiting for your OK"],
+  ["2026-12-26", "Posting time", "Moved from 18:00 to 15:00", "Active"],
+  ["2026-12-25", "LONG: What was the Wow! Signal?", "New long video, 12:15", "Planned 3 Jan, 08:00, YouTube only"],
+  ["2026-12-25", "Going Down, part 3: The Core", "New video, 0:29", "Scheduled 8 Jan, 15:00"]
+ ],
+ "waiting": [
+  ["The Disappearing Dot", "0:20", "Finished", "Try it on your phone, then say yes"],
+  ["Blind spot film", "0:52", "Preview only", "Your OK for the final render"],
+  ["The Town That Wasn't There, part 1 of 6", "0:45", "Preview only", "Your OK on the look"],
+  ["LONG: The Space Signal That Was Actually a Microwave", "", "Planned for 10 Jan", "Not made yet"],
+  ["LONG: The First Alien Signal Was a Star", "", "Planned for 17 Jan", "Not made yet"],
+  ["LONG: 5 Space Signals Nobody Has Explained", "", "Planned for 24 Jan", "Not made yet"],
+  ["LONG: Why Is Space So Quiet?", "", "Planned for 31 Jan", "Not made yet"]
+ ]
+}
