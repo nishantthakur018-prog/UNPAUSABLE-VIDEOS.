@@ -113,3 +113,6 @@
 - 2026-12-26 ~11:15 Berlin (chat, Nishant): uploaded two finished films from his PC. Going Down Part 4 (PC version) for 9 Jan and
   The Eyes That Should Not Exist for 10 Jan, both 15:00, TikTok + IG + FB scheduled. YouTube drafts queued for 30 Dec (3/3 used today).
   The cloud render of Part 4 is not needed any more. Texts: SEO/gd4.txt, SEO/eyes.txt. vidIQ credits used: 0.
+- 2026-12-26 ~11:20 Berlin (chat, Nishant): New Year film swapped for his own version with music (same picture, 48 s, uploadId 161bb99f).
+  TikTok + IG + FB rescheduled for 1 Jan 00:00 with new publicationIds; old ones cancelled. YouTube draft badb02a1 has the new video, upload 27 Dec.
+  The music is not ours: after the YouTube upload, watch for a copyright claim and tell Nishant.
