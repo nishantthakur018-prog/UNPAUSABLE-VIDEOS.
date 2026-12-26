@@ -1,0 +1,9 @@
+stream|codec_name=h264|width=1080|height=1920|r_frame_rate=30/1|nb_frames=600
+stream|codec_name=aac|sample_rate=48000|r_frame_rate=0/0|nb_frames=939
+format|duration=20.000000|size=3335227
+
+empty frames: none
+loudness -14.7 LUFS, peak -1.7 dB
+0 to 11.4 s: biggest change in the cross area 5 and the dot area 10 (of 255; under about 12 is only compression)
+background colour [ 6 10 16] wanted [8 11 18]
+last frame vs first frame: 0.14 % of the picture differs

@@ -65,6 +65,7 @@ post must always be ready by tonight's report. If a limit is hit, do it on the n
    pouring in, question "Who pressed the button?"; job = "guess before the doors open, comment it"; ending loops into
    Part 1's first shot. Also the series finale: last 2 s say what the next series is.
 3. Then new ideas chosen from the scoreboard: body questions and "your eyes/brain are fooled" first. Each one has a job:
+   - BUILT 26 Dec (BRAINQUAKE_BLIND_SPOT/), do NOT rebuild. Do NOT post until Nishant has tried it on a phone and says yes.
    - Blind spot test: "Close your left eye. Where did the dot go?" (job: do the test; facts: optic nerve blind spot).
    - "Count the cyan balls" attention test with something odd walking through (job: count; payoff: did you see it?). Own scene,
      not a copy of any known test video.

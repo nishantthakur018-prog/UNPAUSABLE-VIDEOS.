@@ -1,0 +1,47 @@
+[
+ {
+  "t": 0.04,
+  "d": 1.83,
+  "text": "Close your left eye. Don't blink."
+ },
+ {
+  "t": 1.98,
+  "d": 2.61,
+  "text": "Right eye open. Stare only at the cross."
+ },
+ {
+  "t": 4.75,
+  "d": 4.88,
+  "text": "Hold it twenty centimetres away. Slowly move closer, or farther. Keep staring."
+ },
+ {
+  "t": 10.25,
+  "d": 1.19,
+  "text": "Wait… where did it go?"
+ },
+ {
+  "t": 11.75,
+  "d": 1.24,
+  "text": "That's your blind spot."
+ },
+ {
+  "t": 13.0,
+  "d": 1.47,
+  "text": "The optic nerve leaves here."
+ },
+ {
+  "t": 14.4,
+  "d": 1.15,
+  "text": "No light sensors."
+ },
+ {
+  "t": 15.5,
+  "d": 1.53,
+  "text": "So your brain fills the gap."
+ },
+ {
+  "t": 17.25,
+  "d": 2.61,
+  "text": "Send this to someone. Can they make it disappear?"
+ }
+]
