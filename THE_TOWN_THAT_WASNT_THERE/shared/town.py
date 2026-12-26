@@ -120,8 +120,8 @@ class Town:
         import os
         if poster and os.path.exists(poster):N_,L_2,B_=nodes(pm);ti=N_.new('ShaderNodeTexImage');ti.image=D.images.load(poster);L_2(ti.outputs[0],B_.inputs['Base Color'])
         s.poster.rotation_euler=(0,0,0)
-        s.spoon=turn([(0,0),(.004,.002),(.0035,.11),(.006,.118),(.014,.135),(.016,.15),(.010,.165),(0,.17)],0,0,0,cm,14);s.spoon.scale=(1,.45,1)
-        s.bag=turn([(0,-.24),(.09,-.235),(.125,-.2),(.13,0),(.125,.2),(.09,.235),(0,.24)],0,0,0,mat('bag',(.014,.014,.017),.7),24)
+        s.spoon=turn([(0,0),(.004,.002),(.0035,.11),(.006,.118),(.014,.135),(.016,.15),(.010,.165),(0,.17)],0,0,0,cm,14);s.spoon.scale=(1.9,.6,1.25)
+        s.bag=turn([(0,-.24),(.09,-.235),(.125,-.2),(.13,0),(.125,.2),(.09,.235),(0,.24)],0,0,0,mat('bag',(.014,.014,.017),.7),24);s.bag.rotation_euler=(pi/2,0,0)
         w=D.worlds.new('w');bpy.context.scene.world=w;w.use_nodes=True;q=w.node_tree.nodes['Background'];q.inputs[0].default_value=(.16,.25,.5,1);q.inputs[1].default_value=.035
     def car(s,x=3.0,y=13.5):
         p=mat('car paint',(.035,.045,.06),.18,.4,spec=.8);g=mat('window dark');k=mat('rubber',(.012,.012,.012),.7);P=[(-2.2,.35),(-2.25,.75),(-1.45,.92),(-.75,1.40),(.65,1.42),(1.35,.98),(2.15,.88),(2.2,.38)];n=len(P);v=[(x+sx*(.86 if z<1 else .66),y+a,z) for sx in(-1,1) for a,z in P];f=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)];obj('car',v,f,p,bev=.07)
