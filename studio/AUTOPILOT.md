@@ -137,6 +137,10 @@ After posting: when credits allow, pull the YouTube audience_retention curve and
 | Title too long for phones (Ep 1, 62 chars) | cut off on mobile | titles max ~55 characters |
 | Evening run had no credits for stats (25 Dec: balance 4) | no numbers that night | the free daily credits are for stats only; no other run spends them |
 
+## Hook rules (Nishant, 26 Dec: apply in every chat)
+Read studio/HOOK_RULES.md before writing any script. It decides the first 10 seconds and the loop; where another line here differs, it wins.
+Niche is fixed: science, facts and mysteries. No gaming, gadget or pause-game videos.
+
 ## Pre-build checklist (answer all 6 in the script file before any render; if one is "no", fix the script first)
 1. Does the loop map have an open question in every row but the last?  2. What is on frame 1, and is it already moving?  3. What is the on-screen question (max 7 words)?
 4. What is the viewer's job or the big held-back answer, and where is it paid off?  5. Does the last frame flow into the first?
