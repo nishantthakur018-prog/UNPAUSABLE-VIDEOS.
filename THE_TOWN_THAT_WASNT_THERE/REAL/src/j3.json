@@ -1,0 +1,1 @@
+[{"out": "i/street_empty.png", "prompt": "Remove the man and his reflection and shadow. The street under the streetlight is completely empty, nobody is there. Keep everything else exactly the same: same camera, same streetlight, same houses, same wet road, same fog and light.", "w": 768, "h": 1344, "seed": 21, "ref": ["i/street.png"]}]
