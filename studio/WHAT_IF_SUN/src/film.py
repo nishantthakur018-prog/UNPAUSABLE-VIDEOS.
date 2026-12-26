@@ -174,11 +174,14 @@ CUT=[(0,s1),(5,lambda t:earthlit(t,5,430)),(6.7,lambda t:avenue(t,1.,1.10-.05*(t
  (51.3,lambda t:valley(t,'day',0,1.+.03*(t-51.3),0,.05*(t-51.3))),(52.35,lambda t:over(s.stars*.3,s.earth(540,1500,1150,-2.6+.03*(t-52),.15,(-.4,.75,.45),1,.1,.01*t))),(53.3,lambda t:crop(t,1.,1.03+.03*(t-53.3),.05*(t-53.3))),(54.3,lambda t:avenue(t,1.,1.12-.03*(t-54.3),0,.01)),(55.3,manshot),(57.4,lambda t:dark(t,57.4,430,70,5.4,lon=-1.5))]
 CAP=[(0,2.5,'What if the Sun\ndisappeared…'),(2.5,4.6,'right now?'),(5.1,8.2,'You wouldn’t notice a thing.'),(10.1,12.6,'For 8 minutes and 20 seconds,'),(12.6,15.6,'Earth would continue\nas normal.'),(16.6,19.8,'Then the last sunlight\nwould reach us.'),(21.0,24.2,'And the sky would go dark.'),(26.1,30.4,'At that same moment, the change\nin gravity would reach Earth.'),(30.6,33.5,'Our planet would stop\nfollowing its orbit…'),(33.6,36.3,'and continue\nin a straight line.'),(37.0,40.6,'Without sunlight, the surface\nwould begin cooling.'),(40.8,43.2,'Photosynthesis would stop.'),(43.4,46.8,'And our entire food chain\nwould face a crisis.'),(47.2,50.8,'But here’s the\nterrifying part…'),(51.4,54.4,'The Sun isn’t just\nwhat makes Earth bright.'),(54.5,57.2,'It’s what makes\nlife here possible.')]
 LAB=[(39.3,40.7,'ABOUT 1 WEEK','BELOW 0 °C'),(43.5,46.8,'ABOUT 1 YEAR','−73 °C')]
+CLEAN=os.environ.get('CLEAN')                # folder with frames already made without captions (diagram labels are in them)
 def frame(t):
-    TXT.clear();i=max(j for j,(a,_) in enumerate(CUT) if t>=a-1e-6);im=s.finish(CUT[i][1](t).astype('f4'),int(t*FPS));I=list(TXT)
+    TXT.clear();c=cv2.imread(f'{CLEAN}/{round(t*FPS):05d}.jpg') if CLEAN else None
+    if c is not None:im=c[...,::-1].astype('f4')/255;I=[]
+    else:i=max(j for j,(a,_) in enumerate(CUT) if t>=a-1e-6);im=s.finish(CUT[i][1](t).astype('f4'),int(t*FPS));I=list(TXT)
     for a,b,w in CAP:
-        if a<=t<b:I.append((w,'head',74 if a<5 else 60,WHT,540,1300 if a<5 else 1430,'mm',float(ss(a-.02 if a==0 else a,a+.18,t) if a>0 else 1)*float(1-ss(b-.15,b,t))))
-    for a,b,u,v in LAB:
+        if a<=t<b:I.append((w,'head',74 if a<5 else 60,WHT,540,1300 if a<5 else (600 if a==12.6 else 1430),'mm',float(ss(a-.02 if a==0 else a,a+.18,t) if a>0 else 1)*float(1-ss(b-.15,b,t))))
+    for a,b,u,v in (LAB if c is None else []):
         if a<=t<b:q=float(ss(a,a+.3,t)*(1-ss(b-.15,b,t)));I+=[(u,'mono',40,CY,80,170,'ls',q),(v,'head',110,WHT,76,285,'ls',q),('average surface temperature','inter',34,WHT,82,338,'ls',q*.75)]
     if t>=58.6:q=float(ss(58.6,59.1,t));o=float(ss(61.0,61.4,t));e_=float(ss(60.6,60.95,t));I+=[('HOW LONG COULD\nWE SURVIVE?','head',88,WHT,540,1330,'mm',q*(1-e_)),('BRAINQUAKE','head',92,WHT,540,1310,'mm',o),('QUESTION WHAT YOU THINK YOU KNOW.','mono',32,CY,540,1392,'mm',o)]
     return (np.clip(text(im,I),0,1)*255+.5).astype('u1')[...,::-1]

@@ -35,3 +35,6 @@ Order: normality > impossible event > delay > darkness > gravity > cold > revela
 ## Caption idea
 The Sun could vanish and you would still get 8 more minutes of daylight. What would you do with them?
 (It can't really vanish: this is a thought experiment.)
+
+## Final (26 Dec 2026)
+`final/what_if_the_sun_disappeared_1080x1920.mp4`: 63.0 s, 1080 x 1920, 30 fps, H.264 + AAC, -14.6 LUFS, 1,890 frames, none black or frozen. Approved look: the preview with the simple captions. Not posted yet.
