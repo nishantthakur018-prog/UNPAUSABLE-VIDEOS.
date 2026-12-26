@@ -1,0 +1,92 @@
+[
+ {
+  "t": 0.05,
+  "d": 1.56,
+  "text": "Can you make this dot *disappear?*"
+ },
+ {
+  "t": 3.0,
+  "d": 0.98,
+  "text": "Close your *left* eye."
+ },
+ {
+  "t": 4.4,
+  "d": 1.19,
+  "text": "Keep your right eye open."
+ },
+ {
+  "t": 5.9,
+  "d": 1.18,
+  "text": "Stare *only* at the cross."
+ },
+ {
+  "t": 7.75,
+  "d": 2.38,
+  "text": "Hold your phone about *twenty centimetres* away."
+ },
+ {
+  "t": 10.7,
+  "d": 1.25,
+  "text": "Keep staring at the *cross.*"
+ },
+ {
+  "t": 12.7,
+  "d": 1.72,
+  "text": "Move it *slowly* closer or farther."
+ },
+ {
+  "t": 16.0,
+  "d": 1.2,
+  "text": "The dot should *disappear.*"
+ },
+ {
+  "t": 20.0,
+  "d": 1.11,
+  "text": "Wait… where did it *go?*"
+ },
+ {
+  "t": 23.9,
+  "d": 1.74,
+  "text": "Your eye has a tiny *blind spot.*"
+ },
+ {
+  "t": 26.4,
+  "d": 2.07,
+  "text": "It's where the *optic nerve* leaves the retina."
+ },
+ {
+  "t": 30.0,
+  "d": 2.34,
+  "text": "At that point, there are no *light-detecting cells.*"
+ },
+ {
+  "t": 33.1,
+  "d": 1.16,
+  "text": "No *photoreceptors.*"
+ },
+ {
+  "t": 35.0,
+  "d": 2.27,
+  "text": "So that tiny area *cannot* detect the image."
+ },
+ {
+  "t": 38.1,
+  "d": 1.51,
+  "text": "But you don't see a *hole* in the world."
+ },
+ {
+  "t": 40.5,
+  "d": 4.26,
+  "text": "Your brain uses the *surrounding* visual information to *fill in* what is missing."
+ },
+ {
+  "t": 46.0,
+  "d": 1.71,
+  "text": "Your eyes miss a piece of reality…"
+ },
+ {
+  "t": 48.6,
+  "d": 1.73,
+  "text": "and your *brain* makes it feel *complete.*"
+ }
+]
