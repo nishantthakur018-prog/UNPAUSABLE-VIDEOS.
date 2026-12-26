@@ -28,10 +28,10 @@ Without a publishAt the video would go public at once. First check vidiq_social_
 | 25 Dec | Mary Celeste | 27 Dec | 8db02bb9-a0a0-449d-807e-d255a5e97391 | 44894260-bac7-4674-a046-2ab1a7571db9 DONE 25 Dec, YT Zy55I1jjWgk |
 | 25 Dec | Ep 1 Darker square | 28 Dec | b097a311-b2a1-44dd-9b13-489625c6c6ed | 9ceb04cf-0de7-4a9f-be29-504595a13b35 DONE 25 Dec, YT weQq-GJtJo8 |
 | 25 Dec | Ep 2 False memory | 29 Dec | b512e0b6-e3d3-459e-baf7-df7167f8fa50 | a992ee4b-e457-4d5c-8617-6f2a15b08232 DONE 25 Dec, YT J4L4fz4K3ss |
-| 26 Dec | Ep 3 Tickle | 30 Dec | 50a033b2-a872-429d-aeb5-ca2a09165043 | 63116ca4-8bcb-430c-912e-9325ee6597af |
-| 26 Dec | Ep 4 Moving rocks | 31 Dec | 2f44b764-2ecc-4e31-a675-f9aee5c08c5e | 71c72710-e1bd-41e6-9d19-e4e365672ea5 |
-| 26 Dec | Ep 5 Skeleton lake | 1 Jan | 4d82a095-283e-479c-ad68-b537128c77ed | 98a88653-53c9-48b1-90ea-c9a61041251e |
-| 27 Dec | NEW YEAR: Give me 2026 back V2, effects only (goes live 00:00 Berlin = 2026-12-31T23:00:00Z, use that as publishAt) | 1 Jan 00:00 | 8e18bf8f-f685-42e2-8fad-dc70b362c6d4 | badb02a1-aebd-40b5-9347-08dc3e394d67 |
+| 26 Dec | Ep 3 Tickle | 30 Dec | 50a033b2-a872-429d-aeb5-ca2a09165043 | 63116ca4-8bcb-430c-912e-9325ee6597af DONE 26 Dec 15:00, YT NQeH6I6ODPw |
+| 26 Dec | Ep 4 Moving rocks | 31 Dec | 2f44b764-2ecc-4e31-a675-f9aee5c08c5e | 71c72710-e1bd-41e6-9d19-e4e365672ea5 DONE 26 Dec 15:00, YT m6YppY3khOg |
+| 26 Dec | Ep 5 Skeleton lake | 1 Jan | 4d82a095-283e-479c-ad68-b537128c77ed | 98a88653-53c9-48b1-90ea-c9a61041251e DONE 26 Dec 15:00, YT eDa2pYQoYb0 |
+| 27 Dec | NEW YEAR: Give me 2026 back V2 WITH NISHANT'S MUSIC (26 Dec, replaces the effects-only version; the draft already holds the right video, do not swap it) (goes live 00:00 Berlin = 2026-12-31T23:00:00Z, use that as publishAt) | 1 Jan 00:00 | 8e18bf8f-f685-42e2-8fad-dc70b362c6d4 | badb02a1-aebd-40b5-9347-08dc3e394d67 |
 | 27 Dec | One Second 1 | 2 Jan | 2bc68a1e-2535-4075-b4b8-60c17f4095a4 | 2daf3844-cd6d-499d-9577-3bcc47405579 |
 | 27 Dec | One Second 2 | 3 Jan | 950f3f6f-42f3-490d-8e38-6505a165fbd0 | f2467874-8d35-4853-89cc-0d024099109e |
 | 28 Dec | One Second 3 | 4 Jan | 8afa2d50-b758-4791-87ca-38eb2fd6f368 | 632a998b-56f8-4206-be48-63c7a7f579ab |
@@ -39,6 +39,9 @@ Without a publishAt the video would go public at once. First check vidiq_social_
 | 28 Dec | Going Down 1 | 6 Jan | 60aee117-2356-4877-b709-22091eed0d5e | 494827ce-33ab-4d09-8ee8-2ec80f170447 |
 | 29 Dec | Going Down 2 | 7 Jan | adad3f00-a844-41ff-85d9-3b4f0cebc043 | e4b0b2a2-42d7-4078-97ec-1c5a9cba3ef3 |
 | 29 Dec | Going Down 3 The Core | 8 Jan | bc7e4231-8991-4c5d-b676-fbb60d53b3dc | 6c80ed8c-a68a-48b5-adf5-c98c992d2329 |
+| 30 Dec | Going Down 4 The Other Side (Nishant's PC version, DONE) | 9 Jan | 23f3986d-4f34-4ebc-b7f2-1e957cde679b | af66cf49-f282-45a7-9c10-b6cbf0fde575 |
+| 30 Dec | The Eyes That Should Not Exist (fiction, 74.8 s) | 10 Jan | 90941a48-1354-43d0-8706-53dd57d970c7 | 2a47e9d8-08ec-4efe-b99c-27c5f693831c |
+| 31 Dec | What If the Sun Suddenly Disappeared? (63 s, category 28; text studio/SEO/sun.txt, tags sun.tags.txt, video id aeab35f0-b314-47aa-ab74-52e2ed9828b9) | 11 Jan | 39aa3cea-954a-41b2-a6fb-35b84012be8b | a346096e-3090-441c-a55a-5226867b714c |
 
 Rolling rule after that: when one video has gone out, prepare and schedule the next. Nothing has to be scheduled far ahead; tomorrow's
 post must always be ready by tonight's report. If a limit is hit, do it on the next run.
@@ -58,7 +61,12 @@ post must always be ready by tonight's report. If a limit is hit, do it on the n
 ## Build queue (top first)
 1. DONE 25 Dec: Going Down Part 3, The Core (studio/GOING_DOWN/PART_3_THE_CORE.mp4, 28.75 s). TikTok/IG/FB scheduled 8 Jan 15:00;
    YouTube in the queue above. Code in studio/GOING_DOWN/source3 (p3.py, post3.py, audio_p3.py, BUILD_NOTES.md).
-2. Going Down Part 4, The Other Side -> 9 Jan (the ending). Part 3 ends: car passed the centre, things fell UP to the ceiling,
+2. DONE, STOP BUILDING: Going Down Part 4 already exists. Nishant finished it on his PC and approved it on 26 Dec
+   (studio/GOING_DOWN/PART_4_THE_OTHER_SIDE.mp4, 28.75 s). TikTok/IG/FB scheduled 9 Jan 15:00, YouTube in the queue above.
+   Do NOT finish, post or schedule the cloud version (source4, branch autopilot/going-down-4-frames).
+   The Eyes That Should Not Exist (studio/THE_EYES, fiction) is scheduled 10 Jan 15:00. The Sun film (studio/WHAT_IF_SUN) is scheduled 11 Jan 15:00. Next free day: 12 Jan.
+   Old notes for the cloud version, background only: Going Down Part 4, The Other Side -> 9 Jan (the ending). Script + loop map: GOING_DOWN/PART_4_SCRIPT.md;
+   code GOING_DOWN/source4 (p4.py + p4_world.py + p4_time.py, post4.py, audio_p4.py). If unfinished, resume the render (see source4/BUILD_NOTES.md). Part 3 ends: car passed the centre, things fell UP to the ceiling,
    display counts back up (-6291 km at the end). Part 4: rising through core and mantle to the other side, doors open, we see who
    pressed the button. Start from source3/p3.py (same car, hand dent, display).
    Recipe applied (see GOING_DOWN/STORY.md "Part 4 plan"): 25-30 s, frame 1 = doors already opening a crack with light

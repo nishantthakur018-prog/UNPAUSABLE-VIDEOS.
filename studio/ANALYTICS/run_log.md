@@ -110,3 +110,9 @@
   (same captions, videos re-imported from this repo, old schedules cancelled). New Year film stays 1 Jan 00:00. The 10 open YouTube drafts
   (30 Dec to 8 Jan) now carry 15:00 as planned time, not uploaded yet. YouTube 26-29 Dec already uploaded for 18:00: Nishant can change in Studio.
   Morning run prompt updated to 15:00. vidIQ credits used: 0. Trial reels on Instagram: waiting for Nishant to check the Trial switch.
+- 2026-12-26 ~11:15 Berlin (chat, Nishant): uploaded two finished films from his PC. Going Down Part 4 (PC version) for 9 Jan and
+  The Eyes That Should Not Exist for 10 Jan, both 15:00, TikTok + IG + FB scheduled. YouTube drafts queued for 30 Dec (3/3 used today).
+  The cloud render of Part 4 is not needed any more. Texts: SEO/gd4.txt, SEO/eyes.txt. vidIQ credits used: 0.
+- 2026-12-26 ~11:20 Berlin (chat, Nishant): New Year film swapped for his own version with music (same picture, 48 s, uploadId 161bb99f).
+  TikTok + IG + FB rescheduled for 1 Jan 00:00 with new publicationIds; old ones cancelled. YouTube draft badb02a1 has the new video, upload 27 Dec.
+  The music is not ours: after the YouTube upload, watch for a copyright claim and tell Nishant.
