@@ -124,3 +124,12 @@
   Credits: daily claim already used today; balance 9 -> spent 5 on Instagram reels analytics (balance 4). TikTok, YouTube, FB stats and
   all follower counts NOT available (no credits) -> not filled in. Scoreboard: 3 IG rows (Jupiter 24 h, Asteroid early, Christmas lights 72 h).
   Milestones: follower numbers not available, none announced. Not Sunday -> no weekly review. Video list rebuilt. Nothing built.
+- 2026-12-27 ~09:40-10:20 Berlin (cloud morning run): YouTube queue: New Year film (BVI2uY9Vqgk, publishAt 1 Jan 00:00 Berlin), One Second 1
+  (MR1lWR9SP8Q, 2 Jan 15:00), One Second 2 (Pjb8c9ShLx4, 3 Jan 15:00) uploaded with publishAt, all "completed"; 3/3 YouTube uploads used today.
+  New Year film has music that is not ours: watch YouTube Studio for a copyright claim (cannot be checked from here for free).
+  Today's 15:00 Mary Celeste: TikTok + IG + FB scheduled 14:00 UTC, YT Zy55I1jjWgk uploaded 25 Dec (publishAt 18:00 Berlin) -> all four set.
+  Build: "Count the cyan balls" attention test = The Purple Visitor (BRAINQUAKE_ATTENTION_TEST/, 25 s, loops). Hook rules applied
+  (3 hooks, loop map, stills at 0/1/3/6/10 s, in SCRIPT.md). Facts sourced (APA Monitor on Simons & Chabris 1999 and Most et al. 2001; Ding et al. 2023).
+  QC passed: 1080x1920, 30 fps, 25.0 s, no black frames, peak -1.6 dB, -14.8 LUFS, last frame = first frame. postId 3d3e8a4f:
+  TikTok + IG + FB scheduled 12 Jan 15:00; YouTube draft 017fd9ce queued for 30 Dec (29 Dec is full with GD2, GD3 and the Wow! Signal task).
+  Test note (one change vs Blind Spot): a counting job with a hidden surprise. Video list rebuilt. vidIQ credits used: 0.

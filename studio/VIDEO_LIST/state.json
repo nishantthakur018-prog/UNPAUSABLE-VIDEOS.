@@ -698,6 +698,14 @@
     "postUrl": null,
     "platformPostId": null,
     "text": "New Year 2027: give me 2026 back. ⏳\n\n365 days. How many did "
+   },
+   "YOUTUBE": {
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-27T08:39:00.490250Z",
+    "postUrl": "https://www.youtube.com/watch?v=BVI2uY9Vqgk",
+    "platformPostId": "BVI2uY9Vqgk",
+    "text": "New Year 2027 starts now. Before it does: how many of the 36"
    }
   },
   "2bc68a1e": {
@@ -724,6 +732,14 @@
     "postUrl": null,
     "platformPostId": null,
     "text": "This glass hits the floor in 0.390 seconds. Look how much ha"
+   },
+   "YOUTUBE": {
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-27T08:39:08.175879Z",
+    "postUrl": "https://www.youtube.com/watch?v=MR1lWR9SP8Q",
+    "platformPostId": "MR1lWR9SP8Q",
+    "text": "A falling glass in extreme slow motion: it hits the floor in"
    }
   },
   "950f3f6f": {
@@ -750,6 +766,14 @@
     "postUrl": null,
     "platformPostId": null,
     "text": "The glass is already broken. Nobody can hear it yet. 🔊\n\nAnd "
+   },
+   "YOUTUBE": {
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-27T08:39:08.474305Z",
+    "postUrl": "https://www.youtube.com/watch?v=Pjb8c9ShLx4",
+    "platformPostId": "Pjb8c9ShLx4",
+    "text": "Breaking glass in extreme slow motion: it's already in piece"
    }
   },
   "8afa2d50": {
@@ -958,6 +982,32 @@
     "postUrl": null,
     "platformPostId": null,
     "text": "The Sun could vanish and you would still get 8 more minutes "
+   }
+  },
+  "3d3e8a4f": {
+   "TIKTOK": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-12T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "Attention test: count the cyan bounces, ignore the purple on"
+   },
+   "INSTAGRAM": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-12T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "Attention test 🧠 Count every time a cyan ball hits the floor"
+   },
+   "FACEBOOK_PAGES": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-12T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "Attention test 🧠 Count every time a cyan ball hits the floor"
    }
   }
  }
