@@ -1,0 +1,16 @@
+Attention test: count every time a cyan ball hits the floor, and ignore the purple ones. Then check your answer.
+
+The count is only half of the test. The real question comes after it: did you notice anything else on the screen?
+
+Did you see it? Tell me in the comments 👇 Then try it on a friend.
+
+📚 Sources
+APA Monitor on the 1999 "gorilla" study by Simons and Chabris and the 2001 study by Most and colleagues: https://www.apa.org/monitor/apr01/blindness
+Most et al. (2001), Psychological Science: https://www.psychologicalscience.org/journals/psychological-science/1467-9280.00303/
+Ding, Hults, Raja and Simons (2023): https://experts.illinois.edu/en/publications/similarity-of-an-unexpected-object-to-the-attended-and-ignored-ob/
+
+🔎 This is a simplified demo, not a lab test, and it doesn't work on everyone. It's based on research, so it may not be 100% exact. The voice is computer generated.
+
+BRAINQUAKE. Question what you think you know.
+
+#attentiontest #brain #shorts
