@@ -131,6 +131,10 @@
   "3d3e8a4f": [
    "Attention test: The Purple Visitor",
    "0:25"
+  ],
+  "49edbceb": [
+   "Brain test: Which line is longer?",
+   "0:24"
   ]
  },
  "skip": [
@@ -155,7 +159,8 @@
   "23f3986d": "2026-12-30",
   "90941a48": "2026-12-30",
   "39aa3cea": "2026-12-31",
-  "3d3e8a4f": "2026-12-30"
+  "3d3e8a4f": "2026-12-30",
+  "49edbceb": "2026-12-31"
  },
  "extra": [
   {
@@ -178,6 +183,18 @@
   }
  ],
  "whats_new": [
+  [
+   "2026-12-28",
+   "Brain test: Which line is longer?",
+   "New video, 0:24",
+   "Scheduled 13 Jan, 15:00"
+  ],
+  [
+   "2026-12-28",
+   "One Second 3, One Second finale, Going Down 1",
+   "Uploaded to YouTube",
+   "Go live 4, 5 and 6 Jan"
+  ],
   [
    "2026-12-27",
    "New Year film, One Second 1 and 2",

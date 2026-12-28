@@ -133,3 +133,12 @@
   QC passed: 1080x1920, 30 fps, 25.0 s, no black frames, peak -1.6 dB, -14.8 LUFS, last frame = first frame. postId 3d3e8a4f:
   TikTok + IG + FB scheduled 12 Jan 15:00; YouTube draft 017fd9ce queued for 30 Dec (29 Dec is full with GD2, GD3 and the Wow! Signal task).
   Test note (one change vs Blind Spot): a counting job with a hidden surprise. Video list rebuilt. vidIQ credits used: 0.
+- 2026-12-28 ~09:40-10:25 Berlin (cloud morning run): YouTube queue: One Second 3 (rjnENBDqeeY, 4 Jan 15:00), One Second finale
+  (prtmcsH5YQ4, 5 Jan 15:00), Going Down 1 (3Gtq0KvjFPU, 6 Jan 15:00) uploaded with publishAt, all "completed"; 3/3 YouTube uploads used today.
+  Today's 15:00 Ep 1 Darker square: TikTok + IG + FB scheduled 14:00 UTC, YT weQq-GJtJo8 uploaded 25 Dec (publishAt 18:00 Berlin) -> all four set.
+  Build: "Which line is longer?" brain test (BRAINQUAKE_LINE_TEST/, 24 s, loops). Hook rules applied (3 hooks, loop map, stills at 0/1/3/6/10 s,
+  in SCRIPT.md; first stills too wide, fixed before render). Facts sourced (Gregory 1963 Nature; SciAm Mind; Rogers 2022 says still unexplained,
+  so the video says scientists still argue). QC passed: 1080x1920, 30 fps, 24.0 s, 720 frames, no black frames, peak -1.5 dB, -14.8 LUFS,
+  last frame = first frame. postId 49edbceb: TikTok + IG + FB scheduled 13 Jan 15:00; YouTube draft 02749e24 queued for 31 Dec.
+  Test note (one change vs The Purple Visitor): a "guess first" pick with the answer at 3 s and the why held to the end.
+  All named build ideas are now built; schedule reaches 13 Jan, so the next runs should not build. Video list rebuilt. vidIQ credits used: 0.
