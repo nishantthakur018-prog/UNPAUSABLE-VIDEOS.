@@ -1,0 +1,52 @@
+[
+ {
+  "t": 0.05,
+  "d": 2.49,
+  "text": "Which line is longer? A, or B? Pick one."
+ },
+ {
+  "t": 3.35,
+  "d": 1.83,
+  "text": "They're the same length. Exactly."
+ },
+ {
+  "t": 6.4,
+  "d": 1.37,
+  "text": "But B still looks longer."
+ },
+ {
+  "t": 8.0,
+  "d": 1.73,
+  "text": "Even now that you know. Why?"
+ },
+ {
+  "t": 10.3,
+  "d": 1.51,
+  "text": "Your brain knows these shapes."
+ },
+ {
+  "t": 12.45,
+  "d": 2.19,
+  "text": "A is the corner of a building. Close to you."
+ },
+ {
+  "t": 14.75,
+  "d": 2.13,
+  "text": "B is the corner of a room. Far away."
+ },
+ {
+  "t": 17.15,
+  "d": 2.75,
+  "text": "Far things look small, so your brain stretches them."
+ },
+ {
+  "t": 19.95,
+  "d": 1.69,
+  "text": "Scientists still argue about it."
+ },
+ {
+  "t": 22.1,
+  "d": 1.36,
+  "text": "Did you pick B? Tell me."
+ }
+]
