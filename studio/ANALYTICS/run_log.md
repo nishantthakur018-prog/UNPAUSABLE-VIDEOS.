@@ -147,3 +147,7 @@
   2/3 YouTube uploads used; the third slot is left for the Wow! Signal one-time task (not uploaded yet at the time of this run).
   Today's 15:00 Ep 2 False memory: TikTok + IG + FB scheduled 14:00 UTC, YT J4L4fz4K3ss uploaded 25 Dec (publishAt 18:00 Berlin) -> all four set.
   Build: none. All named ideas are built and the schedule reaches 13 Jan (15 days ahead, more than 7). Video list rebuilt. vidIQ credits used: 0.
+- 2026-12-29 ~11:35 Berlin (same session, Nishant said yes): the Wow! Signal task (11:10) failed with "access denied", so the film was uploaded
+  from here: postId d6cd1033, YT qPdDwV-_j5Q, private until publishAt 3 Jan 08:00 Berlin (2027-01-03T07:00Z), "completed".
+  The draft had lost its time (scheduledFor null) and was set again before upload. 3/3 YouTube uploads used today.
+  Nishant still adds subtitles and the pinned comment in YouTube Studio. vidIQ credits used: 0.
