@@ -142,3 +142,8 @@
   last frame = first frame. postId 49edbceb: TikTok + IG + FB scheduled 13 Jan 15:00; YouTube draft 02749e24 queued for 31 Dec.
   Test note (one change vs The Purple Visitor): a "guess first" pick with the answer at 3 s and the why held to the end.
   All named build ideas are now built; schedule reaches 13 Jan, so the next runs should not build. Video list rebuilt. vidIQ credits used: 0.
+- 2026-12-29 ~09:40-09:55 Berlin (cloud morning run): YouTube queue: Going Down 2 (AgmbfcHJKXg, 7 Jan 15:00) and Going Down 3 The Core
+  (72CuBPah7rc, 8 Jan 15:00) uploaded with publishAt, both "completed" (GD2 needed one automatic retry after a YouTube rate limit).
+  2/3 YouTube uploads used; the third slot is left for the Wow! Signal one-time task (not uploaded yet at the time of this run).
+  Today's 15:00 Ep 2 False memory: TikTok + IG + FB scheduled 14:00 UTC, YT J4L4fz4K3ss uploaded 25 Dec (publishAt 18:00 Berlin) -> all four set.
+  Build: none. All named ideas are built and the schedule reaches 13 Jan (15 days ahead, more than 7). Video list rebuilt. vidIQ credits used: 0.

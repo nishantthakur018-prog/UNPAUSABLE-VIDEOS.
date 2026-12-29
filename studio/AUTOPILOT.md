@@ -37,8 +37,8 @@ Without a publishAt the video would go public at once. First check vidiq_social_
 | 28 Dec | One Second 3 | 4 Jan | 8afa2d50-b758-4791-87ca-38eb2fd6f368 | 632a998b-56f8-4206-be48-63c7a7f579ab DONE 28 Dec, YT rjnENBDqeeY |
 | 28 Dec | One Second finale | 5 Jan | 6ff6d727-cb4f-4fcf-ab7f-ab64ac70ef52 | 1c18c22a-5bca-47e6-9e77-a3070e84bc79 DONE 28 Dec, YT prtmcsH5YQ4 |
 | 28 Dec | Going Down 1 | 6 Jan | 60aee117-2356-4877-b709-22091eed0d5e | 494827ce-33ab-4d09-8ee8-2ec80f170447 DONE 28 Dec, YT 3Gtq0KvjFPU |
-| 29 Dec | Going Down 2 | 7 Jan | adad3f00-a844-41ff-85d9-3b4f0cebc043 | e4b0b2a2-42d7-4078-97ec-1c5a9cba3ef3 |
-| 29 Dec | Going Down 3 The Core | 8 Jan | bc7e4231-8991-4c5d-b676-fbb60d53b3dc | 6c80ed8c-a68a-48b5-adf5-c98c992d2329 |
+| 29 Dec | Going Down 2 | 7 Jan | adad3f00-a844-41ff-85d9-3b4f0cebc043 | e4b0b2a2-42d7-4078-97ec-1c5a9cba3ef3 DONE 29 Dec, YT AgmbfcHJKXg |
+| 29 Dec | Going Down 3 The Core | 8 Jan | bc7e4231-8991-4c5d-b676-fbb60d53b3dc | 6c80ed8c-a68a-48b5-adf5-c98c992d2329 DONE 29 Dec, YT 72CuBPah7rc |
 | 30 Dec | Going Down 4 The Other Side (Nishant's PC version, DONE) | 9 Jan | 23f3986d-4f34-4ebc-b7f2-1e957cde679b | af66cf49-f282-45a7-9c10-b6cbf0fde575 |
 | 30 Dec | The Eyes That Should Not Exist (fiction, 74.8 s) | 10 Jan | 90941a48-1354-43d0-8706-53dd57d970c7 | 2a47e9d8-08ec-4efe-b99c-27c5f693831c |
 | 30 Dec | Attention test: The Purple Visitor (25 s, category 28, text studio/SEO/attention.txt; built 27 Dec; 29 Dec is full: GD2, GD3 + Wow! Signal one-time task) | 12 Jan | 3d3e8a4f-0a9b-488c-a76d-eb43baafcc2f | 017fd9ce-ab80-47c6-9dc5-df362f656132 |

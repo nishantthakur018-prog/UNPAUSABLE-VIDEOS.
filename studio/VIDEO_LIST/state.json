@@ -514,27 +514,27 @@
     "text": "Which square is darker, A or B? This optical illusion fools "
    },
    "FACEBOOK_PAGES": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2026-12-28T14:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2026-12-28T14:02:52.352403Z",
+    "postUrl": "https://www.facebook.com/reel/1134171629654253",
+    "platformPostId": "1134171629654253",
     "text": "Look at squares A and B. Which one is darker?\n\nNeither. They"
    },
    "TIKTOK": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2026-12-28T14:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2026-12-28T14:03:14.829622Z",
+    "postUrl": "https://www.tiktok.com/@unpausable3d/video/7724354951668927783",
+    "platformPostId": "7724354951668927783",
     "text": "Pick the darker square before the reveal 👁️ A or B? Most peo"
    },
    "INSTAGRAM": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2026-12-28T14:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2026-12-28T14:03:15.144058Z",
+    "postUrl": "https://www.instagram.com/reel/Dhfq8c7pGcq/",
+    "platformPostId": "18095834378244461",
     "text": "One of these squares looks darker. It isn't. 👁️🧠\n\nSame shade"
    }
   },
@@ -902,6 +902,14 @@
     "postUrl": null,
     "platformPostId": null,
     "text": "The elevator is now deeper than any human has ever dug. And "
+   },
+   "YOUTUBE": {
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-29T08:39:26.660582Z",
+    "postUrl": "https://www.youtube.com/watch?v=AgmbfcHJKXg",
+    "platformPostId": "AgmbfcHJKXg",
+    "text": "An elevator goes inside the Earth, deeper than any human has"
    }
   },
   "bc7e4231": {
@@ -928,6 +936,14 @@
     "postUrl": null,
     "platformPostId": null,
     "text": "What is at the centre of the Earth? 🌍🔥\n\nLiquid iron at up to"
+   },
+   "YOUTUBE": {
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-29T08:39:04.113373Z",
+    "postUrl": "https://www.youtube.com/watch?v=72CuBPah7rc",
+    "platformPostId": "72CuBPah7rc",
+    "text": "What is at the centre of the Earth? An elevator keeps going "
    }
   },
   "23f3986d": {
