@@ -109,6 +109,14 @@ class Hook:
         k = ss(a + .1, a + .55, t); am = arms_mix('proud', 'away', round(k, 2)); s.fr.pose(e, am, **h, breath=round(.5 * np.sin(t * 2), 1)); s.d.light(1 - .72 * ss(a - .05, a + .25, t)); c, l, ln = s.camera(t); cam(c, l, ln, focus=(0, -1.6, -.9), fstop=3.2); s.mark = dict(chest=(0, -.6, -2.55))
 
 
+class Pile:
+    """low over the desk: the pile is huge, he peeks over it and swallows"""
+    def setup(s): s.fr = Friend(); s.d = Desk()
+    def draw(s, t):
+        a, i, b = L[2][0] - .35, W['sitting'], W['what'] - .16; e = mood(t, [(a - 1, 'huh'), (a + 1.0, 'grin'), (i - .15, 'worry'), (i + .75, 'fear')]); bl = blink(t, (a + .9, i - .1)); e['lid'] = e['lid'] * (1 - bl) + bl; dn = 1 - ss(a + .8, a + 1.1, t) + ss(i - .1, i + .15, t) * (1 - ss(i + .6, i + .8, t)); e['gaze'] = (-.30 * dn, -.34 * dn); gulp = bump_(t, i + .5, .12); e['puff'] = e['puff'] + .3 * gulp
+        h = head_move(t); h['tilt'] = (h['tilt'][0] + .16 * dn + .10 * gulp, h['tilt'][1] - .06, h['tilt'][2] - .22 * dn); h['shift'] = (0, 0, -.16 * ss(i - .1, i + .3, t) + .07 * gulp); s.fr.pose(e, ARMS['desk'], **h); s.d.light(.80); k = ss(a, b, t); f = ss(a + .35, a + .95, t); cam((-1.55 + .75 * k, -5.9 + .25 * k, -2.75 + .12 * k), (-.62 + .22 * k, -1.0, -1.62), 33, focus=(-1.1 * (1 - f), -2.6 * (1 - f) - .9 * f, -3.0 * (1 - f) - .1 * f), fstop=1.1)
+
+
 class XBody:
     """the same body as glass: lungs, windpipe, heart, brain, nerves"""
     def setup(s, brain=False, nerve=False):
@@ -140,7 +148,7 @@ class HookX(XBody):
 class Chest(XBody):
     """push into the see-through chest"""
     def draw(s, t):
-        a, b = L[2][0] - .35, L[3][0]; s.fr.pose(F.ex(('worry', 1)), arms_mix('away', 'side', round(ss(a + .25, a + 1.1, t), 2)), qb=.05, **head_move(t)); s.glass(); s.beatheart(t, 88); s.mark = dict(lung=(-.75, -.3, -2.6), heart=(.25, -.45, -2.95), pipe=(.1, -.1, -1.45)); s.breathe(t); k = ss(a, b, t); an = .34 * k
+        a, b = W['what'] - .16, L[3][0]; s.fr.pose(F.ex(('worry', 1)), arms_mix('away', 'side', round(ss(a + .25, a + 1.1, t), 2)), qb=.05, **head_move(t)); s.glass(); s.beatheart(t, 88); s.mark = dict(lung=(-.75, -.3, -2.6), heart=(.25, -.45, -2.95), pipe=(.1, -.1, -1.45)); s.breathe(t); k = ss(a, b, t); an = .34 * k
         d = 8.6 - 2.6 * k; cam((d * np.sin(an), -d * np.cos(an), -1.1 - 1.25 * k), (0, 0, -1.75 - .75 * k), 46 + 6 * k)
 
 
@@ -295,7 +303,7 @@ class Tissue:
             s.p.append((e, R.uniform((-3.4, -4.5, -5.2), (3.4, 2.0, 5.2)), R.uniform(0, 6, 3), R.uniform(.075, .150), bad, kid))
         area('k', (-3.5, -7, 3), (0, 0, 0), 3.5, 520, (1, .92, .86)); area('r', (4.5, 2.5, 2), (0, 0, 0), 2, 480, CYAN); area('l', (-4.5, 2.5, 1), (0, 0, 0), 2, 360, VIO)
     def draw(s, t):
-        a, m, b = L[8][0], W['including'], L[9][0]; k = ss(m - .3, m + .5, t); cl = eo(a, a + 1.6, t); d = 7.5 + 2.6 * eo(a - .1, m, t) - .9 * ss(m, b, t); cam((.5 * np.sin((t - a) * .5), -d, .2), (0, 0, .05), 46, focus=(0, -.4, 0), fstop=3)
+        a, m, b = L[8][0], W['including'], L[9][0]; k = ss(m - .3, m + .5, t); cl = eo(a, a + 1.6, t); d = 7.5 + 2.6 * eo(a - .1, m, t) + 1.1 * ss(m - .3, m + .4, t) - .35 * ss(m + .4, b, t); cam((.5 * np.sin((t - a) * .5), -d, .2), (0, 0, .05 - .38 * k), 46, focus=(0, -.4, 0), fstop=3)
         for e, p, r, sc, bad, kid in s.p: q = p * (.35 + .65 * cl) + np.array((.15 * wob(t, p[0]), 0, .2 * wob(t, p[2]))); q[2] += .25 * (t - a); fade = 1 - k * (1 if not bad else .45); in_ = abs(q[0]) < 1.9 and abs(q[2]) < 3.4 and k > .4; e.location = q; e.rotation_euler = r + .5 * t; z = sc * fade * (0 if in_ else 1) * min(1, 3 * cl); e.scale = (max(z, 1e-4),) * 3; [setattr(o, 'hide_render', bool(z < .002)) for o in kid]
         s.rm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .3 + 2.5 * k * (.6 + .4 * np.sin(t * 7))
         for o, z, sd in zip(s.L, (1.72, -1.72), (-1, 1)):
@@ -322,7 +330,7 @@ class End:
 
 
 hr = HookX
-SHOT = [(0, Hook, 'a'), (L[2][0] - .35, Chest, 'b'), (L[3][0] - .15, Lungs, 'c'), (L[4][0] - .20, Nerves, 'd'), (W['causing'] - .06, Queasy, 'e'), (W['and_racing'] - .06, Heart, 'f'), (L[5][0] - .30, Vessel, 'g'), (L[7][0] - .22, Haemo, 'h'), (L[8][0] - .15, Tissue, 'i'), (L[9][0] - .20, Closing, 'j'), (L[10][0] - .22, End, 'k')]
+SHOT = [(0, Hook, 'a'), (L[2][0] - .35, Pile, 'p'), (W['what'] - .16, Chest, 'b'), (L[3][0] - .15, Lungs, 'c'), (L[4][0] - .20, Nerves, 'd'), (W['causing'] - .06, Queasy, 'e'), (W['and_racing'] - .06, Heart, 'f'), (L[5][0] - .30, Vessel, 'g'), (L[7][0] - .22, Haemo, 'h'), (L[8][0] - .15, Tissue, 'i'), (L[9][0] - .20, Closing, 'j'), (L[10][0] - .22, End, 'k')]
 if __name__ == '__main__':
     import time
     m = sys.argv[4]; FR = [round(float(x) * 30) for x in sys.argv[5].split(',')] if m == 'stills' else list(range(*map(int, sys.argv[5:8]))); cur = None; Q_ = float(os.environ.get('HQ', '.022')); QB = float(os.environ.get('BQ', '.042'))

@@ -57,3 +57,22 @@ Loop: the last shot is the first shot again (same close face, same camera), but 
 
 ## Safety rules we keep
 He is never shown smoking, no cigarette is ever lit. No number is called safe or deadly. "Can", never "will". Blood is never shown turning black. One evening is never said to cause cancer. Packs are plain, invented and ugly.
+
+## Shots as built (times from the recorded voice)
+| Start | Picture | Camera |
+|---|---|---|
+| 0.00 | His room: grin, pile of 100, pull back; chest lights up | 31 to 46 mm, slow pull back, then push |
+| 6.87 | Low over the desk: he peeks over the pile and swallows | 33 mm, slide, focus goes from pile to face |
+| 10.62 | Glass body: windpipe, lungs, heart | 46 to 52 mm, push in |
+| 13.00 | Smoke fills the airways; lungs open unimpressed eyes | 40 mm, slow side move |
+| 20.57 | Brain and nerves: too many signals | 42 mm, half orbit |
+| 23.38 | Queasy face, room tilts | 42 mm, slow roll |
+| 25.53 | Heart close-up, fast beat | 42 mm, push, then dive |
+| 27.26 | Inside a blood vessel: the unknown molecule | 30 mm, slow push |
+| 36.43 | Hemoglobin: carbon monoxide takes 3 of 4 seats (simplified) | 44 mm, part orbit |
+| 41.94 | Chemical cloud; healthy lungs and lungs after years of smoking | 46 mm, pull back |
+| 50.25 | He pushes the pile away, looks at us | 41 mm, slow push |
+| 57.52 | Pile gone, wave, back to first framing (loop) | 41 to 31 mm |
+
+## Rebuild
+1. `src/voice_edit.py <take.wav> audio` 2. `src/film.py <out> 1080 <samples> seq 0 1970 1` 3. the same with `XRAY=1`, frames 126 to 208, other folder 4. `src/sound.py` 5. `src/titles.py <out> <xray> final.mp4 1080 audio/mix.wav`

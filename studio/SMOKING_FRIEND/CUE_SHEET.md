@@ -13,11 +13,13 @@ All sounds are made in `src/sound.py`. No downloads, no samples, free to use.
 | 04.28 | soft inner-body rumble | inside view |
 | 04.28 | deep body hit | his chest lights up |
 | 04.33 | rising shimmer | the glass window opens on his chest |
-| 06.32 | whoosh | we go through the window |
-| 06.89 | low bloom | whole glass body |
-| 08.17 | tick | WINDPIPE label |
-| 08.57 | tick | LUNGS label |
-| 08.97 | tick | HEART label |
+| 06.85 | low knock | the pile, very close |
+| 09.92 | gulp | he swallows |
+| 10.07 | whoosh | we dive into his chest |
+| 10.64 | low bloom | whole glass body |
+| 11.22 | tick | WINDPIPE label |
+| 11.47 | tick | LUNGS label |
+| 11.72 | tick | HEART label |
 | 12.95 | slow breath in | smoke is pulled down the windpipe |
 | 13.00 | music: darker chord, slow heart pulse | smoke goes in |
 | 15.86 | low hit | TOXIC SMOKE |
