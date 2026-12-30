@@ -151,3 +151,9 @@
   from here: postId d6cd1033, YT qPdDwV-_j5Q, private until publishAt 3 Jan 08:00 Berlin (2027-01-03T07:00Z), "completed".
   The draft had lost its time (scheduledFor null) and was set again before upload. 3/3 YouTube uploads used today.
   Nishant still adds subtitles and the pinned comment in YouTube Studio. vidIQ credits used: 0.
+- 2026-12-30 ~09:40-09:50 Berlin (cloud morning run): YouTube queue: Going Down 4 The Other Side (1YIsFxMlT2Q, 9 Jan 15:00),
+  The Eyes That Should Not Exist (STaGVoce57c, 10 Jan 15:00), Attention test The Purple Visitor (rl3-vmD52cs, 12 Jan 15:00) uploaded with
+  publishAt, all "completed" (Eyes and Attention needed one automatic retry after a YouTube rate limit). 3/3 YouTube uploads used today.
+  Today's 15:00 Ep 3 Tickle: TikTok + IG + FB scheduled 14:00 UTC, YT NQeH6I6ODPw uploaded 26 Dec -> all four set.
+  Build: none. All named ideas are built and the schedule reaches 13 Jan (14 days ahead, more than 7). Next run (31 Dec): Sun film + line test YouTube uploads.
+  Video list rebuilt. vidIQ credits used: 0.
