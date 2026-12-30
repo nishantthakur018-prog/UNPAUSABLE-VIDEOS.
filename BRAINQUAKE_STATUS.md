@@ -3,7 +3,7 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 
 ## Now
 - Video: "What If You Never Cut Your Hair?" Stage: plan written (`studio/HAIR/PLAN.md`). Nothing built.
-- Next action: Nishant approves the plan; then animatic. Music sites need allowing.
+- Next action: Nishant approves the plan; then animatic. Music: M1, M2 licence checked; M3, M5 to pick.
 - Also: after the 31 Dec 09:37 run, check the smoking film is scheduled on YouTube.
 
 ## Done

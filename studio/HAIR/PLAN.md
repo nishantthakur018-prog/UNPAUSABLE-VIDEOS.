@@ -88,16 +88,22 @@ Length came out at ~62 s; if the voice runs long, trim lines 11 and 14 first.
 
 VFX: hair = curve strands with instancing (no physics sim); cuticle scales = instanced plates; labels and ring = 2D overlay in titles.py style. The follicle cutaway is labelled "simplified".
 
-## 6. Music (NOT downloaded, NOT verified yet)
+## 6. Music (M1 and M2 checked on incompetech.com, not yet listened to or downloaded)
 | Cue | Where | Mood | Candidate to check |
 |---|---|---|---|
 | M1 | 0-3 s | playful, instant | Kevin MacLeod, "Sneaky Snitch" (incompetech.com) |
 | M2 | 6-22 s | light curious science | Kevin MacLeod, "Investigations" |
-| M3 | 25.5-46 s | focused | pick on pixabay.com |
+| M3 | 25.5-46 s | focused | pick on scottbuckley.com.au or freepd.com |
 | M4 | 46.5-51 s | one sharp accent | our own sting, made in code |
-| M5 | 51-62 s | calm, then friendly | pick on pixabay.com or scottbuckley.com.au |
+| M5 | 51-62 s | calm, then friendly | pick on scottbuckley.com.au or freepd.com |
 
-Before use, each track gets: title, artist, page link, licence, credit line. Credit goes in the post text. If none can be verified, we say so and make our own music in code.
+Checked 30 Dec:
+- "Sneaky Snitch", Kevin MacLeod, 2:17, 87 bpm, oboe/strings/snare, "bouncy, humorous, mysterious". https://incompetech.com/music/royalty-free/music.html
+- "Investigations", Kevin MacLeod, 1:34, 94 bpm, pizzicato/marimba/glockenspiel, "humorous, mysterious". Same site.
+- Licence: Creative Commons By Attribution 4.0 (https://incompetech.com/music/royalty-free/licenses/). Credit for the post text: "Sneaky Snitch" and "Investigations" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+- Pixabay refuses automated access, so it is not used unless Nishant downloads a track by hand.
+
+Before use, each other track gets: title, artist, page link, licence, credit line. Credit goes in the post text. If none can be verified, we say so and make our own music in code.
 SFX: cartoon, mechanical and whoosh sounds made in code (no licence needed); organic ones (snip, brush, paper, snap) from CC0 files on freesound.org, each listed with its link. Levels: effects 8-14 dB under the voice, music 16-20 dB under, fades 30 ms (effects) and 0.5 s (music). Final -14 LUFS, under -1 dBTP.
 
 ## 7. Reuse and missing
@@ -107,7 +113,7 @@ SFX: cartoon, mechanical and whoosh sounds made in code (no licence needed); org
 
 ## 8. Risks
 1. No graphics card here, and the PC does not accept cloud sessions. Hair is slow to render: likely 8-14 hours for the final. Eevee needs a graphics card, so Cycles stays.
-2. Music sites are blocked until allowed.
+2. M3 and M5 are not chosen yet.
 3. Thick hair filling a room (S1, S15) is the hardest shot; test it first.
 4. I cannot hear audio; Nishant must listen to the preview.
 
