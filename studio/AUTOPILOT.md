@@ -44,6 +44,7 @@ Without a publishAt the video would go public at once. First check vidiq_social_
 | 30 Dec | Attention test: The Purple Visitor (25 s, category 28, text studio/SEO/attention.txt; built 27 Dec; 29 Dec is full: GD2, GD3 + Wow! Signal one-time task) | 12 Jan | 3d3e8a4f-0a9b-488c-a76d-eb43baafcc2f | 017fd9ce-ab80-47c6-9dc5-df362f656132 DONE 30 Dec, YT rl3-vmD52cs |
 | 31 Dec | What If the Sun Suddenly Disappeared? (63 s, category 28; text studio/SEO/sun.txt, tags sun.tags.txt, video id aeab35f0-b314-47aa-ab74-52e2ed9828b9) | 11 Jan | 39aa3cea-954a-41b2-a6fb-35b84012be8b | a346096e-3090-441c-a55a-5226867b714c |
 | 31 Dec | Brain test: Which Line Is Longer? (24 s, category 28, text studio/SEO/lines.txt; built 28 Dec) | 13 Jan | 49edbceb-4e19-437c-a1a8-8b22b43cba6e | 02749e24-958b-42a6-9562-4b002501982c |
+| 31 Dec | What If Your Dumb Friend Smoked 100 Cigarettes? (65.6 s, category 28, public; text studio/SEO/smoking_friend.txt, tags smoking_friend.tags.txt, title in smoking_friend.social.txt, video id a65cd5f9-6337-4e6a-b96a-23498b8de401; TikTok/IG/FB already scheduled 14 Jan 15:00) | 14 Jan | 268db158-6120-49f0-b993-0eec0e385d55 | 4726654f-8c8e-4f24-84f4-b8ea53de198e |
 
 Rolling rule after that: when one video has gone out, prepare and schedule the next. Nothing has to be scheduled far ahead; tomorrow's
 post must always be ready by tonight's report. If a limit is hit, do it on the next run.
@@ -76,7 +77,7 @@ studio/VIDEO_LIST holds one sheet with every video, its date, time and links (BR
 2. DONE, STOP BUILDING: Going Down Part 4 already exists. Nishant finished it on his PC and approved it on 26 Dec
    (studio/GOING_DOWN/PART_4_THE_OTHER_SIDE.mp4, 28.75 s). TikTok/IG/FB scheduled 9 Jan 15:00, YouTube in the queue above.
    Do NOT finish, post or schedule the cloud version (source4, branch autopilot/going-down-4-frames).
-   The Eyes That Should Not Exist (studio/THE_EYES, fiction) is scheduled 10 Jan 15:00. The Sun film (studio/WHAT_IF_SUN) is scheduled 11 Jan 15:00. The attention test is scheduled 12 Jan 15:00. Which Line Is Longer is scheduled 13 Jan 15:00. Next free day: 14 Jan.
+   The Eyes That Should Not Exist (studio/THE_EYES, fiction) is scheduled 10 Jan 15:00. The Sun film (studio/WHAT_IF_SUN) is scheduled 11 Jan 15:00. The attention test is scheduled 12 Jan 15:00. Which Line Is Longer is scheduled 13 Jan 15:00. The smoking friend film (studio/SMOKING_FRIEND) is scheduled 14 Jan 15:00, do NOT rebuild. Next free day: 15 Jan.
    Old notes for the cloud version, background only: Going Down Part 4, The Other Side -> 9 Jan (the ending). Script + loop map: GOING_DOWN/PART_4_SCRIPT.md;
    code GOING_DOWN/source4 (p4.py + p4_world.py + p4_time.py, post4.py, audio_p4.py). If unfinished, resume the render (see source4/BUILD_NOTES.md). Part 3 ends: car passed the centre, things fell UP to the ceiling,
    display counts back up (-6291 km at the end). Part 4: rising through core and mantle to the other side, doors open, we see who
