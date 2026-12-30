@@ -4,6 +4,7 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 ## Now
 - Video: "What If You Never Cut Your Hair?" Stage: animatic in progress (plan approved 30 Dec). `studio/HAIR/src/`: anim.py, overlay.py, voice.py, align.py.
 - Look (Nishant, 30 Dec): visuals like their @zackdfilms reference (bright blue studio, full-body friend, giant hand, real objects, white cards, short captions); story stays ours (PLAN.md lines).
+- Cast (Nishant, 30 Dec): different realistic people per situation, Microsoft Rocketbox (MIT), `studio/HAIR/src/people.py`. Test hook picture sent, waiting for OK.
 - Next action: finish voice + low-res animatic, Nishant approves; then build. Music: M1, M2 licence checked; M3, M5 to pick.
 - Also: after the 31 Dec 09:37 run, check the smoking film is scheduled on YouTube.
 
