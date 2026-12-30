@@ -11,4 +11,4 @@ if __name__ == '__main__':
     torch.set_num_threads(3); m = Qwen3TTSModel.from_pretrained('m/tts', device_map='cpu', dtype=torch.bfloat16)
     VOICE = ("A man in his late twenties with a warm, clear, friendly voice, close to the microphone. High energy short-video narrator: fast, excited and gripping from the first word, "
              "strong emphasis, rising curiosity, dramatic drop before each twist. Still clear, not shouting.")
-    torch.manual_seed(11); w, sr = m.generate_voice_design(text=' '.join(LINES), language='English', instruct=VOICE, max_new_tokens=4096); sf.write(sys.argv[1], w[0], sr); print('LENGTH', round(len(w[0]) / sr, 1))
+    torch.manual_seed(int(os.environ.get("SEED", 11))); w, sr = m.generate_voice_design(text=' '.join(LINES), language='English', instruct=VOICE, max_new_tokens=4096); sf.write(sys.argv[1], w[0], sr); print('LENGTH', round(len(w[0]) / sr, 1))
