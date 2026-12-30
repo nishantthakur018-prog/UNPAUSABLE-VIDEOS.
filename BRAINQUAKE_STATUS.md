@@ -36,3 +36,7 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 5. Models: Sonnet for Blender, animation, audio, files, debugging, rendering. Haiku for small mechanical jobs. Opus only for hard decisions.
 6. Graphify only where it helps to find code.
 7. Short reports. Ask only before deleting, expensive work or big creative changes.
+
+## Push-up video (30 Dec)
+- Plan, test pictures and test clips done. Narrator: voice B (seed 13, sped up 1.12x), 61 s, sent to Nishant, waiting for approval.
+- Next: captions, music, sound effects, small preview of the whole video, approval, final render.
