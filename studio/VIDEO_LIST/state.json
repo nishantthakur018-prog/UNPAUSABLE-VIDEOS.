@@ -1113,6 +1113,58 @@
     "platformPostId": "qPdDwV-_j5Q",
     "text": "What was the Wow! signal? In August 1977 a radio telescope i"
    }
+  },
+  "268db158": {
+   "TIKTOK": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-14T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "Your friend thinks 100 cigarettes is no big deal. His body d"
+   },
+   "FACEBOOK_PAGES": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-14T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "Your friend thinks 100 cigarettes is no big deal. His body h"
+   },
+   "INSTAGRAM": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-14T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "What if your friend smoked 100 cigarettes in one sitting? 🚬\n"
+   }
+  },
+  "29cdb6f8": {
+   "INSTAGRAM": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-15T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "What if you never cut your hair again? 💇\n\n15 cm a year, for "
+   },
+   "TIKTOK": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-15T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "What if you never cut your hair again? 💇 Every hair has a ti"
+   },
+   "FACEBOOK_PAGES": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-15T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "Stop cutting your hair today and in 20 years you'd have 3 me"
+   }
   }
  }
 }

@@ -45,6 +45,7 @@ Without a publishAt the video would go public at once. First check vidiq_social_
 | 31 Dec | What If the Sun Suddenly Disappeared? (63 s, category 28; text studio/SEO/sun.txt, tags sun.tags.txt, video id aeab35f0-b314-47aa-ab74-52e2ed9828b9) | 11 Jan | 39aa3cea-954a-41b2-a6fb-35b84012be8b | a346096e-3090-441c-a55a-5226867b714c |
 | 31 Dec | Brain test: Which Line Is Longer? (24 s, category 28, text studio/SEO/lines.txt; built 28 Dec) | 13 Jan | 49edbceb-4e19-437c-a1a8-8b22b43cba6e | 02749e24-958b-42a6-9562-4b002501982c |
 | 31 Dec | What If Your Dumb Friend Smoked 100 Cigarettes? (65.6 s, category 28, public; text studio/SEO/smoking_friend.txt, tags smoking_friend.tags.txt, title in smoking_friend.social.txt, video id a65cd5f9-6337-4e6a-b96a-23498b8de401; TikTok/IG/FB already scheduled 14 Jan 15:00) | 14 Jan | 268db158-6120-49f0-b993-0eec0e385d55 | 4726654f-8c8e-4f24-84f4-b8ea53de198e |
+| 1 Jan | What If You Never Cut Your Hair? (29 s, category 28, public; text studio/SEO/hair.txt, tags hair.tags.txt, title in hair.social.txt, video id a5e44d32-43b6-4f8c-8e80-9ee5ce03e771; TikTok/IG/FB already scheduled) | 15 Jan | 29cdb6f8-8443-49a6-ba17-de82f7306247 | 5f067606-51bd-40d0-9ccb-a3ae671e12f5 |
 
 Rolling rule after that: when one video has gone out, prepare and schedule the next. Nothing has to be scheduled far ahead; tomorrow's
 post must always be ready by tonight's report. If a limit is hit, do it on the next run.

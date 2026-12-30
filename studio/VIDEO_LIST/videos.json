@@ -135,6 +135,10 @@
   "49edbceb": [
    "Brain test: Which line is longer?",
    "0:24"
+  ],
+  "29cdb6f8": [
+   "What if you never cut your hair?",
+   "0:29"
   ]
  },
  "skip": [
@@ -160,7 +164,8 @@
   "90941a48": "2026-12-30",
   "39aa3cea": "2026-12-31",
   "3d3e8a4f": "2026-12-30",
-  "49edbceb": "2026-12-31"
+  "49edbceb": "2026-12-31",
+  "29cdb6f8": "2027-01-01"
  },
  "extra": [
   {
@@ -184,6 +189,12 @@
   }
  ],
  "whats_new": [
+  [
+   "2026-12-30",
+   "What if you never cut your hair?",
+   "New video, 0:29",
+   "Scheduled 15 Jan, 15:00"
+  ],
   [
    "2026-12-30",
    "Going Down 4, The Eyes That Should Not Exist, Attention test",

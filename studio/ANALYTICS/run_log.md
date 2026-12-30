@@ -157,3 +157,4 @@
   Today's 15:00 Ep 3 Tickle: TikTok + IG + FB scheduled 14:00 UTC, YT NQeH6I6ODPw uploaded 26 Dec -> all four set.
   Build: none. All named ideas are built and the schedule reaches 13 Jan (14 days ahead, more than 7). Next run (31 Dec): Sun film + line test YouTube uploads.
   Video list rebuilt. vidIQ credits used: 0.
+- 2026-12-30 14:10 Berlin (chat): hair film scheduled on IG/TikTok/FB for 15 Jan 15:00. YouTube stays a draft (3/3 uploads used today); queued for the 1 Jan run, publishAt 2027-01-15T14:00:00Z. vidIQ credits used: 0.
