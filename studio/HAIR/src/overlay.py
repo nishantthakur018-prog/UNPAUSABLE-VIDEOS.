@@ -20,7 +20,7 @@ for a, b in zip(G, G[1:]): a[2] = b[1] if b[1] - a[2] < .5 else a[2] + .25
 def pop(age): k = min(1., max(0., age / .22)); return .6 + .4 * k + .22 * __import__('math').sin(k * 3.14159)
 shots = [json.load(open(f)) for f in glob.glob(IN + '/S*.json')]
 for p in sorted(glob.glob(IN + '/[0-9]*.png')):
-    t = int(os.path.basename(p)[:-4]) / 15; im = Image.open(p).convert('RGB'); d = ImageDraw.Draw(im); w, h = im.size
+    t = int(os.path.basename(p)[:-4]) / int(os.environ.get('FPS', '15')); im = Image.open(p).convert('RGB'); d = ImageDraw.Draw(im); w, h = im.size
     for s in shots:
         if s['t0'] <= t < s['t1']:
             u = (t - s['t0']) / (s['t1'] - s['t0']); on = {}
@@ -34,5 +34,5 @@ for p in sorted(glob.glob(IN + '/[0-9]*.png')):
             s = int(w * .085 * pop(t - g[1])); f = font(s)
             while d.textlength(g[0], font=f) > w * .86: s -= 2; f = font(s)
             d.text((w / 2, h * .70), g[0], font=f, fill=(255, 255, 255), anchor='mm', stroke_width=max(2, s // 9), stroke_fill=(12, 16, 24))
-    im.save(OUT + '/' + os.path.basename(p))
+    im.save(OUT + '/' + os.path.basename(p)[:-4] + '.jpg', quality=95)
 print('ok', len(G))

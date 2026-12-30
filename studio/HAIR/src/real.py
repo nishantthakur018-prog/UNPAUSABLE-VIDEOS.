@@ -1,5 +1,6 @@
 """Hair video with realistic people.  real.py <out> <times.json> <width> <samples> stills t,t | seq a b"""
 import sys, os, json; A_ = sys.argv[1:]; OUT, TJ, W, SPP = A_[0], A_[1], int(A_[2]), int(A_[3]); H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, H_ + '/../../SMOKING_FRIEND/src']
+FPS = int(os.environ.get('FPS', '15'))
 import numpy as np, bpy; from mathutils import Vector
 from kit import start, world, mat, obj, cube, area, cam, emis, shoot; import friend as F, anatomy as AN, people as P
 os.makedirs(OUT, exist_ok=True); T = json.load(open(TJ)); L = T['line']; END = T['end']
@@ -289,11 +290,11 @@ SH = [(s_hook, 0, 0), (s_nope, 1, 0), (s_stop, 2, 0), (s_meet, 3, 0), (s_cells, 
       (s_trim, 11, 0), (s_snip, 12, 0), (s_still, 12, .55), (s_tips, 13, 0), (s_record, 14, 0), (s_send, 15, 0), (s_loop, 15, .62)]
 def bounds(): return [0.] + [round(L[l][0] + f * (L[l][1] - L[l][0]) - .12, 2) for _, l, f in SH[1:]] + [END]
 if __name__ == '__main__':
-    B = bounds(); mode = A_[4]; FR = [float(x) for x in A_[5].split(',')] if mode == 'stills' else [n / 15 for n in range(int(END * 15))]
+    B = bounds(); mode = A_[4]; FR = [float(x) for x in A_[5].split(',')] if mode == 'stills' else [n / FPS for n in range(int(END * FPS))]
     if mode == 'seq': FR = FR[int(A_[5]):int(A_[6])]
     cur = None
     for t in FR:
-        p = '%s/%05d.png' % (OUT, round(t * 15))
+        p = '%s/%05d.png' % (OUT, round(t * FPS))
         if mode == 'seq' and os.path.exists(p): continue
         i = max(j for j in range(len(SH)) if t >= B[j] - 1e-6)
         if i != cur:
