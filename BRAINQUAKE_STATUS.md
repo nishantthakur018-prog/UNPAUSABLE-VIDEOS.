@@ -2,7 +2,7 @@
 Read this first in a fresh session. Update after each stage. Keep it under one page.
 
 ## Now
-- Video: "What If You Never Cut Your Hair?" Stage: rough video (360x640, 61 s) sent 30 Dec, waiting for Nishant's OK.
+- Video: "What If You Never Cut Your Hair?" Stage: rough video 2 (71 s, voice C, camera moves, SFX, music) sent 30 Dec, waiting for OK. Changes now = edits only unless a picture is wrong.
 - Look: like their @zackdfilms reference; story = PLAN.md lines. Cast: Microsoft Rocketbox people (MIT). Code `studio/HAIR/src/` (real.py, people.py, overlay.py, voice.py, align.py; anim.py is the dropped first look).
 - Next action: fix notes; then music (M3, M5 to pick) + SFX; then 1080x1920 30 fps final. No paid tools.
 - Also: after the 31 Dec 09:37 run, check the smoking film is scheduled on YouTube.
