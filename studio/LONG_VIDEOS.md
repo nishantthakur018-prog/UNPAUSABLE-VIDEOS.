@@ -14,3 +14,17 @@
 | 31 Jan 2027 | Why Is Space So Quiet? | proposed, not started |
 
 Topics can change after the numbers from 27 Dec and 3 Jan come in.
+
+## Opening plan for 10 January: "The Space Signal That Was Actually a Microwave" (draft, not approved)
+Learned from Ocean and Gravity: no black start, no far-away ship, no "Imagine". Main source: Petroff et al. 2015, arXiv 1504.02165.
+Every line needs a check against the paper before recording.
+
+| Time | Picture | Voice | Opens |
+|---|---|---|---|
+| 0-1 s | Close-up: a hand pulls a glowing microwave door open, light bursts out | (door click, then a radio burst) | what was that? |
+| 1-5 s | The burst flies out and hits a giant telescope. On screen: "THIS FOOLED ASTRONOMERS" | "This door fooled one of the world's great telescopes." | how? |
+| 5-12 s | The telescope prints a strange signal | "For years it recorded strange bursts. They looked a lot like signals from deep space." | what did they think it was? |
+| 12-20 s | A clue board: storms, planes, space, and one covered card | "They had suspects. The real one was in the building." | who did it? |
+| 20-30 s | The covered card starts to turn, then stops | "And finding it helped prove that another signal was real." | which one? (held to the end) |
+
+Pick a new question every 20-30 s. The last answer: real fast radio bursts were still out there.

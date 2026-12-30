@@ -70,3 +70,26 @@
 - Christmas lights pause (20 s) at 72 h: 700 views, 61% skip, 29% watched. Pause-game format is done (niche change) and the data agrees.
 - To test next: in 45 s what-if videos, add a re-hook ("and that's not the worst part") at about 15-20 s, where asteroid likely loses people.
   Check the asteroid's 72 h row on 29 Dec before deciding.
+
+## 2026-12-30 - all four platforms, plus a look at the first 15 s of each video (chat, Nishant)
+Data: vidIQ reports on 30 Dec. YouTube per-video numbers lag about 2 days. Follower counts for TikTok, IG and FB: not available.
+Facebook views: Jupiter 1,469, Asteroid 1,446, Feet 267, Ghost ship 240, Darker square 217, False memory 8 (19 h).
+
+| Video | IG skipped | First second | Big question on screen |
+|---|---|---|---|
+| Asteroid | 30% | bright Earth, camera moving | 1 s |
+| Darker square | 30% | extreme close-up of an eye, then a face | none; the voice says "You think you're seeing the world exactly as it is" |
+| Jupiter | 35% | red storm spinning, fills the frame | 1 s |
+| False memory | 62% | a photo lying on a table, almost still for 1 s | 10 s |
+| Ghost ship | 88% (only 40 views) | black fade-in, grey ship far away, a title and a date | none |
+
+1. The opening decided the reach, not the topic. Ghost ship had our worst IG skip rate, but on YouTube those who stayed watched 41 of 54 s
+   (75%) and it brought 2 subscribers from 242 views, our best rate. A good story behind a bad first second.
+2. "What if YOU..." space films are the most reliable type: over 1,000 views on YouTube AND Facebook, both times.
+3. Darker square got 15 shares, our record. It gives people something to test on a friend.
+4. The middle is the next leak: Darker square kept 70% past the start but only 17 of 60 s were watched (IG).
+   At 10-15 s it changes from the test to eye anatomy with labels.
+5. TikTok gives most of our videos since 23 Dec 600-780 views, whatever the topic (about 270 for most before). To go higher it needs replays and shares.
+6. Long films: Gravity has 5 views in 12 days. Too early to judge the ocean film, but it also opens on black and a far-away ship.
+Small sample. Working rules, not proof.
+ONE change to test next: big question on screen by 1 s, over a bright, moving close-up, in every new video.

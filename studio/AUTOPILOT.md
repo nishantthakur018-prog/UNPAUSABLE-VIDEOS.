@@ -168,6 +168,8 @@ Niche is fixed: science, facts and mysteries. No gaming, gadget or pause-game vi
 1. Does the loop map have an open question in every row but the last?  2. What is on frame 1, and is it already moving?  3. What is the on-screen question (max 7 words)?
 4. What is the viewer's job or the big held-back answer, and where is it paid off?  5. Does the last frame flow into the first?
 6. What makes them follow (series name + next part)?
+7. First-frame check in HOOK_RULES.md (30 Dec): frame 0 not black, not still, not far away; big question on screen by 1 s?
+When choosing new topics (from 14 Jan): first "What if YOU..." space or body films, then tests people can try on a friend.
 
 ## Finished videos stay as they are (Nishant, 25 Dec)
 "Don't cut the videos or anything, keep them as they are, don't change them." Never cut, shorten, re-edit or swap a finished video,

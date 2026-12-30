@@ -12,6 +12,15 @@ Sunburn (science, 34 s) got 1,627 Instagram views, Feet smell (science, 40 s, sl
 | 3-6 s | A small real answer or proof, so they trust us. |
 | 6-10 s | A bigger question opens here. Never explain or set up in this window. |
 
+## First-frame check (added 30 Dec from our own numbers: skipped 30-35% when we did this, 62-88% when we didn't)
+- Frame 0 is never black, never a fade-in, and never a still picture.
+- Fill the frame: an eye, a storm, a face, an explosion. No small ship or object far away.
+- Bright or strongly coloured, with clear contrast. Dark stories start on their brightest or closest picture.
+- The big question is on screen by 1 s, not at 10 s. A title ("THE GHOST SHIP") or a date is not a question.
+- Don't start with "Imagine...": start with the thing itself.
+- 10-15 s: stay with the test or the danger. No labelled diagram until a new question is open.
+- If people can test it on a friend, say so on screen (Darker square: 15 shares, our record).
+
 ## Keep them to the end (the loop)
 1. Every scene answers the last question AND opens a new one. Never leave a moment where the viewer can think "ok, got it".
 2. Something new to see every 2-3 s. One fact per beat. For videos over 45 s, a fresh hook every 20-30 s.
