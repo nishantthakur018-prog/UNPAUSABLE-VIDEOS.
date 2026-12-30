@@ -4,9 +4,15 @@ import numpy as np, bpy; from mathutils import Vector
 from kit import start, world, mat, obj, cube, area, cam, emis, shoot; import friend as F, anatomy as AN, people as P
 os.makedirs(OUT, exist_ok=True); T = json.load(open(TJ)); L = T['line']; END = T['end']
 LABEL = []
+MOVE = [0., 0., 0.]     # orbit start deg, orbit end deg, current u
+MOVES = [(-14, 8), (16, -10), (-20, 18), (18, -16), (-12, 14), (14, -12), (-10, 16), (20, -14), (-18, 12), (12, -18), (-16, 14), (14, -10), (-12, 12), (16, -16), (0, 0), (-14, 10), (12, -12), (0, 0), (10, -10), (-10, 10)]
 def ss(a, b, t): x = min(1., max(0., (t - a) / (b - a))); return x * x * (3 - 2 * x)
 def lerp(a, b, k): return tuple(np.array(a, float) * (1 - k) + np.array(b, float) * k)
-def look(a, b, k, **kw): return cam(lerp(a[0], b[0], k), lerp(a[1], b[1], k), a[2] + (b[2] - a[2]) * k, **kw)
+def look(a, b, k, **kw):
+    """camera move: a -> b, circling the subject, with a quick zoom settle on every cut; everything stays sharp"""
+    u = MOVE[2]; l = np.array(lerp(a[0], b[0], k)); t = np.array(lerp(a[1], b[1], k)); an = np.radians(MOVE[0] + (MOVE[1] - MOVE[0]) * ss(0, 1, u)); c, s = np.cos(an), np.sin(an); d = l - t
+    d = np.array((c * d[0] - s * d[1], s * d[0] + c * d[1], d[2])); lens = (a[2] + (b[2] - a[2]) * k) * (1 + .16 * (1 - ss(0, .14, u)) ** 2)
+    return cam(tuple(t + d), tuple(t), lens)
 def card(u, text, x=.5, y=.13): LABEL.append((u, x, y, text))
 def sc_(): return bpy.context.scene
 def link(o): sc_().collection.objects.link(o); return o
@@ -116,9 +122,9 @@ def hook():
     street(); w = P.Person('Female_Adult_08'); open_(w); w.turn('Head', (0, 1, 0), .10); w.face(jaw=.10, brow=1.0, wide=1); hair('h', headtop(w), 'street')
     a = P.Person('Male_Adult_01', (-.80, .45, 0), .55); up(a); a.aim('L Thigh', 'L Calf', (.05, -.75, -.66)); a.aim('L Calf', 'L Foot', (.02, .15, -1)); a.turn('Head', (0, 0, 1), -.2); a.face(jaw=.22, brow=1.3, wide=1)
     b = P.Person('Male_Adult_06', (.82, .95, 0), -.6); b.arms(((.3, -.2, -.93), (.1, -.25, -.96)), ((-.75, -.55, .1), (.05, -.45, .89))); b.turn('Head', (0, 0, 1), -.15); b.face(jaw=.2, brow=1.1, wide=1)
-    sc, op = scissors('sc', (.4, -.55, 1.12), .36); gh = hand('gh'); return sc, op, gh
+    sc, op = scissors('sc', (.4, -.55, 1.12), .46); gh = hand('gh', .80); return sc, op, gh
 def place_sc(sc, gh, op, x, k):
-    sc.location = (x, -.55, 1.12); gh.location = (x + .40, -.55, 1.075); op(k)
+    sc.location = (x, -.55, 1.12); gh.location = (x + .50, -.55, 1.06); op(k)
 def s_hook():
     sc, op, gh = hook(); card(0, 'NEVER CUT IT?')
     def draw(u, t):
@@ -272,8 +278,14 @@ def s_loop():
     def draw(u, t):
         place_sc(sc, gh, op, .92, 1.0); look(((.02, -4.2, 1.1), (0, 0, 1.05), 43), ((.02, -5.2, 1.2), (0, 0, 1.02), 43), ss(0, 1, u), focus=(0, -.2, 1.35), fstop=2.6)
     return draw
+def s_growing():
+    """cutaway: a real head of hair getting longer while we circle it"""
+    room((.55, .30, .12), (.30, .20, .14)); w = woman(); w.face(smile=.9); h = hair('h', headtop(w), 1.3, 1100); top = headtop(w).z; card(.1, 'GROWING')
+    def draw(u, t):
+        shrink(h, .3 + .7 * ss(0, .9, u), top); w.reset(); down(w); w.face(smile=1.0); look(((0, -3.4, 1.4), (0, 0, 1.3), 50), ((0, -2.7, 1.2), (0, 0, 1.15), 50), ss(0, 1, u))
+    return draw
 # (function, line, part of line where it starts)
-SH = [(s_hook, 0, 0), (s_nope, 1, 0), (s_stop, 2, 0), (s_meet, 3, 0), (s_cells, 4, 0), (s_dead, 5, 0), (s_shut, 6, 0), (s_grow, 7, 0), (s_rest, 8, 0), (s_hundred, 9, 0), (s_genes, 10, 0),
+SH = [(s_hook, 0, 0), (s_nope, 1, 0), (s_stop, 2, 0), (s_meet, 3, 0), (s_cells, 4, 0), (s_growing, 4, .62), (s_dead, 5, 0), (s_shut, 6, 0), (s_grow, 7, 0), (s_growing, 7, .55), (s_rest, 8, 0), (s_hundred, 9, 0), (s_genes, 10, 0),
       (s_trim, 11, 0), (s_snip, 12, 0), (s_still, 12, .55), (s_tips, 13, 0), (s_record, 14, 0), (s_send, 15, 0), (s_loop, 15, .62)]
 def bounds(): return [0.] + [round(L[l][0] + f * (L[l][1] - L[l][0]) - .12, 2) for _, l, f in SH[1:]] + [END]
 if __name__ == '__main__':
@@ -285,6 +297,12 @@ if __name__ == '__main__':
         if mode == 'seq' and os.path.exists(p): continue
         i = max(j for j in range(len(SH)) if t >= B[j] - 1e-6)
         if i != cur:
-            start(W, W * 16 // 9, SPP); sc_().view_settings.view_transform = 'Standard'; LABEL.clear(); draw = SH[i][0](); cur = i
-            json.dump(dict(t0=B[i], t1=B[i + 1], cards=LABEL), open('%s/S%02d.json' % (OUT, i), 'w'))
-        draw(min(1, max(0, (t - B[i]) / (B[i + 1] - B[i]))), t); shoot(p + '.t.png'); os.rename(p + '.t.png', p); print(i, SH[i][0].__name__, round(t, 2), flush=True)
+            start(W, W * 16 // 9, SPP); sc_().view_settings.view_transform = 'Standard'; LABEL.clear(); P.ALL.clear(); MOVE[:2] = MOVES[i]; draw = SH[i][0](); cur = i
+            base = [{b.name: b.matrix_basis.copy() for b in p.arm.pose.bones} for p in P.ALL]
+            json.dump(dict(t0=B[i], t1=B[i + 1], cards=LABEL, name=SH[i][0].__name__), open('%s/S%02d.json' % (OUT, i), 'w'))
+        u = min(1, max(0, (t - B[i]) / (B[i + 1] - B[i]))); MOVE[2] = u
+        for p_, m in zip(P.ALL, base):
+            for b in p_.arm.pose.bones: b.matrix_basis = m[b.name].copy()
+        bpy.context.view_layer.update(); draw(u, t)
+        for k, p_ in enumerate(P.ALL): p_.idle(t, k)
+        shoot(p + '.t.png'); os.rename(p + '.t.png', p); print(i, SH[i][0].__name__, round(t, 2), flush=True)

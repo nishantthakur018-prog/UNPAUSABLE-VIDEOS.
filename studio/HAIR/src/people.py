@@ -15,6 +15,7 @@ def material(name, tex, alpha=False):
     nm = img('normal', True)
     if nm: n = t.nodes.new('ShaderNodeNormalMap'); n.inputs['Strength'].default_value = .7; t.links.new(nm.outputs['Color'], n.inputs['Color']); t.links.new(n.outputs['Normal'], b.inputs['Normal'])
     return m
+ALL = []
 class Person:
     def __init__(s, kind, loc=(0, 0, 0), turn=0., group='Adults'):
         d = ROOT + group + '/' + kind; before = set(bpy.data.objects); bpy.ops.wm.fbx_import(filepath=d + '/Export/%s.fbx' % kind); new = [o for o in bpy.data.objects if o not in before]
@@ -24,10 +25,14 @@ class Person:
             for i, slot in enumerate(o.material_slots):
                 part = slot.material.name.split('.')[0].rsplit('_', 1)[1]
                 if os.path.exists(d + '/Textures/%s_%s_color.tga' % (tex, part)): slot.material = material(kind + part, d + '/Textures/%s_%s' % (tex, part), part == 'opacity')
-        s.arm.animation_data_clear(); s.top = bpy.data.objects.new(kind + 'at', None); bpy.context.collection.objects.link(s.top); s.arm.parent = s.top; s.top.location = loc; s.top.rotation_euler = (0, 0, turn); bpy.context.view_layer.update()
+        s.arm.animation_data_clear(); s.top = bpy.data.objects.new(kind + 'at', None); bpy.context.collection.objects.link(s.top); s.arm.parent = s.top; s.top.location = loc; s.top.rotation_euler = (0, 0, turn); bpy.context.view_layer.update(); ALL.append(s)
     def reset(s):
         for b in s.arm.pose.bones: b.matrix_basis = Matrix.Identity(4)
         bpy.context.view_layer.update()
+    def idle(s, t, k=0):
+        """breathing and small head movement on top of the pose"""
+        x = s.top.matrix_world.to_3x3() @ Vector((1, 0, 0)); o = k * 2.1
+        s.turn('Spine1', x, .022 * np.sin(t * 2.4 + o)); s.turn('Head', (0, 0, 1), .07 * np.sin(t * 1.7 + o)); s.turn('Head', x, .045 * np.sin(t * 3.1 + o))
     def bone(s, n): return s.arm.pose.bones['Bip01 ' + n]
     def pos(s, n): return s.arm.matrix_world @ s.bone(n).head
     def turn(s, n, axis, ang):
