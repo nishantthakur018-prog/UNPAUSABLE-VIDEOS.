@@ -6,6 +6,7 @@
   before writing any script, in any chat, even if Nishant does not mention them.
 - Finished videos are never cut or changed. The rules are for new videos only.
 - Posts go out at 15:00 Berlin. Plan, queue and posting rules: `studio/AUTOPILOT.md`. Numbers and lessons: `studio/ANALYTICS/`.
+- Start with `BRAINQUAKE_STATUS.md`: current stage, assets, next action and production mode. Update it after each stage.
 - Nishant is not a programmer: answer in short, simple English. Never spend paid vidIQ credits.
 
 @studio/HOOK_RULES.md
