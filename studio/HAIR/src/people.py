@@ -22,8 +22,12 @@ class Person:
         tex = sorted(f for f in os.listdir(d + '/Textures') if f.endswith('_body_color.tga'))[0].rsplit('_body_color', 1)[0]
         for o in s.mesh:
             for i, slot in enumerate(o.material_slots):
-                part = slot.material.name.split('.')[0].rsplit('_', 1)[1]; slot.material = material(kind + part, d + '/Textures/%s_%s' % (tex, part), part == 'opacity')
+                part = slot.material.name.split('.')[0].rsplit('_', 1)[1]
+                if os.path.exists(d + '/Textures/%s_%s_color.tga' % (tex, part)): slot.material = material(kind + part, d + '/Textures/%s_%s' % (tex, part), part == 'opacity')
         s.arm.animation_data_clear(); s.top = bpy.data.objects.new(kind + 'at', None); bpy.context.collection.objects.link(s.top); s.arm.parent = s.top; s.top.location = loc; s.top.rotation_euler = (0, 0, turn); bpy.context.view_layer.update()
+    def reset(s):
+        for b in s.arm.pose.bones: b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
     def bone(s, n): return s.arm.pose.bones['Bip01 ' + n]
     def pos(s, n): return s.arm.matrix_world @ s.bone(n).head
     def turn(s, n, axis, ang):
