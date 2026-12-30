@@ -104,5 +104,6 @@ Low-res 30 fps preview before any full render.
 - Progressive overload: ACSM position stand https://pubmed.ncbi.nlm.nih.gov/19204579/
 - Poor sleep lowers muscle protein synthesis: https://pubmed.ncbi.nlm.nih.gov/33400856/
 - Protein helps training gains: https://pubmed.ncbi.nlm.nih.gov/28698222/
-- Still to open and check before recording: a source for early nerve adaptation (L6) and a clinical source for overuse injury (L10).
+- L6, early gains are largely neural: https://pubmed.ncbi.nlm.nih.gov/17241104/ and https://link.springer.com/article/10.1007/s00421-020-04567-3
+- L10, overuse without recovery (shoulder, elbow, wrist tendons): https://www.hss.edu/health-library/move-better/overuse-injury
   Checked so far from search summaries, not full papers. No claim says 100 a day is safe or unsafe for everyone.
