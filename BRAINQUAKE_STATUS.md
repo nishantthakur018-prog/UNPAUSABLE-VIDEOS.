@@ -3,10 +3,10 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 
 ## Now
 - Stage: smoking film finished. No new video started.
-- Next action: Nishant says yes/no to putting the smoking film's YouTube queue entry on `main`. Then: pick the next topic.
+- Next action: after the 31 Dec 09:37 Berlin run, check the smoking film is scheduled on YouTube. Then pick the next topic.
 
 ## Done
-- `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube = draft (row ready in `studio/AUTOPILOT.md` on branch `claude/lucid-volta-jeup4q`, not on main).
+- `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube = draft (queued for 31 Dec in `studio/AUTOPILOT.md`, on main since 30 Dec).
 - `studio/WHAT_IF_SUN`: final. TikTok, Instagram, Facebook scheduled 11 Jan. YouTube in the queue for 31 Dec.
 - Next free posting day: 15 Jan.
 
