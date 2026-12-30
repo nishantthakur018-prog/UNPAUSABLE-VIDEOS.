@@ -177,10 +177,11 @@ def s17():
     upd(.8); return upd
 
 SHOTS = {'1': s1, '5': s5, '7': s7, '9': s9, '17': s17}
-for n in (A[4].split(',') if len(A) > 4 else SHOTS):
-    s = start(W, W * 16 // 9, SPP); P.ALL.clear(); upd = SHOTS[n](); N = int(os.environ.get('CLIP', '0'))
-    if not N: shoot('%s/shot%s.png' % (OUT, n))
-    for f in range(N):
-        d = '%s/c%s_%04d.png' % (OUT, n, f)
-        if not os.path.exists(d): upd(f / (N - 1)); shoot(d)
-    print('DONE', n, flush=True)
+if __name__ == '__main__':
+    for n in (A[4].split(',') if len(A) > 4 else SHOTS):
+        s = start(W, W * 16 // 9, SPP); P.ALL.clear(); upd = SHOTS[n](); N = int(os.environ.get('CLIP', '0'))
+        if not N: shoot('%s/shot%s.png' % (OUT, n))
+        for f in range(N):
+            d = '%s/c%s_%04d.png' % (OUT, n, f)
+            if not os.path.exists(d): upd(f / (N - 1)); shoot(d)
+        print('DONE', n, flush=True)
