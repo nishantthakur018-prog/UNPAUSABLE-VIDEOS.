@@ -122,7 +122,7 @@ def place_sc(sc, gh, op, x, k):
 def s_hook():
     sc, op, gh = hook(); card(0, 'NEVER CUT IT?')
     def draw(u, t):
-        k = ss(0, .55, u); place_sc(sc, gh, op, 1.5 - 1.15 * k + .05 * np.sin(t * 14) * (u > .55), .55 + .45 * np.cos(t * 9) if u > .55 else 1.0)
+        k = ss(0, .55, u); place_sc(sc, gh, op, .92 - .57 * k + .05 * np.sin(t * 14) * (u > .55), .55 + .45 * np.cos(t * 9) if u > .55 else 1.0)
         look(((.02, -5.2, 1.2), (0, 0, 1.02), 43), ((.02, -4.2, 1.1), (0, 0, 1.05), 43), ss(0, 1, u), focus=(0, -.2, 1.35), fstop=2.6)
     return draw
 def woman(expr='plain', kind='Female_Adult_08', loc=(0, 0, 0)):
@@ -270,7 +270,7 @@ def s_send():
 def s_loop():
     sc, op, gh = hook()
     def draw(u, t):
-        place_sc(sc, gh, op, 1.5, 1.0); look(((.02, -4.2, 1.1), (0, 0, 1.05), 43), ((.02, -5.2, 1.2), (0, 0, 1.02), 43), ss(0, 1, u), focus=(0, -.2, 1.35), fstop=2.6)
+        place_sc(sc, gh, op, .92, 1.0); look(((.02, -4.2, 1.1), (0, 0, 1.05), 43), ((.02, -5.2, 1.2), (0, 0, 1.02), 43), ss(0, 1, u), focus=(0, -.2, 1.35), fstop=2.6)
     return draw
 # (function, line, part of line where it starts)
 SH = [(s_hook, 0, 0), (s_nope, 1, 0), (s_stop, 2, 0), (s_meet, 3, 0), (s_cells, 4, 0), (s_dead, 5, 0), (s_shut, 6, 0), (s_grow, 7, 0), (s_rest, 8, 0), (s_hundred, 9, 0), (s_genes, 10, 0),
