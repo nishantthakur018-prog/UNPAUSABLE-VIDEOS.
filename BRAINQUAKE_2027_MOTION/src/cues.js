@@ -1,0 +1,20 @@
+// One timing sheet for picture and sound. 100 BPM: beat .6 s, bar 2.4 s.
+export const DUR=42;
+export const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const type=(s,a,b,seed)=>{let g=[],n=0;[...s].forEach((c,i)=>{n+=i?(.55+rnd(i+seed*37)*.9)*(s[i-1]===' '?1.5:1):0;g.push(n)});return g.map(x=>a+(b-a)*x/n)};
+export const Q1='Give me 2026 back.',K1=type(Q1,1.75,4.05,1);
+export const Q2='In 2027, I will ',K2=type(Q2,30.45,32.1,4);
+export const SLOT=[['call.',32.4],['start.',33.0],['finish.',33.6],['try.',34.2]];
+export const WORDS=[['What',15.0],['did',15.3],['you',15.6],['put',15.9],['off?',16.2]];
+export const LATER=[18.0,18.3,18.6,18.9,19.2];
+export const TAPS=[21.0,21.6,22.2];
+export const SFX=[];const E=(t,name,g=1,v=0)=>SFX.push({t,name,g,v});
+E(.0,'sub',.5);E(.5,'whoosh',.5);E(1.2,'click');E(1.22,'glow',.6);K1.forEach((t,i)=>E(t,Q1[i]===' '?'space':'key',.8+rnd(i)*.4,Math.floor(rnd(i*3+1)*6)));
+E(4.75,'whoosh',.8);E(5.35,'tick');E(5.9,'click');E(6.0,'send');E(6.75,'rewind',.8);E(8.1,'pop',.5);E(8.4,'pop',.5);E(9.0,'tick');E(9.25,'rise',.9);E(9.6,'impact',1.1);
+E(9.62,'swarm',.8);E(10.45,'whoosh',.4);E(10.6,'counter',.8);E(11.7,'pop');E(12.05,'whoosh',.35);E(12.3,'powerdown',.8);E(13.35,'whoosh',.8);E(13.8,'tick');E(14.4,'impact',.8);E(14.7,'whoosh',.8);
+WORDS.forEach(([,t],i)=>E(t,'pop',.7,i));E(17.1,'whoosh',.5);for(let i=0;i<5;i++)E(17.4+i*.05,'drop',.6,i);E(18-.12,'glow',.5);LATER.forEach((t,i)=>E(t,'badge',.8,i));E(19.5,'whoosh',.8);E(19.8,'impact',.7);
+E(20.75,'tick');TAPS.forEach((t,i)=>{E(t,'click');E(t+.03,'later',.8,i)});E(22.8,'letters',.9);E(23.14,'day',1);E(23.55,'click',1.2);E(23.65,'rise',.8);
+E(24.0,'num',1,0);E(24.6,'num',1,1);E(25.2,'num',1,2);E(25.8,'launch',1);E(26.4,'impact',1.3);E(26.42,'crackle',1);E(27.0,'impact',.9);E(27.05,'crackle',.7);E(27.6,'pop',.6);E(27.8,'pop',.6);E(28.0,'pop',.6);E(28.2,'crackle',.5);
+E(29.65,'whoosh',.8);E(30.0,'tick');K2.forEach((t,i)=>E(t,Q2[i]===' '?'space':'key',.8+rnd(i+50)*.4,Math.floor(rnd(i*3+9)*6)));SLOT.forEach(([,t],i)=>E(t,'slot',1,i));E(34.75,'whoosh',.5);E(35.4,'pop',.6);E(35.65,'pop',.6);E(36.45,'click',1.2);E(36.6,'whoosh',.9);
+E(37.2,'sub',.8);E(37.8,'brand',1.2);E(38.55,'tick',.6);
+SFX.sort((a,b)=>a.t-b.t);

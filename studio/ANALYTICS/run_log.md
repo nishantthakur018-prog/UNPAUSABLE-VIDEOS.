@@ -81,3 +81,73 @@
 - 2026-12-25 01:30 Berlin (chat): Skeleton lake, One Second 1-4, Going Down 1-2 scheduled on TikTok/IG/FB for 1-7 Jan. YouTube uploads queued in AUTOPILOT.md. Autopilot rules written.
 - 2026-12-25 01:45 Berlin (chat): SEO pass on 12 YouTube drafts. Instagram captions cut to 5 hashtags (Jupiter, asteroid, ghost ship, Ep 2-5). Ep 5 Instagram now uses the 30 s cut.
 - 2026-12-25 01:40 Berlin (chat): Nishant wants finished videos never cut or changed. Auto-cut rule removed; Ep 5 Instagram back to the full 2:23 version.
+- 2026-12-25 ~10:40 Berlin (cloud morning autopilot): YouTube queue: Mary Celeste (Zy55I1jjWgk, live 27 Dec 18:00), Ep 1 Darker square
+  (weQq-GJtJo8, 28 Dec), Ep 2 False memory (J4L4fz4K3ss, 29 Dec) uploaded private with publishAt; 3/3 vidIQ YouTube uploads used today.
+  Today's 18:00 Jupiter: TikTok + IG + FB scheduled 17:00 UTC, YT 4RcLT-lUkmY uploaded -> all four set. Daily credits already claimed
+  today (nothing added); 0 credits spent. Build: Going Down Part 3 The Core started: facts sourced (NatGeo, Illinois Physics Van),
+  script/captions, p3.py, audio, post written; stills checked; full render running (frames pushed to autopilot/going-down-3-frames).
+- 2026-12-25 ~14:55 Berlin (same run, continued): Going Down Part 3 The Core FINISHED. Render 540x960 12 spp (bpy 5.3.1, ~17 s/frame),
+  post to 1080x1920 with captions, sound by audio_p3.py. QC passed: 1080x1920, 24 fps, 28.75 s, no black frames, peak -4.2 dB, mean -17.2 dB,
+  48 MB, captions checked on 8 stills. Facts sourced (NatGeo Core, Illinois Physics Van). Posted: postId bc7e4231-8991-4c5d-b676-fbb60d53b3dc,
+  TikTok + IG + FB scheduled 8 Jan 17:00 UTC; YouTube draft 6c80ed8c (upload with the 29 Dec batch, queue row added).
+  Test note (one change): weightless scene + "falls up" twist as the series hook; compare Part 3 retention vs Part 2.
+  Frames kept on branch autopilot/going-down-3-frames. vidIQ credits used: 0.
+- 2026-12-25 ~15:30 Berlin (chat, Nishant): merged all work branches into main (lucid-volta, dreamy-hawking, zen-hypatia, determined-dijkstra,
+  brainquake-brand; STORY.md kept main's version with Part 3). Frames branch left separate (render cache).
+  New Year film "Give me 2026 back" V2 effects-only (no music), Nishant's choice: postId 8e18bf8f-f685-42e2-8fad-dc70b362c6d4,
+  TikTok + IG + FB scheduled 1 Jan 00:00 Berlin (2026-12-31T23:00Z). YouTube refused today (3/3 uploads used): queued for 27 Dec.
+  Queue shifted: OS3 + OS finale + GD1 on 28 Dec, GD2 + GD3 on 29 Dec (all still before go-live).
+- 2026-12-25 22:11 Berlin (cloud evening report): free delivery check via vidiq_social_post_list.
+  Jupiter LIVE: TikTok 7723288904450854177 (18:06), IG DhYRvegT-sw (18:08), FB reel 1182649141081706 (18:06), YT 4RcLT-lUkmY
+  (uploaded 24 Dec with publishAt; public status not re-checked, stats call costs 5). One old IG duplicate destination was cancelled
+  on purpose at 01:29 (caption swap), not a failure -> no retries.
+  Tomorrow 26 Dec asteroid-ocean: TikTok + IG + FB scheduled 17:00 UTC, YT 8cpAPMT7CaU uploaded -> all four set.
+  Credits: daily claim already used today; balance 4 (renewable 0, resets 15 Jan) -> every stats tool (5) unaffordable.
+  Stats: only free YouTube channel totals: 6 subscribers, 8,532 views, 14 videos. TikTok/IG/FB followers and per-video
+  numbers NOT available -> no scoreboard rows added (never invent). Milestones: none reached (YT 6 < 50).
+  Ep 1 title fix (5 credits) still open. Not Sunday -> no weekly review. Nothing built (evening report run).
+- 2026-12-26 ~05:50 Berlin (chat, Nishant): posting time moved from 18:00 to 15:00 Berlin. TikTok + IG + FB for 26 Dec to 8 Jan rescheduled
+  (same captions, videos re-imported from this repo, old schedules cancelled). New Year film stays 1 Jan 00:00. The 10 open YouTube drafts
+  (30 Dec to 8 Jan) now carry 15:00 as planned time, not uploaded yet. YouTube 26-29 Dec already uploaded for 18:00: Nishant can change in Studio.
+  Morning run prompt updated to 15:00. vidIQ credits used: 0. Trial reels on Instagram: waiting for Nishant to check the Trial switch.
+- 2026-12-26 ~11:15 Berlin (chat, Nishant): uploaded two finished films from his PC. Going Down Part 4 (PC version) for 9 Jan and
+  The Eyes That Should Not Exist for 10 Jan, both 15:00, TikTok + IG + FB scheduled. YouTube drafts queued for 30 Dec (3/3 used today).
+  The cloud render of Part 4 is not needed any more. Texts: SEO/gd4.txt, SEO/eyes.txt. vidIQ credits used: 0.
+- 2026-12-26 ~11:20 Berlin (chat, Nishant): New Year film swapped for his own version with music (same picture, 48 s, uploadId 161bb99f).
+  TikTok + IG + FB rescheduled for 1 Jan 00:00 with new publicationIds; old ones cancelled. YouTube draft badb02a1 has the new video, upload 27 Dec.
+  The music is not ours: after the YouTube upload, watch for a copyright claim and tell Nishant.
+- 2026-12-26 ~17:00 Berlin (chat, Nishant): built studio/VIDEO_LIST (34 videos, xlsx + csv). Morning and evening runs keep it updated, see AUTOPILOT.md. vidIQ credits used: 5 (free daily ones).
+- 2026-12-26 ~22:20 Berlin (cloud evening report): free check via vidiq_social_post_list. Asteroid-ocean LIVE: TikTok 7723613261245058337,
+  IG Dhahjuvhvbf, FB reel 4124706444488485 (all ~15:05), YT 8cpAPMT7CaU (uploaded 24 Dec with publishAt; public status not re-checked).
+  No failures, no retries. Only reconciliationRequired is the old V12 TikTok from 18 Dec (never resend).
+  Tomorrow 27 Dec Mary Celeste: TikTok + IG + FB scheduled 14:00 UTC (15:00 Berlin), YT Zy55I1jjWgk uploaded (publishAt 18:00 Berlin) -> all four set.
+  Credits: daily claim already used today; balance 9 -> spent 5 on Instagram reels analytics (balance 4). TikTok, YouTube, FB stats and
+  all follower counts NOT available (no credits) -> not filled in. Scoreboard: 3 IG rows (Jupiter 24 h, Asteroid early, Christmas lights 72 h).
+  Milestones: follower numbers not available, none announced. Not Sunday -> no weekly review. Video list rebuilt. Nothing built.
+- 2026-12-27 ~09:40-10:20 Berlin (cloud morning run): YouTube queue: New Year film (BVI2uY9Vqgk, publishAt 1 Jan 00:00 Berlin), One Second 1
+  (MR1lWR9SP8Q, 2 Jan 15:00), One Second 2 (Pjb8c9ShLx4, 3 Jan 15:00) uploaded with publishAt, all "completed"; 3/3 YouTube uploads used today.
+  New Year film has music that is not ours: watch YouTube Studio for a copyright claim (cannot be checked from here for free).
+  Today's 15:00 Mary Celeste: TikTok + IG + FB scheduled 14:00 UTC, YT Zy55I1jjWgk uploaded 25 Dec (publishAt 18:00 Berlin) -> all four set.
+  Build: "Count the cyan balls" attention test = The Purple Visitor (BRAINQUAKE_ATTENTION_TEST/, 25 s, loops). Hook rules applied
+  (3 hooks, loop map, stills at 0/1/3/6/10 s, in SCRIPT.md). Facts sourced (APA Monitor on Simons & Chabris 1999 and Most et al. 2001; Ding et al. 2023).
+  QC passed: 1080x1920, 30 fps, 25.0 s, no black frames, peak -1.6 dB, -14.8 LUFS, last frame = first frame. postId 3d3e8a4f:
+  TikTok + IG + FB scheduled 12 Jan 15:00; YouTube draft 017fd9ce queued for 30 Dec (29 Dec is full with GD2, GD3 and the Wow! Signal task).
+  Test note (one change vs Blind Spot): a counting job with a hidden surprise. Video list rebuilt. vidIQ credits used: 0.
+- 2026-12-28 ~09:40-10:25 Berlin (cloud morning run): YouTube queue: One Second 3 (rjnENBDqeeY, 4 Jan 15:00), One Second finale
+  (prtmcsH5YQ4, 5 Jan 15:00), Going Down 1 (3Gtq0KvjFPU, 6 Jan 15:00) uploaded with publishAt, all "completed"; 3/3 YouTube uploads used today.
+  Today's 15:00 Ep 1 Darker square: TikTok + IG + FB scheduled 14:00 UTC, YT weQq-GJtJo8 uploaded 25 Dec (publishAt 18:00 Berlin) -> all four set.
+  Build: "Which line is longer?" brain test (BRAINQUAKE_LINE_TEST/, 24 s, loops). Hook rules applied (3 hooks, loop map, stills at 0/1/3/6/10 s,
+  in SCRIPT.md; first stills too wide, fixed before render). Facts sourced (Gregory 1963 Nature; SciAm Mind; Rogers 2022 says still unexplained,
+  so the video says scientists still argue). QC passed: 1080x1920, 30 fps, 24.0 s, 720 frames, no black frames, peak -1.5 dB, -14.8 LUFS,
+  last frame = first frame. postId 49edbceb: TikTok + IG + FB scheduled 13 Jan 15:00; YouTube draft 02749e24 queued for 31 Dec.
+  Test note (one change vs The Purple Visitor): a "guess first" pick with the answer at 3 s and the why held to the end.
+  All named build ideas are now built; schedule reaches 13 Jan, so the next runs should not build. Video list rebuilt. vidIQ credits used: 0.
+- 2026-12-29 ~09:40-09:55 Berlin (cloud morning run): YouTube queue: Going Down 2 (AgmbfcHJKXg, 7 Jan 15:00) and Going Down 3 The Core
+  (72CuBPah7rc, 8 Jan 15:00) uploaded with publishAt, both "completed" (GD2 needed one automatic retry after a YouTube rate limit).
+  2/3 YouTube uploads used; the third slot is left for the Wow! Signal one-time task (not uploaded yet at the time of this run).
+  Today's 15:00 Ep 2 False memory: TikTok + IG + FB scheduled 14:00 UTC, YT J4L4fz4K3ss uploaded 25 Dec (publishAt 18:00 Berlin) -> all four set.
+  Build: none. All named ideas are built and the schedule reaches 13 Jan (15 days ahead, more than 7). Video list rebuilt. vidIQ credits used: 0.
+- 2026-12-29 ~11:35 Berlin (same session, Nishant said yes): the Wow! Signal task (11:10) failed with "access denied", so the film was uploaded
+  from here: postId d6cd1033, YT qPdDwV-_j5Q, private until publishAt 3 Jan 08:00 Berlin (2027-01-03T07:00Z), "completed".
+  The draft had lost its time (scheduledFor null) and was set again before upload. 3/3 YouTube uploads used today.
+  Nishant still adds subtitles and the pinned comment in YouTube Studio. vidIQ credits used: 0.

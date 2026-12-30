@@ -1,0 +1,8 @@
+// Quick stills: node tools/shot.cjs out.jpg q t1 t2 ...   (contact sheet of single frames)
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+(async()=>{const [out,q,...ts]=process.argv.slice(2);const root=path.resolve(__dirname,'..');const T={'.html':'text/html','.js':'text/javascript','.png':'image/png'};
+const s=http.createServer((a,b)=>{const f=path.join(root,decodeURIComponent(a.url.split('?')[0]));if(!f.startsWith(root)||!fs.existsSync(f)){b.writeHead(404);return b.end()}b.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(b)}).listen(0,'127.0.0.1');await new Promise(r=>s.on('listening',r));
+const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('console',m=>['error','warning'].includes(m.type())&&console.log(m.text().slice(0,600)));p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,900)));
+await p.goto(`http://127.0.0.1:${s.address().port}/index.html?q=${q}`);await p.evaluate(()=>window.__ready);const dir=out+'.d';fs.mkdirSync(dir,{recursive:true});let i=0;
+for(const t of ts){const [u,ms]=await p.evaluate(async t=>{const a=performance.now();window.__draw(t);const c=document.getElementById('film');const u=c.toDataURL('image/jpeg',.93);return[u,performance.now()-a]},+t);process.env.V&&console.log(t,Math.round(ms)+'ms');fs.writeFileSync(`${dir}/${String(i++).padStart(4,'0')}.jpg`,Buffer.from(u.split(',')[1],'base64'))}
+await br.close();s.close()})();

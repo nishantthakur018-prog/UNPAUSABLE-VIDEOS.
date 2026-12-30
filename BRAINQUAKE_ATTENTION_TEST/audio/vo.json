@@ -1,0 +1,47 @@
+[
+ {
+  "t": 0.05,
+  "d": 2.61,
+  "text": "Count every time a cyan ball hits the floor."
+ },
+ {
+  "t": 2.75,
+  "d": 1.42,
+  "text": "Ignore the purple ones."
+ },
+ {
+  "t": 4.25,
+  "d": 1.21,
+  "text": "Now you keep counting."
+ },
+ {
+  "t": 14.05,
+  "d": 1.01,
+  "text": "Stop. How many?"
+ },
+ {
+  "t": 15.35,
+  "d": 0.78,
+  "text": "Fifteen."
+ },
+ {
+  "t": 16.15,
+  "d": 1.31,
+  "text": "But did you see the penguin?"
+ },
+ {
+  "t": 17.75,
+  "d": 2.77,
+  "text": "In a famous study, half the people missed a gorilla."
+ },
+ {
+  "t": 20.65,
+  "d": 2.37,
+  "text": "It was purple, like the balls you ignored."
+ },
+ {
+  "t": 23.1,
+  "d": 1.22,
+  "text": "Did you see it? Tell me."
+ }
+]

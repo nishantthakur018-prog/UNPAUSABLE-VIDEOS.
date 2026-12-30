@@ -1,0 +1,12 @@
+{
+  "name": "brainquake-2027-motion-v2",
+  "version": "2.0.0",
+  "description": "Give me 2026 back, version 2",
+  "private": true,
+  "scripts": {
+    "glyphs": "node tools/build_glyphs.mjs",
+    "build": "esbuild src/main.js --bundle --minify --format=iife --loader:.json=json --outfile=lib/film.js"
+  },
+  "dependencies": { "@fontsource/ibm-plex-mono": "^5.3.2", "@fontsource/inter": "^5.3.2", "esbuild": "^0.28.2", "fontkit": "*", "gsap": "^3.15.1", "hyperframes": "^0.10.69", "three": "^0.188.0" },
+  "devDependencies": { "paper": "^0.12.18" }
+}

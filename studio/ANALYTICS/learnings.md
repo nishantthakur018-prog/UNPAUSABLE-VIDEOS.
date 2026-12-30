@@ -57,3 +57,16 @@
 ## 2026-12-25 - first real numbers (all three platforms)
 - See AUTOPILOT.md 'What the numbers say' and scoreboard.csv. Main mistake: long explainers; viewers leave after 6-13 s.
 - Change now: new videos 20-35 s, question in frame 1, looping end.
+
+## 2026-12-25 - build notes from Going Down Part 3
+- Cloud render works without Blender: `pip install bpy==5.3.1` in a venv; 540x960 at 12 spp ~17 s/frame on 2 cores (690 frames ~3.3 h).
+- AgX turns bright emission pale/white: keep emission strengths around 1-2 for coloured glow (orange stays orange).
+- ffmpeg alimiter needs `level=0`, otherwise it auto-normalises to 0 dB. Use `volume=1.3,alimiter=limit=0.6:level=0`.
+- Floating needs visible lift (shadow gap): small rises read as "lying on the floor" in stills.
+
+## 2026-12-26 - evening (Instagram only)
+- "What if YOU..." space stories hold best of the 45 s videos: Jupiter 48% watched, 35% skip, 1,356 views in ~27 h. Asteroid ocean
+  had our LOWEST skip rate ever (23%) in its first 6 h, but only 36% watched: the start works, the middle loses people.
+- Christmas lights pause (20 s) at 72 h: 700 views, 61% skip, 29% watched. Pause-game format is done (niche change) and the data agrees.
+- To test next: in 45 s what-if videos, add a re-hook ("and that's not the worst part") at about 15-20 s, where asteroid likely loses people.
+  Check the asteroid's 72 h row on 29 Dec before deciding.

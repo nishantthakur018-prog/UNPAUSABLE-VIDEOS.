@@ -1,0 +1,23 @@
+{
+  "name": "brainquake-2027-motion",
+  "version": "1.0.0",
+  "description": "Give me 2026 back",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=lib/film.js",
+    "check": "hyperframes check",
+    "render": "npm run build && hyperframes render . -f 60 -o output/final/film.mp4"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.10.69",
+    "three": "^0.188.0"
+  },
+  "private": true
+}

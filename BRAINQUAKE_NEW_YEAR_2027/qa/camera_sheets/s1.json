@@ -1,0 +1,56 @@
+[
+ {
+  "frame": 0,
+  "position": [
+   0.0,
+   -15.0,
+   3.45
+  ],
+  "rotation_deg": [
+   91.0,
+   -0.0,
+   0.0
+  ],
+  "lens_mm": 50.0,
+  "focus_m": 15.0,
+  "fstop": 16.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "black frame; the lamp is one tiny point dead centre"
+ },
+ {
+  "frame": 60,
+  "position": [
+   0.0,
+   -12.6,
+   3.1
+  ],
+  "rotation_deg": [
+   90.5,
+   -0.0,
+   0.0
+  ],
+  "lens_mm": 50.0,
+  "focus_m": 12.6,
+  "fstop": 16.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "almost imperceptible creep forward under ANOTHER YEAR"
+ },
+ {
+  "frame": 150,
+  "position": [
+   0.0,
+   -6.7,
+   1.65
+  ],
+  "rotation_deg": [
+   90.9,
+   -0.0,
+   0.0
+  ],
+  "lens_mm": 42.0,
+  "focus_m": 6.7,
+  "fstop": 16.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "the pool of light is revealed, still empty"
+ }
+]

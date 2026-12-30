@@ -1,0 +1,110 @@
+[
+ {
+  "frame": 0,
+  "position": [
+   0.2,
+   -6.5,
+   1.6
+  ],
+  "rotation_deg": [
+   90.2,
+   0.0,
+   1.3
+  ],
+  "lens_mm": 42.0,
+  "focus_m": 6.48,
+  "fstop": 8.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "wide establishing: one pool of light in a dark room"
+ },
+ {
+  "frame": 60,
+  "position": [
+   0.7,
+   -5.3,
+   1.45
+  ],
+  "rotation_deg": [
+   89.7,
+   0.0,
+   0.9
+  ],
+  "lens_mm": 43.0,
+  "focus_m": 5.3,
+  "fstop": 5.6,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "slow dolly: the stranger draws us in"
+ },
+ {
+  "frame": 135,
+  "position": [
+   0.3,
+   -4.9,
+   1.35
+  ],
+  "rotation_deg": [
+   88.9,
+   -0.0,
+   2.6
+  ],
+  "lens_mm": 43.0,
+  "focus_m": 4.87,
+  "fstop": 4.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "composition shifts left and reveals the empty chair"
+ },
+ {
+  "frame": 210,
+  "position": [
+   -1.75,
+   -2.75,
+   1.42
+  ],
+  "rotation_deg": [
+   84.9,
+   -0.0,
+   -35.6
+  ],
+  "lens_mm": 40.0,
+  "focus_m": 3.77,
+  "fstop": 3.2,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "move round to the empty side: towards the viewer's own seat"
+ },
+ {
+  "frame": 270,
+  "position": [
+   -2.12,
+   -1.12,
+   1.42
+  ],
+  "rotation_deg": [
+   83.2,
+   0.0,
+   -65.2
+  ],
+  "lens_mm": 40.0,
+  "focus_m": 3.19,
+  "fstop": 3.2,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "push-in on the stranger, seen past the empty chair"
+ },
+ {
+  "frame": 330,
+  "position": [
+   -2.06,
+   -1.06,
+   1.42
+  ],
+  "rotation_deg": [
+   83.0,
+   -0.0,
+   -65.9
+  ],
+  "lens_mm": 40.0,
+  "focus_m": 3.11,
+  "fstop": 3.2,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "hold on both chairs: WILL YOU BE PROUD?"
+ }
+]

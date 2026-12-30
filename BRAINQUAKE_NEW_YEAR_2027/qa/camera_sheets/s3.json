@@ -1,0 +1,110 @@
+[
+ {
+  "frame": 0,
+  "position": [
+   1.0,
+   -4.3,
+   3.3
+  ],
+  "rotation_deg": [
+   86.8,
+   -0.0,
+   13.1
+  ],
+  "lens_mm": 80.0,
+  "focus_m": 4.42,
+  "fstop": 1.6,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "extreme close-up: sand landing"
+ },
+ {
+  "frame": 55,
+  "position": [
+   1.5,
+   -5.6,
+   3.45
+  ],
+  "rotation_deg": [
+   88.0,
+   0.0,
+   15.0
+  ],
+  "lens_mm": 70.0,
+  "focus_m": 5.81,
+  "fstop": 2.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "hold on the grain, then begin to pull back"
+ },
+ {
+  "frame": 120,
+  "position": [
+   6.6,
+   -11.5,
+   3.2
+  ],
+  "rotation_deg": [
+   104.4,
+   -0.0,
+   29.9
+  ],
+  "lens_mm": 38.0,
+  "focus_m": 13.29,
+  "fstop": 5.6,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "orbit shows the scale of the object"
+ },
+ {
+  "frame": 195,
+  "position": [
+   1.6,
+   -16.4,
+   0.95
+  ],
+  "rotation_deg": [
+   109.2,
+   -0.0,
+   7.3
+  ],
+  "lens_mm": 33.0,
+  "focus_m": 16.89,
+  "fstop": 8.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "wide: sunset and one small person"
+ },
+ {
+  "frame": 255,
+  "position": [
+   0.2,
+   -15.0,
+   1.05
+  ],
+  "rotation_deg": [
+   109.6,
+   -0.0,
+   2.7
+  ],
+  "lens_mm": 33.0,
+  "focus_m": 15.45,
+  "fstop": 8.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "push towards the glass begins"
+ },
+ {
+  "frame": 330,
+  "position": [
+   -0.2,
+   -12.0,
+   1.9
+  ],
+  "rotation_deg": [
+   108.9,
+   0.0,
+   -1.0
+  ],
+  "lens_mm": 33.0,
+  "focus_m": 12.36,
+  "fstop": 8.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "push-in: time keeps running"
+ }
+]

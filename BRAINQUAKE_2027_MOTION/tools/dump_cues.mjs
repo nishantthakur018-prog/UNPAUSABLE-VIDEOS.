@@ -1,0 +1,1 @@
+import {buildSync} from 'esbuild';import fs from 'fs';buildSync({entryPoints:['src/cues.js'],bundle:true,format:'esm',outfile:'output/cues.mjs',logLevel:'error'});const {DUR,SFX}=await import('../output/cues.mjs');fs.rmSync('output/cues.mjs');fs.writeFileSync('assets/audio/cues.json',JSON.stringify({duration:DUR,sfx:SFX},null,1));console.log(SFX.length,'sound events');

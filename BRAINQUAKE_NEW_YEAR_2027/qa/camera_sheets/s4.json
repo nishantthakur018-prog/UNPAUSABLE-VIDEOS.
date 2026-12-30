@@ -1,0 +1,182 @@
+[
+ {
+  "frame": 0,
+  "position": [
+   0.0,
+   -6.1,
+   1.45
+  ],
+  "rotation_deg": [
+   94.7,
+   -0.0,
+   0.0
+  ],
+  "lens_mm": 36.0,
+  "focus_m": 6.12,
+  "fstop": 11.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "wide and symmetrical: three equal options"
+ },
+ {
+  "frame": 60,
+  "position": [
+   0.0,
+   -5.2,
+   1.45
+  ],
+  "rotation_deg": [
+   94.9,
+   -0.0,
+   0.0
+  ],
+  "lens_mm": 36.0,
+  "focus_m": 5.22,
+  "fstop": 11.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "slow dolly towards the doors"
+ },
+ {
+  "frame": 132,
+  "position": [
+   -1.68,
+   -2.75,
+   1.45
+  ],
+  "rotation_deg": [
+   92.6,
+   0.0,
+   1.5
+  ],
+  "lens_mm": 35.0,
+  "focus_m": 4.34,
+  "fstop": 5.6,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "BODY takes the frame"
+ },
+ {
+  "frame": 172,
+  "position": [
+   -1.73,
+   -2.5,
+   1.45
+  ],
+  "rotation_deg": [
+   92.8,
+   0.0,
+   0.8
+  ],
+  "lens_mm": 35.0,
+  "focus_m": 4.48,
+  "fstop": 5.6,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "let the room be read"
+ },
+ {
+  "frame": 222,
+  "position": [
+   0.02,
+   -2.6,
+   1.45
+  ],
+  "rotation_deg": [
+   92.7,
+   0.0,
+   0.3
+  ],
+  "lens_mm": 35.0,
+  "focus_m": 4.78,
+  "fstop": 5.6,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "lateral move: MONEY"
+ },
+ {
+  "frame": 262,
+  "position": [
+   0.0,
+   -2.42,
+   1.45
+  ],
+  "rotation_deg": [
+   92.8,
+   -0.0,
+   0.0
+  ],
+  "lens_mm": 35.0,
+  "focus_m": 4.8,
+  "fstop": 5.6,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "let the room be read"
+ },
+ {
+  "frame": 312,
+  "position": [
+   1.72,
+   -2.6,
+   1.45
+  ],
+  "rotation_deg": [
+   92.7,
+   -0.0,
+   -1.0
+  ],
+  "lens_mm": 35.0,
+  "focus_m": 4.78,
+  "fstop": 5.6,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "lateral move: MIND"
+ },
+ {
+  "frame": 350,
+  "position": [
+   1.73,
+   -2.42,
+   1.45
+  ],
+  "rotation_deg": [
+   92.8,
+   0.0,
+   -0.8
+  ],
+  "lens_mm": 35.0,
+  "focus_m": 4.6,
+  "fstop": 5.6,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "let the room be read"
+ },
+ {
+  "frame": 425,
+  "position": [
+   0.0,
+   -5.35,
+   1.45
+  ],
+  "rotation_deg": [
+   94.3,
+   -0.0,
+   0.0
+  ],
+  "lens_mm": 36.0,
+  "focus_m": 5.36,
+  "fstop": 11.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "back to all three, now open: pick one to start with"
+ },
+ {
+  "frame": 480,
+  "position": [
+   0.0,
+   -5.0,
+   1.45
+  ],
+  "rotation_deg": [
+   94.6,
+   -0.0,
+   0.0
+  ],
+  "lens_mm": 36.0,
+  "focus_m": 5.02,
+  "fstop": 11.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "hold"
+ }
+]

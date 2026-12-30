@@ -1,0 +1,128 @@
+[
+ {
+  "frame": 0,
+  "position": [
+   0.55,
+   -3.46,
+   0.55
+  ],
+  "rotation_deg": [
+   100.4,
+   0.0,
+   6.7
+  ],
+  "lens_mm": 34.0,
+  "focus_m": 3.58,
+  "fstop": 4.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "low, close, behind: we stand where they stand"
+ },
+ {
+  "frame": 95,
+  "position": [
+   0.5,
+   -3.254,
+   0.55
+  ],
+  "rotation_deg": [
+   100.9,
+   0.0,
+   6.3
+  ],
+  "lens_mm": 34.0,
+  "focus_m": 3.38,
+  "fstop": 4.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "they have not moved yet"
+ },
+ {
+  "frame": 175,
+  "position": [
+   0.35,
+   -2.837,
+   0.6
+  ],
+  "rotation_deg": [
+   98.3,
+   -0.0,
+   3.6
+  ],
+  "lens_mm": 33.0,
+  "focus_m": 3.75,
+  "fstop": 5.6,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "tracking begins with the first real steps"
+ },
+ {
+  "frame": 230,
+  "position": [
+   0.2,
+   -0.937,
+   0.7
+  ],
+  "rotation_deg": [
+   96.4,
+   0.0,
+   1.5
+  ],
+  "lens_mm": 33.0,
+  "focus_m": 3.92,
+  "fstop": 5.6,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "tracking: training shoes, then the desk"
+ },
+ {
+  "frame": 310,
+  "position": [
+   0.1,
+   1.962,
+   1.0
+  ],
+  "rotation_deg": [
+   93.8,
+   0.0,
+   0.9
+  ],
+  "lens_mm": 33.0,
+  "focus_m": 4.2,
+  "fstop": 8.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "tracking: the lantern"
+ },
+ {
+  "frame": 400,
+  "position": [
+   0.0,
+   3.363,
+   3.1
+  ],
+  "rotation_deg": [
+   83.0,
+   -0.0,
+   0.0
+  ],
+  "lens_mm": 32.0,
+  "focus_m": 6.6,
+  "fstop": 11.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "crane up: the path ahead is long, and open"
+ },
+ {
+  "frame": 480,
+  "position": [
+   0.0,
+   4.961,
+   4.3
+  ],
+  "rotation_deg": [
+   81.5,
+   -0.0,
+   0.0
+  ],
+  "lens_mm": 32.0,
+  "focus_m": 8.39,
+  "fstop": 11.0,
+  "easing": "monotone cubic, eased ends",
+  "purpose": "wide, full light"
+ }
+]

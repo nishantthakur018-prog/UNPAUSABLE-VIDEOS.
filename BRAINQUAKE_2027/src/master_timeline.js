@@ -1,0 +1,2 @@
+import s1 from './scenes/scene_01_opening.js';import s2 from './scenes/scene_02_confession.js';import s3 from './scenes/scene_03_time.js';import s4 from './scenes/scene_04_question.js';import s5 from './scenes/scene_05_decision.js';import s6 from './scenes/scene_06_action.js';import s7 from './scenes/scene_07_ending.js';import {DUR} from './beat_map.js';
+export const build=ctx=>{const tl=gsap.timeline({paused:true});ctx.tl=tl;for(const s of[s1,s2,s3,s4,s5,s6,s7])s(ctx);tl.set({},{},DUR);return tl};

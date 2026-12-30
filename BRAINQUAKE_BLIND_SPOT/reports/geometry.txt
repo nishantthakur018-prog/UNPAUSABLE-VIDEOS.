@@ -1,0 +1,11 @@
+cross-dot distance 780 px of 1080
+screen width | gap  | best distance | dot fully hidden between
+small phone 62 mm                     |   45 mm | 16.1 cm | 14.3 to 18.7 cm | dot radius 0.9 deg (blind spot half height 3.75, offset 1.5 -> ok)
+normal phone 68 mm                    |   49 mm | 17.7 cm | 15.7 to 20.5 cm | dot radius 0.9 deg (blind spot half height 3.75, offset 1.5 -> ok)
+large phone 72 mm                     |   52 mm | 18.8 cm | 16.7 to 21.7 cm | dot radius 0.9 deg (blind spot half height 3.75, offset 1.5 -> ok)
+large phone, sides cropped by the app |   61 mm | 22.1 cm | 19.7 to 25.6 cm | dot radius 0.9 deg (blind spot half height 3.75, offset 1.5 -> ok)
+
+Best distance if the blind spot sits at 12, 13.5 or 15.5 degrees (people differ):
+small phone 62 mm     21.1 cm  18.7 cm  16.1 cm
+normal phone 68 mm    23.1 cm  20.5 cm  17.7 cm
+large phone 72 mm     24.5 cm  21.7 cm  18.8 cm

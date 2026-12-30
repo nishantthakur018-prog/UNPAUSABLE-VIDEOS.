@@ -1,0 +1,5 @@
+import sys,torch,soundfile as sf,time;from qwen_tts import Qwen3TTSModel
+torch.set_num_threads(4);t=time.time();m=Qwen3TTSModel.from_pretrained('m/tts',device_map='cpu',dtype=torch.bfloat16)
+I="A 27 year old American man with a natural, slightly hoarse low voice. He is exhausted and frightened, speaking very quietly and close to the microphone, almost confessing a secret late at night. Slow, with real pauses and unsteady breath. Intimate, restrained, realistic film acting. Not a narrator, not theatrical."
+X="Every night at three seventeen... someone in my town disappears. And in the morning, nobody remembers them. Last week, it was my neighbour. I knocked on his door. His wife opened. She said... she's never been married. So I started writing down the names. Tonight, I opened the notebook. The last name is in my handwriting. And it's mine. ... It's three sixteen."
+for s in map(int,sys.argv[1:]):torch.manual_seed(s);w,sr=m.generate_voice_design(text=X,language='English',instruct=I);sf.write(f'v{s}.wav',w[0],sr);print(s,round(len(w[0])/sr,1),'s of voice',round(time.time()-t),flush=True)
