@@ -2,8 +2,9 @@
 Read this first in a fresh session. Update after each stage. Keep it under one page.
 
 ## Now
-- Stage: smoking film finished. No new video started.
-- Next action: after the 31 Dec 09:37 Berlin run, check the smoking film is scheduled on YouTube. Then pick the next topic.
+- Video: "What If You Never Cut Your Hair?" Stage: plan written (`studio/HAIR/PLAN.md`). Nothing built.
+- Next action: Nishant approves the plan; then animatic. Music sites need allowing.
+- Also: after the 31 Dec 09:37 run, check the smoking film is scheduled on YouTube.
 
 ## Done
 - `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube = draft (queued for 31 Dec in `studio/AUTOPILOT.md`, on main since 30 Dec).
