@@ -40,3 +40,7 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 ## Push-up video (30 Dec)
 - Plan, test pictures and test clips done. Narrator: voice B (seed 13, sped up 1.12x), 61 s, sent to Nishant, waiting for approval.
 - Next: captions, music, sound effects, small preview of the whole video, approval, final render.
+
+## Hair video (30 Dec)
+- Full-quality final ready: studio/HAIR/final/ (1080x1920, 30 fps, 71 s, -15.5 LUFS, -1.3 dBTP). Sent to Nishant. NOT scheduled; waiting for their OK.
+- When posting, put the music credit lines from studio/HAIR/audio/CREDITS.md in the caption.
