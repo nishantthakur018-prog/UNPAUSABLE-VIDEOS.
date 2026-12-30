@@ -1,0 +1,5 @@
+import re
+s=open('/home/claude/projects/ep005/src/voice_run.py').read()
+LL=[('h','What if you never cut your hair again?',1.12,.06),('a1','It grows fifteen centimetres a year.',1.17,.22),('a2',"So after twenty years, you'd be dragging three metres behind you.",1.18,.16),('b',"But you won't.",1.02,.38),('c','Because every hair on your head has a timer.',1.12,.30),('d1','It grows for two to six years.',1.14,.24),('d2','Then it lets go, and falls out.',1.10,.18),('e','About a hundred of yours will do that today.',1.16,.26),('f','And each new hair starts again, from zero.',1.14,.22),('g','So for most people, hair stops by itself, around the waist at most.',1.17,.26),('i1',"But one woman's timer barely stopped.",1.12,.34),('i2',"Her hair reached five point six metres. That's longer than a car.",1.15,.20),('j','So, where would yours stop?',1.06,.34)]
+a=s.index('LL=');b=s.index('\nP=[]');s=s[:a]+'LL='+repr(LL)+s[b:];s=s.replace("pe+.7)","pe+.55)").replace("pe+.7)","pe+.55)").replace("'../audio/","'audio/")
+exec(s)
