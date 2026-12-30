@@ -27,7 +27,7 @@ for p in sorted(glob.glob(IN + '/[0-9]*.png')):
             for c in s['cards']:
                 if u >= c[0]: on[(c[1], c[2])] = c
             for c in on.values():
-                age = (u - c[0]) * (s['t1'] - s['t0']); f = font(int(w * .062 * pop(age))); x, y = c[1] * w, c[2] * h; tw = d.textlength(c[3], font=f); tw2 = tw / 2 + w * .035; x = min(max(x, tw2 + 4), w - tw2 - 4)
+                age = (u - c[0]) * (s['t1'] - s['t0']); f = font(int(w * .062 * pop(age if t > .3 else .22))); x, y = c[1] * w, c[2] * h; tw = d.textlength(c[3], font=f); tw2 = tw / 2 + w * .035; x = min(max(x, tw2 + 4), w - tw2 - 4)
                 d.rounded_rectangle((x - tw2, y - h * .03, x + tw2, y + h * .03), radius=12, fill=(248, 249, 252)); d.text((x, y), c[3], font=f, fill=(14, 18, 28), anchor='mm')
     for g in G:
         if g[1] <= t < g[2]:
