@@ -30,11 +30,13 @@ def gym(window, wpow, key, rim):
         x = -2.2 + i * 2.2; cube('win%d' % i, (1.5, .05, 1.6), (x, 4.42, 3.3), emis('winm', window, wpow), 0)
         for dx in (-.38, 0, .38): cube('bar%d%d' % (i, int(dx * 100)), (.035, .07, 1.62), (x + dx, 4.38, 3.3), mat('frame', hexc('14161A'), .4, metal=.8), .006)
     area('key', (2.6, -2.4, 2.8), (0, -.6, .3), 1.3, 190, key); area('rim', (-2.6, 1.6, 2.0), (0, -.6, .4), .7, 230, rim); area('fill', (-2, -2.5, .9), (0, -.6, .3), 2.5, 16, ICE)
-def plates(x, y, n, r=.27, lean=.012):
-    iron = mat('iron', hexc('2B2C2F'), .42, metal=.85, bump=(60., .25, 'noise')); z = 0
+def ring(name, r, minor, loc, m, rot=(0, 0, 0)):
+    return tube(name, [(r * np.cos(a), r * np.sin(a), 0) for a in np.linspace(0, 2 * np.pi, 65)], minor, m), loc, rot
+def plates(x, y, n, r=.25, lean=.02):
+    iron = mat('iron', hexc('34363B'), .38, metal=.85, bump=(60., .2, 'noise')); edge = mat('edge_', hexc('8A8F96'), .25, metal=1); z = 0
     for i in range(n):
-        d = .055; dx, dy = R.normal(0, lean, 2); cyl('pl%d_%d' % (int(x * 100), i), r * (1, .9, 1.04, .8)[i % 4], d * .82, (x + dx, y + dy, z + d / 2), iron)
-        cyl('hub%d_%d' % (int(x * 100), i), .07, d + .004, (x + dx, y + dy, z + d / 2), mat('hub', hexc('6A6E74'), .3, metal=1)); z += d + .004
+        d = .052; rr = r * (1, .86, 1.05, .76)[i % 4]; dx, dy = R.normal(0, lean, 2); c = (x + dx, y + dy, z + d / 2); k = '%d_%d' % (int(x * 100), i)
+        cyl('pl' + k, rr, d * .62, c, iron); o, _, _ = ring('rim' + k, rr - .012, d * .36, c, iron); o.location = c; h, _, _ = ring('hr' + k, .062, .011, c, edge); h.location = (c[0], c[1], c[2] + d * .3); cyl('hub' + k, .05, d, c, iron); z += d + .014
 def athlete():
     """Sports_Male_04 with the kit turned charcoal (skin stays as it is)"""
     p = P.Person('Sports_Male_04', group='Professions')
@@ -53,16 +55,20 @@ def disc(x, y, r, yaw):
     for rr, d, off, col, rough in ((r, .06, 0, '33353A', .4), (r * .86, .01, .031, '222327', .5), (r * .34, .02, .035, '3A3D43', .35), (.035, .025, .04, 'B9BEC6', .2)):
         cyl('d%d_%d' % (int(x * 100), int(rr * 1000)), rr, d, Vector((x, y, r)) + n * off, mat('d' + col, hexc(col), rough, metal=.9), rot)
 def man(phi, low):
+    p = athlete(); pose(p, phi, low); return p
+def pose(p, phi, low):
     """push-up pose: phi = body angle above the floor, low = 0 (arms straight) .. 1 (chest down)"""
-    p = athlete(); th = np.radians(90 - phi); p.top.rotation_euler = (th, 0, 0); p.top.location = (0, .55, .13); bpy.context.view_layer.update(); inv = p.top.matrix_world.to_3x3().inverted()
+    p.reset(); th = np.radians(90 - phi); p.top.rotation_euler = (th, 0, 0); p.top.location = (0, .55, .13); bpy.context.view_layer.update(); inv = p.top.matrix_world.to_3x3().inverted()
+    if not hasattr(p, 'hands'): p.hands = {d: np.array((np.sign(p.pos(d + ' UpperArm').x) * .27, p.pos(d + ' UpperArm').y - .02, .05)) for d in 'LR'}     # planted once
     for side in 'LR':
         sh = np.array(p.pos(side + ' UpperArm')); el = np.array(p.pos(side + ' Forearm')); wr = np.array(p.pos(side + ' Hand')); a = np.linalg.norm(el - sh); b = np.linalg.norm(wr - el); sx = np.sign(sh[0])
-        hand = np.array((sh[0] + sx * (.09 + .03 * low), sh[1] + .02, .055)); d = hand - sh; L = min(np.linalg.norm(d), a + b - 1e-3); u = d / np.linalg.norm(d)
+        hand = p.hands[side]; d = hand - sh; L = min(np.linalg.norm(d), a + b - 1e-3); u = d / np.linalg.norm(d)
         x = (a * a - b * b + L * L) / (2 * L); h = np.sqrt(max(a * a - x * x, 0)); pole = np.array((sx * .75, .65, .1)); pole -= u * pole.dot(u); pole /= np.linalg.norm(pole)
         elbow = sh + u * x + pole * h; p.aim(side + ' UpperArm', side + ' Forearm', inv @ Vector(elbow - sh)); p.aim(side + ' Forearm', side + ' Hand', inv @ Vector(hand - np.array(p.pos(side + ' Forearm'))))
         p.aim(side + ' Hand', side + ' Finger2', inv @ Vector((sx * .1, -1, -.12)))
     for n, k in (('Neck', -.3), ('Head', -.35)): p.turn(n, (1, 0, 0), k)
-    p.face(brow=-.6 * low, jaw=.08 * low); return p
+    p.face(brow=-.6 * low, jaw=.08 * low)
+    if abs(np.array(p.pos('L Hand'))[2] - .05) > .03: print('HAND OFF FLOOR', np.array(p.pos('L Hand')).round(2))
 
 # ---------- anatomy (BodyParts3D, millimetres, front = -y) ----------
 def stl(f):
@@ -85,16 +91,25 @@ def anatomy():
         if g == 'skin': o.visible_shadow = False
 
 def s1():
-    gym((.25, .5, .9), 1.1, AM, CY); man(8, 1); area('face', (1.2, -2.6, 1.3), (0, -.9, .35), .8, 28, hexc('FFD9A0')); area('pl', (1.6, -.8, 2.6), (-.4, 1.0, .9), 1.0, 90, ICE); plates(-.85, .1, 24); plates(-.55, 1.05, 34); plates(.05, 1.6, 40)
-    disc(-.62, -.35, .3, np.radians(58)); disc(-.82, -.02, .25, np.radians(48))
+    gym((.25, .5, .9), 1.1, AM, CY); man(8, 1); area('face', (1.2, -2.6, 1.3), (0, -.9, .35), .8, 28, hexc('FFD9A0')); area('pl', (1.6, -.8, 2.6), (-.4, 1.0, .9), 1.0, 90, ICE); plates(-.95, .15, 17); plates(-.72, 1.0, 25); plates(-.25, 1.45, 29)
+    disc(-.5, -.5, .28, np.radians(55)); disc(.62, -.05, .24, np.radians(40))
     area('edge', (-1.8, -.9, 2.4), (-.6, .9, .9), .5, 80, ICE)
-    cam((2.45, -2.55, .66), (-.06, -.62, .5), 56, focus=(0, -.6, .35), fstop=2.4)
+    m = P.ALL[-1]
+    def upd(u):
+        low = .5 + .5 * np.cos(np.pi * min(1, u * 1.15)); pose(m, 8 + 8 * (1 - low), low); k = u * u * (3 - 2 * u)
+        cam((2.65 - .4 * k, -2.75 + .4 * k, .7), (-.1, -.55, .52), 52, focus=(0, -.6, .35), fstop=2.4)
+    upd(0); return upd
 def s5():
     world(MID, .35); anatomy()
     area('k', (1.2, -1.4, -1.0), (0, -.3, 0), 1.2, 30, ICE); area('r', (-1.3, .4, 1.2), (0, -.3, 0), .8, 60, VI); area('a', (-1, -1.2, -.4), (0, -.3, 0), .6, 14, AM)
     for i in range(160):
         p = R.uniform((-1.4, -1.4, -1), (1.4, 1.6, 1)); ball('d%d' % i, R.uniform(.001, .004), p + (0, 1.2, 0), emis('dust', CY, 1.5))
-    cam((.62, -1.55, -.95), (0, -.26, -.03), 52, roll=0, focus=(0, -.4, -.05), fstop=2.0)
+    mats = [bpy.data.materials[n].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'] for n in ('pec', 'tri', 'delt')]
+    def upd(u):
+        for i, e in enumerate(mats): k = np.clip((u - .1 - .22 * i) / .15, 0, 1); e.default_value = .04 + (.55, .9, .9)[i] * k
+        a = np.radians(-12 + 30 * u * u * (3 - 2 * u)); d = np.array((.62, -1.29, -.92)) * (1.08 - .12 * u); d = (d[0] * np.cos(a) - d[1] * np.sin(a), d[0] * np.sin(a) + d[1] * np.cos(a), d[2])
+        cam((d[0], -.26 + d[1], -.03 + d[2]), (0, -.26, -.03), 52, focus=(0, -.4, -.05), fstop=2.0)
+    upd(.8); return upd
 def s7():
     world(hexc('12070C'), .7)
     live = mat('fib', (.32, .035, .04), .36, sss=.5, ssss=.03, coat=.3, bump=(38., .5, 'noise')); tired = mat('fib2', (.09, .015, .045), .5, sss=.4, ssss=.02, bump=(38., .5, 'noise'))
@@ -114,7 +129,12 @@ def s7():
             k += 1
     for i in range(260): ball('p%d' % i, R.uniform(.003, .012), R.uniform((-.6, -.3, -.6), (.6, 5, .6)), emis('pm', AM, 2.5))
     area('k', (.3, -.6, .45), (0, 2, 0), .4, 22, AM); area('m', (-.3, 2.4, .3), (0, 2.6, -.4), .3, 30, ICE); area('v', (.0, 6.5, 0), (0, 0, 0), .5, 140, VI); area('r', (-.45, .9, -.3), (.6, 1.6, .2), .3, 14, CY)
-    cam((0, -.75, .04), (.03, 3, -.02), 24, focus=(.3, 1.0, -.2), fstop=.9)
+    dust = [o for o in bpy.data.objects if o.name.startswith('p')]; base = [o.location.copy() for o in dust]
+    def upd(u):
+        y = -.75 + 1.5 * u
+        for i, (o, b) in enumerate(zip(dust, base)): o.location = b + Vector((.02 * np.sin(6 * u + i), -.35 * u, .02 * np.cos(5 * u + i)))
+        cam((.02 * np.sin(3 * u), y, .04), (.03, y + 3.75, -.02), 24, roll=.25 * u, focus=(.3, y + 1.7, -.2), fstop=.9)
+    upd(0); return upd
 def s9():
     world(NAVY, .35)
     sheet = mat('sheet', hexc('45587A'), .9, sheen=.3, bump=(7., .5, 'noise')); blanket = mat('blanket', hexc('1B2A45'), .95, sheen=.4, bump=(5., .9, 'noise')); wood = mat('wood', hexc('2A1D16'), .6)
@@ -127,24 +147,40 @@ def s9():
         for e in ('BlinkTop',):
             b = p.bone(side + 'Eye' + e); b.location += b.bone.matrix_local.to_3x3().inverted() @ (p.arm.matrix_world.to_3x3().inverted() @ Vector((0, -1, 0))).normalized() * (.008 / p.arm.scale[0])
     bpy.context.view_layer.update()
-    nx, ny = 60, 70; X, Y = np.meshgrid(np.linspace(-.84, .84, nx), np.linspace(-1.2, .28, ny)); Z = .645 + .29 * np.exp(-(X / .27) ** 4) + .012 * np.sin(Y * 11 + X * 5) * np.sin(X * 7) - .14 * np.clip((np.abs(X) - .7) / .14, 0, 1)
+    nx, ny = 60, 70; X, Y = np.meshgrid(np.linspace(-.84, .84, nx), np.linspace(-1.2, .28, ny)); Z = .645 + .29 * np.exp(-(X / .27) ** 4) + .1 * np.exp(-((Y + .86) / .22) ** 2) * np.exp(-(X / .36) ** 4) + .012 * np.sin(Y * 11 + X * 5) * np.sin(X * 7) - .14 * np.clip((np.abs(X) - .7) / .14, 0, 1)
     v = np.stack((X, Y, Z), 2).reshape(-1, 3); i = np.arange(nx * ny).reshape(ny, nx); f = np.stack((i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]), 2).reshape(-1, 4); obj('blanket', v, f, blanket)
-    g = emis('strand', CY, 5); g2 = emis('strand2', VI, 5)
-    for k in range(3):
-        t = np.linspace(0, 1, 90); a = k * 2.1
-        for off, m in ((0, g), (np.pi, g2)):
-            pts = np.stack((.17 * (k - 1) + .05 * np.cos(t * 13 + a + off), .3 + .05 * np.sin(t * 13 + a + off), .98 + t * (.42 - .08 * abs(k - 1))), 1); tube('s%d%d' % (k, int(off)), pts, .0045 * 1.0, m)
+    g = mat('grow', (.6, .07, .04), .35, emit=1.1, sss=.3, ssss=.01); g2 = mat('grow2', VI, .35, emit=3.5); strands = []
+    for k in range(7):
+        a = k * .9; rr = 0 if k == 6 else .075; ox, oz = rr * np.cos(a), rr * np.sin(a); x = np.linspace(-.27, .27, 40); sw = 1 + .35 * np.cos(np.pi * x / .54)
+        o = tube('st%d' % k, np.stack((x * .8 - .05, .02 + ox * sw * .8, 1.14 + oz * sw), 1), .02, g); strands.append(o)
+        for j, xx in enumerate(np.linspace(-.2, .2, 7)):
+            sc = 1 + .35 * np.cos(np.pi * xx / .54); tube('bd%d_%d' % (k, j), [(xx * .8 - .05, .02 + ox * sc * .8 + .022 * np.cos(t), 1.14 + oz * sc + .022 * np.sin(t)) for t in np.linspace(0, 6.3, 20)], .0022, g2)
     for i in range(70): ball('p%d' % i, R.uniform(.002, .005), R.uniform((-.3, .05, .95), (.3, .55, 1.4)), emis('pm', CY, 4))
     cube('window', (1.0, .05, 1.1), (-1.25, 1.78, 2.1), emis('moon', hexc('7FA8E8'), 1.6), 0)
     for dx in (0,): cube('mull', (.04, .07, 1.12), (-1.25, 1.74, 2.1), wood, 0); cube('mull2', (1.02, .07, .04), (-1.25, 1.74, 2.1), wood, 0)
     area('moonl', (-2.0, .4, 2.6), (0, .2, .8), .7, 80, hexc('8FB4F0')); area('warm', (1.9, -1.0, 1.5), (0, .3, .8), .9, 14, AM); area('rim', (1.2, 1.5, 1.6), (0, .6, .8), .4, 30, VI)
-    cam((1.75, -2.05, 2.35), (-.05, .12, .9), 42, focus=(0, .6, .9), fstop=2.2)
+    bands = [o for o in bpy.data.objects if o.name.startswith('bd')]
+    def upd(u):
+        k = u * u * (3 - 2 * u)
+        for i, o in enumerate(strands): o.data.bevel_factor_end = min(1, .25 + 1.1 * k + .03 * i); o.data.bevel_depth = .012 + .01 * k
+        for o in bands: o.hide_render = (int(o.name.split('_')[1]) / 7) > .25 + 1.1 * k
+        cam((1.85 - .35 * k, -2.2 + .3 * k, 2.55 - .4 * k), (-.02, .15, .93), 45, focus=(0, .4, 1.1), fstop=2.2)
+    upd(1); return upd
 def s17():
     gym(hexc('FFC98A'), 5.5, hexc('FFD2A0'), hexc('FF9E57')); man(16, 0); plates(-1.9, 1.9, 9); plates(1.9, 2.6, 6)
     area('sun', (-1.0, 4.0, 3.6), (0, -.6, .2), .5, 520, hexc('FFB26B'))
     for i in range(350): ball('d%d' % i, R.uniform(.0015, .0045), R.uniform((-2, -1.5, .2), (2, 3.5, 3.2)), emis('dust', hexc('FFD9A8'), 2.2))
-    cam((2.3, -3.7, 1.35), (-.05, -.2, .85), 46, focus=(0, -.5, .4), fstop=2.2)
+    m = P.ALL[-1]
+    def upd(u):
+        low = .5 + .5 * np.cos(np.pi * min(1, u * 1.3)); pose(m, 8 + 7.5 * (1 - low), low); k = u * u * (3 - 2 * u)
+        cam((1.7 + .9 * k, -2.9 - 1.2 * k, 1.0 + .6 * k), (-.05, -.3, .7 + .25 * k), 46, focus=(0, -.5, .4), fstop=2.2)
+    upd(.8); return upd
 
 SHOTS = {'1': s1, '5': s5, '7': s7, '9': s9, '17': s17}
 for n in (A[4].split(',') if len(A) > 4 else SHOTS):
-    s = start(W, W * 16 // 9, SPP); P.ALL.clear(); SHOTS[n](); shoot('%s/shot%s.png' % (OUT, n)); print('DONE', n, flush=True)
+    s = start(W, W * 16 // 9, SPP); P.ALL.clear(); upd = SHOTS[n](); N = int(os.environ.get('CLIP', '0'))
+    if not N: shoot('%s/shot%s.png' % (OUT, n))
+    for f in range(N):
+        d = '%s/c%s_%04d.png' % (OUT, n, f)
+        if not os.path.exists(d): upd(f / (N - 1)); shoot(d)
+    print('DONE', n, flush=True)
