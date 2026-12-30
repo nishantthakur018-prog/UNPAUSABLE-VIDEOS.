@@ -36,10 +36,10 @@ def tag(im, txt, p, dx, dy, t, t0, t1, col=CY):
     """small label with a thin line to the real 3D point p (0..1 screen, y up)"""
     if not p or t < t0 or t > t1 + .2: return
     q = eo(t0, t0 + .35, t); al = ss(t0, t0 + .1, t) * (1 - ss(t1, t1 + .15, t)); x, y = p[0] * WD, (1 - p[1]) * HT; ex, ey = x + dx * K * q, y + dy * K * q; o = Image.new('RGBA', im.size); d = ImageDraw.Draw(o); c = (*col, int(255 * al)); d.line([(x, y), (ex, ey)], fill=c, width=max(1, round(3.4 * K))); r = 8 * K; d.ellipse([x - r, y - r, x + r, y + r], fill=c); im.alpha_composite(o)
-    a = word(txt, 'mono', 36, 600, col); sx = 1 if dx > 0 else -1; cx = ex + sx * (a[1] / 2 + 12 * K); cx = min(max(cx, a[1] / 2 + 40 * K), WD - a[1] / 2 - 40 * K); paste(im, a[0], cx, ey, 1, al * ss(t0 + .12, t0 + .3, t))
+    a = word(txt, 'mono', 42, 600, col); sx = 1 if dx > 0 else -1; cx = ex + sx * (a[1] / 2 + 12 * K); cx = min(max(cx, a[1] / 2 + 40 * K), WD - a[1] / 2 - 40 * K); paste(im, a[0], cx, ey, 1, al * ss(t0 + .12, t0 + .3, t))
 def dot(im, x, y, col, txt, t, t0, t1):
     if t < t0 or t > t1 + .2: return
-    al = ss(t0, t0 + .2, t) * (1 - ss(t1, t1 + .15, t)); o = Image.new('RGBA', im.size); d = ImageDraw.Draw(o); r = 15 * K; d.ellipse([x * K - r, y * K - r, x * K + r, y * K + r], fill=(*col, int(255 * al)), outline=(*NV, int(255 * al)), width=2); im.alpha_composite(o); a = word(txt, 'mono', 34, 600, IC); paste(im, a[0], (x + 34) * K + a[1] / 2, y * K, 1, al)
+    al = ss(t0, t0 + .2, t) * (1 - ss(t1, t1 + .15, t)); o = Image.new('RGBA', im.size); d = ImageDraw.Draw(o); r = 15 * K; d.ellipse([x * K - r, y * K - r, x * K + r, y * K + r], fill=(*col, int(255 * al)), outline=(*NV, int(255 * al)), width=2); im.alpha_composite(o); a = word(txt, 'mono', 40, 600, IC); paste(im, a[0], (x + 34) * K + a[1] / 2, y * K, 1, al)
 @lru_cache(4)
 def triangle(s, col):
     S = 4; n = round(s * K) * S; p = n // 6; im = Image.new('RGBA', (n + 2 * p, n + 2 * p)); d = ImageDraw.Draw(im); c = im.width / 2; h = n * .87; y0 = p + n * .06; P = [(c, y0), (c + n / 2, y0 + h), (c - n / 2, y0 + h)]; r = n * .075
@@ -97,7 +97,7 @@ def frame(f):
     if 1.35 < t < e0 + .2: paste(im, triangle(150, AM), 930 * K, 330 * K, back(1.35, .3, t) * (1 + .05 * math.sin(t * 9)), 1 - ss(e0, e0 + .15, t), 8)
     # inside
     a = CUT[0]; HL('WHAT HAPPENS INSIDE', 165, a + .5, CUT[1] - .22, s=84); HL('YOUR BODY?', 262, a + .75, CUT[1] - .22, s=104, col=CY)
-    for n, p, dx, dy, d_ in (('WINDPIPE', 'pipe', 250, -40, 1.3), ('LUNGS', 'lung', -110, 330, 1.7), ('HEART', 'heart', 190, 330, 2.1)): tag(im, n, mk.get(p) if a < t < CUT[1] else None, dx, dy, t, a + d_, CUT[1] - .22)
+    for n, p, dx, dy, d_ in (('WINDPIPE', 'pipe', 250, -40, 1.3), ('LUNGS', 'lung', -60, 205, 1.7), ('HEART', 'heart', 215, -150, 2.1)): tag(im, n, mk.get(p) if a < t < CUT[1] else None, dx, dy, t, a + d_, CUT[1] - .22)
     HL('TOXIC SMOKE', 165, wt('toxic', 3) - .1, W['and_lungs'] - .12, s=112, hot={'TOXIC': AM}); HL('+ NICOTINE EXPOSURE', 270, wt('nicotine', 3) - .1, W['and_lungs'] - .12, s=66, col=AM)
     HL('NOT IMPRESSED.', 180, wt('definitely', 3), CUT[2] - .2, s=104, col=IC)
     # nicotine
