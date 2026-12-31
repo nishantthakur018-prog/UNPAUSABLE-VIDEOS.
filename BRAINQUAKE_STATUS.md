@@ -53,3 +53,7 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 ## Push-up video: FINISHED (31 Dec 2026)
 `studio/PUSHUPS/final/BRAINQUAKE_100_pushups_1080x1920.mp4` (61.5 s, -15.1 LUFS, -1.4 dBTP). Not scheduled; waits for Nishant. Credits: `studio/PUSHUPS/CREDITS.md`.
 Lake Nyos: map/transition sample sent; waits for Nishant's OK on the look.
+
+## Push-up post (31 Dec 2026)
+TikTok, Instagram, Facebook: SCHEDULED 16 Jan 2027 15:00 Berlin. postId d4ecb01a-fa9d-448d-b5b8-af4f226020f9.
+YouTube: saved draft only (publicationId c661ea83-584c-40b2-9ec2-b3dd0db9d9d6, publishAt 2027-01-16T15:00+01:00, public). Today's 3 uploads were used; publish it after 09:00 Berlin on 1 Jan or later.
