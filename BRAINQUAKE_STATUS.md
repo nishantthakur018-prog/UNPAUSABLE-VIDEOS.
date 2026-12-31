@@ -4,7 +4,7 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 ## Now
 - Stage: smoking film and 100 push-ups video finished. Lake Nyos long documentary in production (narration done).
 - Hair: the 29 s film stays scheduled 15 Jan (1 Jan run uploads it to YouTube). The 71 s version was deleted on Nishant's word.
-- Next action: build the Lake Nyos scenes. Push-up: YouTube upload still pending (see handoff below).
+- Next action: Nishant watches the Lake Nyos preview; after OK, final 1080p render. Push-up: YouTube upload still pending (see handoff below).
 
 ## Done
 - `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube 06poNzc8BUE uploaded 31 Dec, goes live 14 Jan 15:00.
@@ -68,3 +68,8 @@ Now: full narration (`studio/NYOS/narrate.py`, chunks in scratchpad nyos/vo). Ne
 - Pending: upload push-up video to YouTube (postId d4ecb01a-fa9d-448d-b5b8-af4f226020f9, publicationId c661ea83-584c-40b2-9ec2-b3dd0db9d9d6, 16 Jan 15:00 Berlin, public).
 - Lake Nyos: narration DONE (12 min 10 s), saved in `studio/NYOS/audio/narration.mp3` + `times.json`; transcript check OK, not yet listened to. NEXT: build scenes per chapter (look in `studio/NYOS/APPROVAL.md`, no faces on molecules), music, SFX, captions, render straight into ffmpeg.
 - Idea waiting for Nishant: "Would you press a button that deletes every mosquito?" short.
+
+## Lake Nyos preview (31 Dec 2026)
+All scenes built (`studio/NYOS/film.py`, `scenes.py`, `kit2d.py`, `plates.py`, `mix.py`). Narration re-recorded (old file was never saved) and now in git: `audio/narration.mp3`.
+Preview 360p, 12 min 14 s, sent for approval. Not final, not scheduled. 3D plates and preview live in the scratchpad: `plates.py <dir> bulge 75`, `plates.py <dir> stills`.
+Final: `mix.py`, then `K=1.5 PLATES=<dir> film.py audio/times.json video out.mp4 mix.wav 30` (bulge plates should be re-rendered at 1920 first).

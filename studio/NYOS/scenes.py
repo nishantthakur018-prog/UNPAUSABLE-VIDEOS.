@@ -96,7 +96,7 @@ def map_(t, D, path=((18, 3, 8.2), (12, 6, 45), (10.6, 6.2, 190)), hi=('Cameroon
     for name in hi:
         q = {'Cameroon': (13.0, 4.6), 'Rwanda': (29.9, -2.0), 'Dem. Rep. Congo': (27.3, -1.5)}.get(name)
         if q and k > 14: p.mono(*P(q), name.upper().replace('DEM. REP. CONGO', 'D.R. CONGO'), 26, CY)
-    if k < 14: p.mono(*P((19, 10)), 'AFRICA', 36, ICE)
+    if k < 14: p.mono(*P((24, 17)), 'AFRICA', 36, ICE)
     if link:
         w = ease((t - 1.2) / 1.5); a, b = PLACES[link[0]], PLACES[link[1]]
         p.line([P(a), P((a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w))], AMB, 5)
