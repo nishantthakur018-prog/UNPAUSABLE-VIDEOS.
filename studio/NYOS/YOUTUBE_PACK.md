@@ -16,7 +16,7 @@ C stays: it is already recorded and follows the hook rules (moving picture at 0 
 
 ## Thumbnails
 `thumbs/thumb-a.jpg` IT WAS INVISIBLE, `thumb-b.jpg` LOADED LAKE, `thumb-c.jpg` WHY IS IT RED?
-In YouTube Studio: Thumbnail, Test & compare, add all three. The pale cloud on A is drawn for illustration.
+Nishant chose C (31 Dec 2026): use `thumb-c.jpg` as the thumbnail. The pale cloud on A is drawn for illustration.
 
 ## Paper collage clip (9:16, 4.4 s teaser)
 `vox/nyos_vox.mp4`, built from `vox/nyos.vox.json` + `vox/nyos.html`. A model, not a map.

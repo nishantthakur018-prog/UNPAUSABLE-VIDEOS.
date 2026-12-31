@@ -75,4 +75,4 @@ Preview 360p, 12 min 14 s, sent for approval. Not final, not scheduled. 3D plate
 Final: `mix.py`, then `K=1.5 PLATES=<dir> film.py audio/times.json video out.mp4 mix.wav 30` (bulge plates should be re-rendered at 1920 first).
 
 ## Lake Nyos extras (31 Dec 2026)
-Hooks, thumbnails and a 4.4 s paper-collage teaser: `studio/NYOS/YOUTUBE_PACK.md`. Teaser not posted or scheduled. Preview of the long video still waits for Nishant.
+Hooks, thumbnails and a 4.4 s paper-collage teaser: `studio/NYOS/YOUTUBE_PACK.md`. Thumbnail chosen: C (`thumbs/thumb-c.jpg`). Teaser not posted or scheduled. Preview of the long video still waits for Nishant.
