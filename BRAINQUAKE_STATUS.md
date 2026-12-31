@@ -46,3 +46,6 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 - When posting, put the music credit lines from studio/HAIR/audio/CREDITS.md in the caption.
 - 31 Dec: small preview (360x640, 61.5 s, all 18 shots, captions, music, effects) sent to Nishant. Waiting for comments before the 1080x1920 render.
 - 31 Dec: Nishant listened and approved the preview ("everything is perfect"). Full 1080x1920 render running (studio/PUSHUPS/src/final.sh). Not scheduled.
+
+## Lake Nyos long video (31 Dec)
+- Script + approval package: studio/NYOS/ (music: 4 Scott Buckley tracks saved). Next, after the push-up render: narrator sample, 5 hero shots, caption preview. No full production before Nishant approves.

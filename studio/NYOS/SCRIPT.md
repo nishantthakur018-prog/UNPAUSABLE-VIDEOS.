@@ -33,28 +33,28 @@ In August 1986 it killed about one thousand seven hundred people in a single nig
 There was no fire. No flood. No blast that flattened houses. Many of them never even woke up.
 So what came out of the water? The answer is something you breathe out right now. And a far bigger lake, with around two million people living beside it, is holding gas right now.
 
-### 0:40 The night
+### 0:38 The night
 [Map zoom: Africa, Cameroon, the north-west highlands. A round lake inside steep rock.]
 Lake Nyos sits in the green highlands of north-west Cameroon. It is small, under two kilometres long. But it is deep: more than two hundred metres, deeper than many towers are tall. It fills a crater blasted out by an old volcanic explosion.
 [Valleys below, villages, cattle, evening light.]
 Below it, valleys run down to villages, farms and cattle. On the evening of the twenty-first of August, people ate, talked and went to bed.
 [Clock: about 9 p.m. A low rumble. Windows do not break.]
-Around nine o'clock some heard a rumbling. A few, higher up, heard bubbling from the direction of the lake. Then a cloud began to pour over the edge.
+Around nine o'clock some heard a rumbling. One person on high ground reported bubbling from the direction of the lake. Then a cloud began to pour over the edge.
 You could not have fought it, because you might not have seen it.
 [Lamp flame shrinking and dying, no people shown.]
-People nearby became dizzy and collapsed. Flames went out. Some who survived woke many hours later, weak and confused, unable to understand why everyone around them was silent.
+People nearby became dizzy and collapsed. Flames went out. Some who survived woke between six and thirty-six hours later, many to find their oil lamps had gone out, unable to understand why everything around them was silent.
 [Sunrise. An empty, quiet valley. Still grass. Birds gone.]
-By morning there was a strange silence. No birdsong. No insects. About three and a half thousand farm animals lay dead. The trees and houses stood exactly as before.
+By morning there was a strange silence. No birdsong. No insects. Thousands of farm animals lay dead. The trees and houses stood exactly as before.
 That is the clue that makes this case so strange. Whatever it was, it left the buildings alone and took only the things that breathe.
 
-### 2:10 The detectives
+### 2:08 The detectives
 [Three cards: DISEASE? WEAPON? VOLCANO?]
 News travelled slowly from the valleys. When scientists from several countries arrived, they had a list of suspects.
 A disease? No disease drops people and animals over many kilometres within hours.
 A weapon? There was no sign of one.
 A volcanic eruption? That seemed likely. The lake is in a volcano's crater. But there was no lava, no layer of fresh ash, and the lake had not boiled away.
 [The lake, now rusty red.]
-Then there was the lake itself. It had been clear and blue. Now its surface was a dull rusty red. The water level had dropped by about a metre. And on one shore, plants had been torn away high above the water, as if a huge wave had struck.
+Then there was the lake itself. It had been clear and blue. Now its surface was a dull rusty red. The water level had dropped by about a metre. And on the southern shore, plants had been damaged about twenty-five metres up, as if a huge wave had struck.
 [Water sample. Bubbles race out of it.]
 The answer was in the water. Samples from the depths fizzed as they were raised. The lake was loaded with carbon dioxide.
 Carbon dioxide. The gas in fizzy drinks. The gas leaving your lungs as you watch this. How does something so ordinary wipe out a valley?
@@ -67,7 +67,7 @@ It meets underground water and dissolves. That fizzy water then seeps into the b
 Slowly. Quietly. Year after year. No eruption is needed. The volcano doesn't have to do anything dramatic. It only has to keep leaking.
 But here is the problem. Gas in water normally makes bubbles, and bubbles rise. So why didn't it all fizz out, a little at a time, and drift away harmlessly?
 
-### 4:25 Pressure
+### 4:20 Pressure
 [A sealed soda bottle. Still liquid. Then the cap twists: foam.]
 Look at a closed bottle of soda. You see no bubbles. The gas is there, hidden, dissolved in the liquid. It stays hidden because the bottle is under pressure.
 Open the cap and the pressure drops. The water can no longer hold all that gas, and out it rushes.
@@ -79,7 +79,7 @@ The lake's own weight was the bottle cap.
 And there is one number that matters. At each depth there is a limit to how much gas the water can hold. Stay under it and nothing happens. Reach it, and bubbles form.
 Which raises a question. Lakes all over the world sit on leaky ground. Why don't they all do this?
 
-### 5:45 Layers
+### 5:41 Layers
 [A temperate lake through the seasons: cold water sinks, the whole lake stirs.]
 In many lakes, the water turns over. In places with real winters, the surface gets cold and heavy, sinks, and stirs the whole lake. Deep water comes up, releases whatever gas it has collected, and goes back down. The bottle gets opened gently, again and again.
 [A tropical lake: warm light layer on top, dense dark layer below, a line between.]
@@ -88,7 +88,7 @@ The two layers barely touch. So the gas had nowhere to go. It kept building, per
 The lake looked perfectly peaceful. It was loading.
 And to set it off, something only had to push some of that deep water upward. What did?
 
-### 7:00 The trigger
+### 6:39 The trigger
 [Three panels.]
 Here is the honest answer: nobody knows for certain.
 The leading idea is a landslide. A chunk of the steep crater wall falls in, sinks, and shoves deep water up.
@@ -98,7 +98,7 @@ A third idea is a small volcanic event on the lake bed. Some researchers argued 
 Or the gas simply reached its limit, and needed almost no push at all.
 Whichever it was, the result depends on the same terrifying piece of physics.
 
-### 8:00 The runaway
+### 7:33 The runaway
 [One parcel of dark water rising. A first bubble appears. Then thousands.]
 Take one blob of deep water and lift it. As it rises, the pressure on it falls. Soon it can no longer hold its gas, and bubbles appear.
 Bubbles make that water lighter than the water around it. So it rises faster. Rising faster, the pressure falls faster. More bubbles. Even lighter. Faster still.
@@ -110,7 +110,7 @@ Scientists call it a limnic eruption, from the Greek word for lake. Water and fo
 Estimates of the gas released run from a few hundred thousand tonnes to more than a million and a half. Researchers still differ, but even the low figure is enormous.
 So now there is a giant cloud above a lake. Gas usually floats away. Why didn't this one?
 
-### 9:15 The heavy cloud
+### 8:56 The heavy cloud
 [Two balloons on a scale: air, and carbon dioxide sinking.]
 Carbon dioxide is about one and a half times heavier than air. Released cold and fast, mixed with fine water droplets, it did not drift up into the sky. It spilled over the lake's edge and flowed downhill like a silent river.
 [3D terrain: a pale flow filling valleys, passing villages. Scale bar: 20 km.]
@@ -122,14 +122,14 @@ And the cloud pushes the oxygen out of the way. It collects in low places, so a 
 Height saved lives. People on higher ground were often spared, sometimes only a short climb from those who were not.
 Scientists now had an explanation. It sounded almost unbelievable. But there was a reason to take it seriously: something like it had already happened, just two years before.
 
-### 10:30 The warning
+### 10:25 The warning
 [Map: a second lake, Monoun, about 100 km to the south.]
 In August 1984, at Lake Monoun, about a hundred kilometres away, a cloud rose from the water in the night and killed thirty-seven people.
 Some researchers who studied it concluded that gas from the lake was responsible. The idea was new, and it was not yet widely understood. No one had made Nyos safe, because hardly anyone knew a lake could do this.
 After 1986, everyone knew. And now there was a frightening thought. The springs were still leaking. The lake was recharging. It could happen again.
 How do you defuse a lake?
 
-### 11:15 The pipes
+### 11:11 The pipes
 [A raft in the middle of the lake. A long white pipe reaching to the bottom.]
 The solution is beautifully simple. Lower a long pipe from a raft down to the gas-rich deep water. Pump a little water up to get it started.
 As it climbs the pipe, the pressure falls and bubbles form. The bubbles make the water light, so it rushes up by itself. Then you can switch the pump off.
@@ -139,7 +139,7 @@ The first permanent pipe went into Nyos in 2001, and another into Monoun in 2003
 The springs still leak, though, so the lakes have to be watched.
 So is the story over? Not quite. There is a third lake.
 
-### 12:10 The giant
+### 12:23 The giant
 [Camera rises. Lake Kivu between Rwanda and the Democratic Republic of the Congo. City lights all around.]
 Lake Kivu lies between Rwanda and the Democratic Republic of the Congo. It is vastly bigger than Nyos, around four hundred and eighty metres deep, and roughly two million people live around it.
 Its deep water holds carbon dioxide and also methane, which can burn.
@@ -167,18 +167,17 @@ How did Lake Nyos in Cameroon release a deadly carbon dioxide cloud in 1986? The
 The night of the disaster, how gas hides in deep water, what may have triggered it, how pipes are used to defuse the lake, and why Lake Kivu is watched today.
 
 0:00 A lake that kills without touching
-0:40 The night of 21 August 1986
-2:10 The investigation
+0:38 The night of 21 August 1986
+2:08 The investigation
 3:25 Where the gas came from
-4:25 Pressure: the hidden fizz
-5:45 Why most lakes are safe
-7:00 What triggered it?
-8:00 The runaway eruption
-9:15 The heavy cloud
-10:30 The warning from 1984
-11:15 Defusing a lake
-12:10 Lake Kivu
-
+4:20 Pressure: the hidden fizz
+5:41 Why most lakes are safe
+6:39 What triggered it?
+7:33 The runaway eruption
+8:56 The heavy cloud
+10:25 The warning from 1984
+11:11 Defusing a lake
+12:23 Lake Kivu
 #LakeNyos #Science #Geology
 (Add source links and the music credit at the end. Chapter times must be reset to the real narration.)
 
@@ -190,10 +189,11 @@ B. Cutaway of the lake with glowing gas at the bottom. Words: LOADED LAKE
 C. Red-brown lake from above. Words: WHY IS IT RED?
 
 ## Sources
-- https://en.wikipedia.org/wiki/Lake_Nyos_disaster
-- https://pubs.usgs.gov/of/1987/0097/report.pdf
-- https://pubs.usgs.gov/publication/70027642
-- https://www.usgs.gov/media/images/exploding-lakes-cameroon
-- https://science.nasa.gov/earth-science/programs/research-analysis/lake-nyos-cameroon/
-- https://www.nationalgeographic.com/environment/article/africa-lake-kivu-explosion-energy
-To check against a second source before recording: Monoun 37 deaths and date, wave marks and water-level drop, pipe years, CO2 body effects.
+- USGS final report, Open-File 87-97 (primary): https://pubs.usgs.gov/of/1987/0097/report.pdf
+- Kling et al. 1987, "The 1986 Lake Nyos gas disaster", Science 236:169-174 (cited through the pages below)
+- USGS, Lake Monoun gas burst: https://www.usgs.gov/publications/origin-lethal-gas-burst-lake-monoun-cameroun
+- Kling et al. 2005, degassing study: https://pubs.usgs.gov/publication/70027642
+- NASA: https://science.nasa.gov/earth-science/programs/research-analysis/lake-nyos-cameroon/
+- CDC/NIOSH carbon dioxide: https://www.cdc.gov/niosh/idlh/124389.html
+- Wikipedia (secondary): https://en.wikipedia.org/wiki/Lake_Nyos_disaster
+- National Geographic, Lake Kivu: https://www.nationalgeographic.com/environment/article/africa-lake-kivu-explosion-energy
