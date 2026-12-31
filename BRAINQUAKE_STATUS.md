@@ -69,3 +69,4 @@ Now: full narration (`studio/NYOS/narrate.py`, chunks in scratchpad nyos/vo). Ne
 - Lake Nyos: narration DONE (12 min 10 s), saved in `studio/NYOS/audio/narration.mp3` + `times.json`; transcript check OK, not yet listened to. NEXT: build scenes per chapter (look in `studio/NYOS/APPROVAL.md`, no faces on molecules), music, SFX, captions, render straight into ffmpeg.
 - Idea waiting for Nishant: "Would you press a button that deletes every mosquito?" short.
 - Mosquito short: 3 s hook test done; read `studio/MOSQUITO/STYLE_NOTES.md` for the look (waiting for Nishant's OK).
+- Style Nishant wants: see `studio/STYLE_REFERENCES.md`.
