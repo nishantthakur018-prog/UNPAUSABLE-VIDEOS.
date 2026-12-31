@@ -68,3 +68,4 @@ Now: full narration (`studio/NYOS/narrate.py`, chunks in scratchpad nyos/vo). Ne
 - Pending: upload push-up video to YouTube (postId d4ecb01a-fa9d-448d-b5b8-af4f226020f9, publicationId c661ea83-584c-40b2-9ec2-b3dd0db9d9d6, 16 Jan 15:00 Berlin, public).
 - Lake Nyos: narration DONE (12 min 10 s), saved in `studio/NYOS/audio/narration.mp3` + `times.json`; transcript check OK, not yet listened to. NEXT: build scenes per chapter (look in `studio/NYOS/APPROVAL.md`, no faces on molecules), music, SFX, captions, render straight into ffmpeg.
 - Idea waiting for Nishant: "Would you press a button that deletes every mosquito?" short.
+- Mosquito short: 3 s hook test done; read `studio/MOSQUITO/STYLE_NOTES.md` for the look (waiting for Nishant's OK).
