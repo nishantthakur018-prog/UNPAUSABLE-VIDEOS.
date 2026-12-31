@@ -73,3 +73,6 @@ Now: full narration (`studio/NYOS/narrate.py`, chunks in scratchpad nyos/vo). Ne
 All scenes built (`studio/NYOS/film.py`, `scenes.py`, `kit2d.py`, `plates.py`, `mix.py`). Narration re-recorded (old file was never saved) and now in git: `audio/narration.mp3`.
 Preview 360p, 12 min 14 s, sent for approval. Not final, not scheduled. 3D plates and preview live in the scratchpad: `plates.py <dir> bulge 75`, `plates.py <dir> stills`.
 Final: `mix.py`, then `K=1.5 PLATES=<dir> film.py audio/times.json video out.mp4 mix.wav 30` (bulge plates should be re-rendered at 1920 first).
+
+## Lake Nyos extras (31 Dec 2026)
+Hooks, thumbnails and a 4.4 s paper-collage teaser: `studio/NYOS/YOUTUBE_PACK.md`. Teaser not posted or scheduled. Preview of the long video still waits for Nishant.
