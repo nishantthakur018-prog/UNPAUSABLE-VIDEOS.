@@ -70,3 +70,9 @@ Now: full narration (`studio/NYOS/narrate.py`, chunks in scratchpad nyos/vo). Ne
 - Idea waiting for Nishant: "Would you press a button that deletes every mosquito?" short.
 - Mosquito short: 3 s hook test done; read `studio/MOSQUITO/STYLE_NOTES.md` for the look (waiting for Nishant's OK).
 - Style Nishant wants: see `studio/STYLE_REFERENCES.md`.
+
+## Latest for the new chat (31 Dec 2026)
+- Nishant wants videos in the style of `studio/STYLE_REFERENCES.md` (object close-ups, see-through views, dark glow, top captions, loop).
+- Next test: 3-second hook "What really happens when a mosquito bites you?" in that style; show it before making the full video.
+- Graphics card: Nishant's PC cannot be reached from cloud chats; a session started on the PC (Claude desktop app) can use it.
+- Sound tools (Demucs, AST, CLAP, WhisperX) are not saved in the repo; install again if needed.
