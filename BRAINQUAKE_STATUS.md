@@ -76,3 +76,9 @@ Now: full narration (`studio/NYOS/narrate.py`, chunks in scratchpad nyos/vo). Ne
 - Next test: 3-second hook "What really happens when a mosquito bites you?" in that style; show it before making the full video.
 - Graphics card: Nishant's PC cannot be reached from cloud chats; a session started on the PC (Claude desktop app) can use it.
 - Sound tools (Demucs, AST, CLAP, WhisperX) are not saved in the repo; install again if needed.
+
+## Every man disappeared (31 Dec 2026)
+- Script ready in studio/EVERY_MAN/script.md, waiting for Nishant's OK. No render yet.
+
+## Mosquito bite hook, GPU version (31 Dec 2026)
+- studio/MOSQUITO/bite/mosquito_bite_3s_gpu.mp4 (bite_gpu.py, finish_gpu.py). 1080x1920, 3 s. Waiting for Nishant's OK before any full video.
