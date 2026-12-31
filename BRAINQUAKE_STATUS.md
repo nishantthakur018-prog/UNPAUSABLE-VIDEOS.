@@ -1,17 +1,15 @@
-# BRAINQUAKE STATUS (updated 30 Dec 2026)
+# BRAINQUAKE STATUS (updated 31 Dec 2026)
 Read this first in a fresh session. Update after each stage. Keep it under one page.
 
 ## Now
-- Next video: "100 Push-Ups Every Day?" plan in studio/PUSHUPS/PLAN.md, waiting for OK (no production yet).
-- Video: "What If You Never Cut Your Hair?" Stage: full 1080x1920 30 fps render running (studio/HAIR/src/final.sh, ~11-12 h, resumable). Changes now = edits only unless a picture is wrong.
-- Look: like their @zackdfilms reference; story = PLAN.md lines. Cast: Microsoft Rocketbox people (MIT). Code `studio/HAIR/src/` (real.py, people.py, overlay.py, voice.py, align.py; anim.py is the dropped first look).
-- Next action: fix notes; then music (M3, M5 to pick) + SFX; then 1080x1920 30 fps final. No paid tools.
-- Also: after the 31 Dec 09:37 run, check the smoking film is scheduled on YouTube.
+- Stage: smoking film and 100 push-ups video finished. Lake Nyos long documentary in production (narration done).
+- Hair: the 29 s film stays scheduled 15 Jan (1 Jan run uploads it to YouTube). The 71 s version was deleted on Nishant's word.
+- Next action: build the Lake Nyos scenes. Push-up: YouTube upload still pending (see handoff below).
 
 ## Done
-- `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube = draft (queued for 31 Dec in `studio/AUTOPILOT.md`, on main since 30 Dec).
-- `studio/WHAT_IF_SUN`: final. TikTok, Instagram, Facebook scheduled 11 Jan. YouTube in the queue for 31 Dec.
-- Next free posting day: 15 Jan.
+- `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube 06poNzc8BUE uploaded 31 Dec, goes live 14 Jan 15:00.
+- `studio/WHAT_IF_SUN`: final. TikTok, Instagram, Facebook scheduled 11 Jan. YouTube ZRVhPd2rZU4 uploaded 31 Dec, live 11 Jan.
+- Hair film: scheduled 15 Jan on TikTok/IG/FB; YouTube upload on 1 Jan. Next free posting day: 16 Jan.
 
 ## Reusable assets (do not rebuild)
 - Cartoon friend, desk room, X-ray body, lungs, heart, brain, nerves, blood vessel, hemoglobin: `studio/SMOKING_FRIEND/src` (friend.py, kit.py, anatomy.py, film.py) and `blend/`.

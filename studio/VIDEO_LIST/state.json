@@ -586,27 +586,27 @@
     "text": "Why can't you tickle yourself? Try it on your own palm right"
    },
    "FACEBOOK_PAGES": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2026-12-30T14:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2026-12-30T14:00:54.587142Z",
+    "postUrl": "https://www.facebook.com/reel/1536735121699721",
+    "platformPostId": "1536735121699721",
     "text": "Why can't you tickle yourself?\n\nBecause your brain predicts "
    },
    "INSTAGRAM": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2026-12-30T14:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2026-12-30T14:03:23.204499Z",
+    "postUrl": "https://www.instagram.com/reel/Dhk0XhlsjhW/",
+    "platformPostId": "17984950202917985",
     "text": "Why can't you tickle yourself? Try it on your own palm. Go o"
    },
    "TIKTOK": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2026-12-30T14:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2026-12-30T14:01:46.260837Z",
+    "postUrl": "https://www.tiktok.com/@unpausable3d/video/7725096738431814951",
+    "platformPostId": "7725096738431814951",
     "text": "Try to tickle your own palm 🖐️ Your brain already knew it wa"
    }
   },
@@ -1042,6 +1042,14 @@
     "postUrl": null,
     "platformPostId": null,
     "text": "The Sun could vanish and you would still get 8 more minutes "
+   },
+   "YOUTUBE": {
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-31T08:40:04.275681Z",
+    "postUrl": "https://www.youtube.com/watch?v=ZRVhPd2rZU4",
+    "platformPostId": "ZRVhPd2rZU4",
+    "text": "What if the Sun suddenly disappeared? For 8 minutes and 20 s"
    }
   },
   "3d3e8a4f": {
@@ -1102,6 +1110,14 @@
     "postUrl": null,
     "platformPostId": null,
     "text": "Which line is longer, A or B? 👀 Pick one, then watch your br"
+   },
+   "YOUTUBE": {
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-31T08:40:02.990211Z",
+    "postUrl": "https://www.youtube.com/watch?v=BJD5nY7Jwhs",
+    "platformPostId": "BJD5nY7Jwhs",
+    "text": "Which line is longer, A or B? Pick one before the answer. Th"
    }
   },
   "d6cd1033": {
@@ -1112,6 +1128,66 @@
     "postUrl": "https://www.youtube.com/watch?v=qPdDwV-_j5Q",
     "platformPostId": "qPdDwV-_j5Q",
     "text": "What was the Wow! signal? In August 1977 a radio telescope i"
+   }
+  },
+  "268db158": {
+   "TIKTOK": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-14T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "Your friend thinks 100 cigarettes is no big deal. His body d"
+   },
+   "FACEBOOK_PAGES": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-14T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "Your friend thinks 100 cigarettes is no big deal. His body h"
+   },
+   "INSTAGRAM": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-14T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "What if your friend smoked 100 cigarettes in one sitting? 🚬\n"
+   },
+   "YOUTUBE": {
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-31T08:40:15.903110Z",
+    "postUrl": "https://www.youtube.com/watch?v=06poNzc8BUE",
+    "platformPostId": "06poNzc8BUE",
+    "text": "What if your friend smoked 100 cigarettes in one sitting? He"
+   }
+  },
+  "29cdb6f8": {
+   "INSTAGRAM": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-15T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "What if you never cut your hair again? 💇\n\n15 cm a year, for "
+   },
+   "TIKTOK": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-15T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "What if you never cut your hair again? 💇 Every hair has a ti"
+   },
+   "FACEBOOK_PAGES": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-15T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "Stop cutting your hair today and in 20 years you'd have 3 me"
    }
   }
  }

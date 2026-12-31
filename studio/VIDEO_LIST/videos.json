@@ -135,6 +135,14 @@
   "49edbceb": [
    "Brain test: Which line is longer?",
    "0:24"
+  ],
+  "29cdb6f8": [
+   "What if you never cut your hair?",
+   "0:29"
+  ],
+  "268db158": [
+   "What if your friend smoked 100 cigarettes?",
+   "1:06"
   ]
  },
  "skip": [
@@ -160,7 +168,9 @@
   "90941a48": "2026-12-30",
   "39aa3cea": "2026-12-31",
   "3d3e8a4f": "2026-12-30",
-  "49edbceb": "2026-12-31"
+  "49edbceb": "2026-12-31",
+  "29cdb6f8": "2027-01-01",
+  "268db158": "2026-12-31"
  },
  "extra": [
   {
@@ -184,6 +194,18 @@
   }
  ],
  "whats_new": [
+  [
+   "2026-12-31",
+   "Sun film, Which line is longer, Smoking friend",
+   "Uploaded to YouTube",
+   "Go live 11, 13 and 14 Jan, 15:00"
+  ],
+  [
+   "2026-12-30",
+   "What if you never cut your hair?",
+   "New video, 0:29",
+   "Scheduled 15 Jan, 15:00"
+  ],
   [
    "2026-12-30",
    "Going Down 4, The Eyes That Should Not Exist, Attention test",
