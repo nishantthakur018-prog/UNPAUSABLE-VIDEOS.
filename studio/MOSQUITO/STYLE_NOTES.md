@@ -26,3 +26,9 @@
 | 43-51 | waiting: man leans back, typing dots, character tries glove |
 | 51-52 | huge "Yes", ends at once |
 **Always:** something types, glows or moves inside each shot; labels float above heads; one main thing per shot, large.
+
+## Sound map (machine guess: voice removed with Demucs, then AST + CLAP; confirm by ear)
+- Music bed under the whole video, quiet, well below the voice.
+- 0-2 ding/shimmer on the object; 4-12 low dark drone; 20-22 whoosh (snap, white flash); 22-28 crackle/glitch (dust);
+  28-32 ding/chime (new world, new characters); 32-50 clock-like ticks and some typing (waiting); 52-54 deep boom on "Yes".
+- Tool to redo it: `listen.py` idea = torchaudio HDEMUCS_HIGH_MUSDB_PLUS, MIT/ast-finetuned-audioset, laion/clap-htsat-unfused.
