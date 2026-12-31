@@ -18,6 +18,11 @@ Visual direction: dark teal and navy, one amber for danger, real geography and c
 | 11 | 11:11-12:23 | The pipes | cutaway of raft and pipe; fountain | Intervention, a little brighter as the fountain appears | raft creak, pipe vibration, water rushing |
 | 12 | 12:23-13:23 | The giant | Kivu map and depth comparison; return to shot 1 | Fading, its quiet section; fades out to lake ambience, last 4 s silence | city far away, calm water, one bubble |
 
+## 3D only where needed (updated after Nishant's note)
+3D: the lake at night (opening and ending), the water rising and bursting, the cloud filling the valleys, the fountain. Everything else is 2D animation: real maps (Natural Earth, public domain, via world-atlas), cutaways, gauges, cards.
+Nothing stands still: camera moves in every scene. Transitions: dive through a map pin into the next scene, bubble wipe into water scenes, push into a detail, match cut (bottle shape to lake shape), plain cut for the hard moments. No random effects.
+Motion rules used (bang-motion, explainer-video): a new visual change every 4-5 s, one idea on screen, transitions carried by an object, no dashboard or slide layouts.
+
 ## Hero shots to preview (5)
 1. The lake surface bulging at night. 2. Cutaway with magma and gas entering the deep water. 3. The rising column turning to foam. 4. The cloud filling the valleys on 3D terrain. 5. The degassing fountain.
 

@@ -1,6 +1,6 @@
 """2D pressure scene sample, 12 s.  pressure2d.py <frames dir> [seconds to snapshot ...]"""
 import sys, os, math, random; from PIL import Image, ImageDraw, ImageFont
-OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True); W, H, S, FPS = 1280, 720, 2, 30
+W, H, S, FPS = 1280, 720, 2, 30
 FD = os.path.dirname(os.path.abspath(__file__)) + '/../SMOKING_FRIEND/assets/fonts/'
 NAVY, ICE, AMB, CY, ROCK = (7, 19, 33), (237, 244, 250), (255, 181, 71), (53, 217, 232), (58, 46, 42)
 cl = lambda x: min(1., max(0., x)); ease = lambda x: cl(x) ** 2 * (3 - 2 * cl(x))
@@ -56,7 +56,9 @@ def frame(t):
             p = cl((t - a) / .2); f = font('head.ttf', 46 * S * (.75 + .25 * p + .12 * math.sin(p * math.pi))); x = W * S / 2 - sum(d.textlength(s, font=f) for s, c in parts) / 2
             for s, c in parts: d.text((x, 662 * S), s, font=f, fill=c, anchor='lm', stroke_width=5 * S, stroke_fill=NAVY); x += d.textlength(s, font=f)
     return im.resize((W, H), Image.LANCZOS)
-if len(sys.argv) > 2:
-    for s in sys.argv[2:]: frame(float(s)).save('%s/snap_%s.png' % (OUT, s))
-else:
-    for i in range(12 * FPS): frame(i / FPS).save('%s/%04d.jpg' % (OUT, i), quality=93)
+if __name__ == '__main__':
+    OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
+    if len(sys.argv) > 2:
+        for s in sys.argv[2:]: frame(float(s)).save('%s/snap_%s.png' % (OUT, s))
+    else:
+        for i in range(12 * FPS): frame(i / FPS).save('%s/%04d.jpg' % (OUT, i), quality=93)
