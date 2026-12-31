@@ -44,3 +44,4 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 ## Hair video (30 Dec)
 - Full-quality final ready: studio/HAIR/final/ (1080x1920, 30 fps, 71 s, -15.5 LUFS, -1.3 dBTP). Sent to Nishant. NOT scheduled; waiting for their OK.
 - When posting, put the music credit lines from studio/HAIR/audio/CREDITS.md in the caption.
+- 31 Dec: small preview (360x640, 61.5 s, all 18 shots, captions, music, effects) sent to Nishant. Waiting for comments before the 1080x1920 render.

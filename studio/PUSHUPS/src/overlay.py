@@ -23,7 +23,7 @@ for a, b in zip(G, G[1:]): a[2] = b[1] if b[1] - a[2] < .5 else a[2] + .25
 def pop(a): k = min(1., max(0., a / .2)); return .7 + .3 * k + .15 * math.sin(k * math.pi)
 for p in sorted(glob.glob(IN + '/[0-9]*.png')):
     t = int(os.path.basename(p)[:-4]) / C['fps']; im = Image.open(p).convert('RGB'); d = ImageDraw.Draw(im); w, h = im.size
-    n = max(i for i in range(18) if t >= CUT[i] - 1e-6); txt = LABEL[n]; big = n in (1, 10); s = int(w * (.062 if big else .038) * pop(t - CUT[n] + (.2 if n == 0 else 0))); f = font('mono.ttf', s)
+    n = max(i for i in range(18) if t >= CUT[i] - 1e-6); txt = LABEL[n]; big = n in (1, 10); s = int(w * (.062 if big else .05) * pop(t - CUT[n] + (.2 if n == 0 else 0))); f = font('mono.ttf', s)
     while d.textlength(txt, font=f) > w * .88: s -= 1; f = font('mono.ttf', s)
     d.text((w / 2, h * .13), txt, font=f, fill=(255, 181, 71) if n in (1, 10, 14) else (53, 217, 232), anchor='mm', stroke_width=max(2, s // 8), stroke_fill=(8, 11, 18))
     for g in G:
