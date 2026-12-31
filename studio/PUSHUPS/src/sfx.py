@@ -20,11 +20,15 @@ def load(p):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; return np.frombuffer(r, 'f4').astype(float)
 def rms(x): y = x[np.abs(x) > 10 ** (-45 / 20)]; return np.sqrt((y ** 2).mean())
 v = load(VO)[:len(mix)]; v = v * (.12 / rms(v)); voice = np.zeros_like(mix); voice[:len(v)] = v
-mus = np.zeros_like(mix)
-for f, a, b in (('Volatile_Reaction.mp3', 0, CUT[4] + .5), ('Inspired.mp3', CUT[4], CUT[14] + .5), ('Wallpaper.mp3', CUT[14], END)):
-    m = load(A + f)[int(8 * SR):]; L = int(b * SR) - int(a * SR); m = np.tile(m, int(np.ceil(L / len(m))))[:L]; m = m * (.12 / rms(m)); i = int(a * SR); n = min(L, len(mus) - i); mus[i:i + n] += env(m, .5, 1.0)[:n]
-gain = np.ones_like(mus); gain[int(at(11, .5) * SR):int(CUT[11] * SR)] = .15                        # music drops out at the twist
-gain = np.convolve(gain, np.ones(SR // 8) / (SR // 8), 'same')
+# one track: "Emergent" by Scott Buckley. Quiet build for the story, its climax for the closing, then its own ending.
+M = load(A + 'Emergent_Scott_Buckley.mp3'); M = M / rms(M[int(60 * SR):int(105 * SR)]) * .12; mus = np.zeros_like(mix)
+def part(a, b, off):
+    a, b = max(0, a), min(END, b); i, n = int(a * SR), int((b - a) * SR); x = env(M[int((a + off) * SR):][:n], .6, 1.2); mus[i:i + len(x)] += x[:len(mus) - i]
+part(0, CUT[14] + .6, 60); part(CUT[14] - .6, END, 133.5)
+twist = word = json.load(open(os.path.dirname(VO) + '/times.json'))['words']; big = next(w[1] for w in word if w[0].lower().startswith('bigger'))
+K = [(0, .55), (CUT[2], .6), (CUT[3], .85), (CUT[6], .7), (CUT[10] - .5, .65), (CUT[10] + .2, .2), (big - .8, 0), (big - .05, 0), (big, 1.0), (CUT[11], .75), (CUT[14] - .3, 1.05), (CUT[14] + .3, .55), (CUT[15], .65), (CUT[16] - .2, .95), (CUT[16] + .3, 1.35), (CUT[17], 1.1), (END - 2.5, .9), (END, 0)]
+gain = np.interp(np.arange(len(mus)) / SR, *zip(*K))
+put(thud(), 0, .7); put(whoosh(.5, False), 0, .25); put(thud(), big, .55); put(swish(.6), CUT[1] - .3, .1)
 level = np.convolve(np.abs(voice), np.ones(SR // 5) / (SR // 5), 'same'); duck = 1 - .5 * np.clip(level / .04, 0, 1)
-out = voice + mus * .17 * duck * gain + mix * .55; out = np.tanh(out * 1.6) / 1.6
+out = voice + mus * .2 * duck * gain + mix * .55; out = np.tanh(out * 1.6) / 1.6
 sf.write(OUT, out, SR); print(round(len(out) / SR, 1), 'peak', round(float(np.abs(out).max()), 2))

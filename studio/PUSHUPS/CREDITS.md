@@ -5,5 +5,10 @@
 - Man: Microsoft Rocketbox Sports_Male_04 (MIT), kit recoloured charcoal.
 - Meshes are fetched with src/parts.py and are not stored in this repository.
 
-Music (put in the post caption): "Volatile Reaction", "Inspired" and "Wallpaper" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
-Source https://incompetech.com/music/royalty-free/ (downloaded 31 Dec 2026). Changes: trimmed, faded, lowered under the voice. Sound effects are made in code.
+Music, required line for the post caption and YouTube description:
+'Emergent' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- Official page: https://www.scottbuckley.com.au/library/emergent/ (copy saved in audio/licence/, downloaded 31 Dec 2026)
+- File: audio/Emergent_Scott_Buckley.mp3 (original). Changes in the video: cut into two sections, volume automated under the voice.
+- Sections: 0-44 s from 1:00 of the track (quiet build: challenge to adaptation; near silence before "bigger"); 44 s to end from 2:57 (recovery quieter, climax at the closing, natural ending).
+- A copyright claim is still possible; keep this file as proof. Audio is NOT approved until Nishant has listened.
+Sound effects are made in code.

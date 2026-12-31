@@ -10,3 +10,5 @@
 - Nishant is not a programmer: answer in short, simple English. Never spend paid vidIQ credits.
 
 @studio/HOOK_RULES.md
+
+@studio/MUSIC_RULES.md
