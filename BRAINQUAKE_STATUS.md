@@ -60,3 +60,7 @@ YouTube: saved draft only (publicationId c661ea83-584c-40b2-9ec2-b3dd0db9d9d6, p
 
 ## Hair video, 71 s version: DELETED (31 Dec 2026, Nishant)
 Never schedule or post it. The separate 29 s version stays scheduled 15 Jan 2027.
+
+## Lake Nyos: PRODUCTION STARTED (31 Dec 2026)
+Look approved by Nishant ("yes"): dark mystery 3D main; paper collage investigation chapter; flat 2D science without faces; satellite briefing for location/cloud; short watercolour aftermath.
+Now: full narration (`studio/NYOS/narrate.py`, chunks in scratchpad nyos/vo). Next: check voice, chapter times, scenes per chapter, music, SFX, captions, render straight into ffmpeg (disk is small).
