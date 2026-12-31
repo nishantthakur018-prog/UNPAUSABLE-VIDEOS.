@@ -49,3 +49,7 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 
 ## Lake Nyos long video (31 Dec)
 - Script + approval package: studio/NYOS/ (music: 4 Scott Buckley tracks saved). Next, after the push-up render: narrator sample, 5 hero shots, caption preview. No full production before Nishant approves.
+
+## Push-up video: FINISHED (31 Dec 2026)
+`studio/PUSHUPS/final/BRAINQUAKE_100_pushups_1080x1920.mp4` (61.5 s, -15.1 LUFS, -1.4 dBTP). Not scheduled; waits for Nishant. Credits: `studio/PUSHUPS/CREDITS.md`.
+Lake Nyos: map/transition sample sent; waits for Nishant's OK on the look.
