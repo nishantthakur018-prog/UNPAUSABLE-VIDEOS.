@@ -170,3 +170,7 @@
   Nishant asked to upload it again: new TikTok-only post 155c9186 (direct post, public, same video publish/ep004.mp4, 128 s) ALSO came back
   deliveredAsDraft. So TikTok refuses direct posting of this video through vidIQ; there are now 2 copies in his TikTok drafts (post one, delete the other).
   Likely rule: videos over about 2 min go to drafts (Ep 3 at 92 s posted directly). Ep 5 Skeleton Lake (2:24, 1 Jan) will probably do the same.
+- 2026-12-31 ~23:40 Berlin (chat, Nishant: "publish it now"): New Year film moved from 00:00 to now. IG DhoUGNCuZZn and FB reel 3226609577680719
+  are live. TikTok (48 s!) ALSO came back deliveredAsDraft, so the length guess was wrong: since 31 Dec every TikTok post goes to drafts.
+  Cause unknown (TikTok side or the vidIQ TikTok connection; reconnecting TikTok in vidIQ may help). YouTube BVI2uY9Vqgk goes public by itself
+  at 00:00 Berlin (making it public earlier costs 5 paid credits, not done). Next runs: check TikTok deliveredAsDraft and tell Nishant.
