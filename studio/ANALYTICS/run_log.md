@@ -163,3 +163,7 @@
   3/3 YouTube uploads used today. Today's 15:00 Ep 4 Moving rocks: TikTok + IG + FB scheduled 14:00 UTC, YT m6YppY3khOg uploaded 26 Dec -> all four set.
   Build: none. All named ideas are built and the schedule reaches 15 Jan (15 days ahead, more than 7). Next run (1 Jan): hair film YouTube upload.
   Video list rebuilt (smoking film name added). vidIQ credits used: 0.
+- 2026-12-31 ~15:xx Berlin (chat, Nishant asked): Ep 4 Moving rocks TikTok (8cddb7dc) was "completed" but deliveredAsDraft=true:
+  it went to TikTok drafts/inbox, not public. Ep 3 (1:32) posted directly the day before; Ep 4 is 2:08, so a TikTok length limit is the likely
+  cause (not confirmed). Nishant finishes it in the TikTok app. Do NOT publish it again (it would make a second draft).
+  Watch Ep 5 Skeleton Lake (2:24, 1 Jan): it may land in drafts too. Future runs: check deliveredAsDraft on TikTok after 15:00.
