@@ -41,8 +41,8 @@ def p4():
     def upd(u):
         lift(m, rep(u, 2)); d = .5 + .5 * np.cos(2 * np.pi * 3 * u)
         w.inputs[0].default_value = (*(night + (day - night) * d), 1); w.inputs[1].default_value = .6 + 5 * d; key.energy = 60 + 220 * d; key.color = tuple(np.array(AM) * (1 - d) + np.array(ICE) * d)
-        k = sm(sm(u)); c = np.array((2.6, -2.6, .95)) * (1 - k) + np.array((1.05, -1.25, .5)) * k
-        cam(tuple(c), (-.02, -.6 + .05 * k, .45 - .1 * k), 55 + 25 * k, focus=(0, -.6, .3), fstop=2.4)
+        k = sm(sm(u)); c = np.array((2.8, -2.8, 1.0)) * (1 - k) + np.array((1.8, -2.1, .65)) * k
+        cam(tuple(c), (-.02, -.6, .42), 55 + 6 * k, focus=(0, -.6, .3), fstop=2.4)
     return upd
 def p5():
     u5 = s5()
@@ -103,19 +103,19 @@ def p11():
 def p12():
     m = scene_gym_man(hexc('FFE3B8'), 4.5, hexc('FFE0B0'), CY)
     def upd(u):
-        lift(m, rep(u, 3)); y = -1.0 + .8 * sm(u)
-        cam((2.9, y, .7), (0, y + .25, .42), 55, focus=(0, -.5, .35), fstop=2.8)
+        lift(m, rep(u, 3)); a = np.radians(62 - 30 * sm(u))
+        cam((3.5 * np.sin(a), -.5 - 3.5 * np.cos(a), .9), (0, -.45, .38), 52, focus=(0, -.6, .35), fstop=2.8)
     return upd
 def p13():
     gym((.25, .5, .9), 1.1, ICE, CY); men = []
     for i, x in enumerate((-1.5, 0, 1.5)):
-        p = athlete(); pose(p, 8, 0); p.top.location.x += x; p.hands['L'][0] += x; p.hands['R'][0] += x; men.append(p)
+        p = athlete(); pose(p, 8, 0); p.top.location.x = x; men.append(p)
         col = (CY, VI, AM)[i]; area('pool%d' % i, (x, -.5, 2.2), (x, -.5, 0), .5, 55, col); tube('mk%d' % i, [(x + .55 * np.cos(a), -.45 + 1.15 * np.sin(a), .006) for a in np.linspace(0, 6.3, 64)], .006, emis('mkm%d' % i, col, 2))
     bpy.context.view_layer.update()
     def upd(u):
         for i, p in enumerate(men):
-            low = rep(u, (1, 2, 3)[i]); p.reset(); x = (-1.5, 0, 1.5)[i]; pose(p, 8 + 8 * (1 - low), low)
-        k = sm(u); cam((-1.2 + 2.4 * k, -5.4, 1.7), (-.5 + 1.0 * k, -.5, .35), 45, focus=(0, -.5, .35), fstop=4)
+            low = rep(u, (1, 2, 3)[i]); pose(p, 8 + 8 * (1 - low), low); p.top.location.x = (-1.5, 0, 1.5)[i]
+        k = sm(u); a = np.radians(38 + 18 * k); cam((7.0 * np.sin(a), -7.0 * np.cos(a), 3.6), (0, -.15, .1), 40, focus=(0, -.3, .35), fstop=5)
     return upd
 def p14():
     m = scene_gym_man(); plates(-1.7, 1.6, 12); x = np.linspace(0, 1, 60); z = .75 + 1.0 * (1 - np.exp(-4.5 * x)) / (1 - np.exp(-4.5)); X = -1.35 + 2.4 * x
@@ -131,8 +131,8 @@ def p15():
     drops = [ball('s%d' % i, R2.uniform(.004, .008), (0, 0, 0), sweat) for i in range(14)]; st = R2.uniform((-.14, -.98, .1), (.14, -.75, .42), (14, 3))
     def upd(u):
         lift(m, .55 + .06 * np.sin(u * 90) * u + .15 * u)
-        for i, (o, s) in enumerate(zip(drops, st)): o.location = (s[0], s[1], max(.01, s[2] - ((u * 1.3 + i * .11) % 1) * .4))
-        j = .006 * np.sin(u * 47); k = sm(u); cam((1.0 - .1 * k + j, -1.85 + .15 * k, .42 + j), (0, -.78, .33), 85, focus=(0, -.85, .35), fstop=1.8)
+        for i, (o, s) in enumerate(zip(drops, st)): o.hide_render = True
+        j = .006 * np.sin(u * 47); k = sm(u); cam((1.7 - .2 * k + j, -2.6 + .25 * k, .55 + j), (0, -.86, .37), 80, focus=(0, -.9, .38), fstop=1.8)
     return upd
 def p16():
     world(MID, .35); anatomy()
