@@ -167,3 +167,6 @@
   it went to TikTok drafts/inbox, not public. Ep 3 (1:32) posted directly the day before; Ep 4 is 2:08, so a TikTok length limit is the likely
   cause (not confirmed). Nishant finishes it in the TikTok app. Do NOT publish it again (it would make a second draft).
   Watch Ep 5 Skeleton Lake (2:24, 1 Jan): it may land in drafts too. Future runs: check deliveredAsDraft on TikTok after 15:00.
+  Nishant asked to upload it again: new TikTok-only post 155c9186 (direct post, public, same video publish/ep004.mp4, 128 s) ALSO came back
+  deliveredAsDraft. So TikTok refuses direct posting of this video through vidIQ; there are now 2 copies in his TikTok drafts (post one, delete the other).
+  Likely rule: videos over about 2 min go to drafts (Ep 3 at 92 s posted directly). Ep 5 Skeleton Lake (2:24, 1 Jan) will probably do the same.
