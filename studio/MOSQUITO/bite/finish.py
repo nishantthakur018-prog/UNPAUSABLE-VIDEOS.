@@ -9,9 +9,8 @@ tempo = max(1., len(v) / sr / 2.85)
 sf.write(TMP + '/v.wav', v, sr); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', TMP + '/v.wav', '-af', 'atempo=%.3f' % tempo, '-ar', '48000', TMP + '/vf.wav'], check=True)
 v, sr = sf.read(TMP + '/vf.wav', dtype='float32')
 WORDS = 'What really happens when a mosquito bites you?'.split()
-# word starts: share the speaking time by letters
-w = np.array([len(x) + 2 for x in WORDS], float); at = np.r_[0, np.cumsum(w)[:-1]] / w.sum() * (len(v) / sr)
-GROUPS = [(0, 3), (3, 6), (6, 9)]; KEY = {'mosquito', 'happens', 'you?'}
+at = np.array([0, .2, .6, 1.18, 1.46, 1.54, 1.86, 2.28])   # word starts measured on the voice
+GROUPS = [(0, 3), (3, 6), (6, 8)]; KEY = {'mosquito', 'happens', 'you?'}
 for n in range(90):
     t = n / 30; im = Image.open('%s/%05d.png' % (FR, n)).convert('RGB').resize((1080, 1920), Image.LANCZOS); d = ImageDraw.Draw(im, 'RGBA')
     now = max(i for i in range(len(WORDS)) if at[i] <= t); a, b = [g for g in GROUPS if g[0] <= now < g[1]][0]
