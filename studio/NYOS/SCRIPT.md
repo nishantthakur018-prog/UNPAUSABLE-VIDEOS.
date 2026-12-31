@@ -31,7 +31,7 @@ This lake can kill you without touching you.
 [Text: AUGUST 1986. CAMEROON.]
 In August 1986 it killed about one thousand seven hundred people in a single night.
 There was no fire. No flood. No blast that flattened houses. Many of them never even woke up.
-So what came out of the water? The answer is something you breathe out right now. And the same trick can happen on a far bigger scale, in a lake with around two million people living beside it.
+So what came out of the water? The answer is something you breathe out right now. And a far bigger lake, with around two million people living beside it, is holding gas right now.
 
 ### 0:40 The night
 [Map zoom: Africa, Cameroon, the north-west highlands. A round lake inside steep rock.]
