@@ -64,3 +64,9 @@ Never schedule or post it. The separate 29 s version stays scheduled 15 Jan 2027
 ## Lake Nyos: PRODUCTION STARTED (31 Dec 2026)
 Look approved by Nishant ("yes"): dark mystery 3D main; paper collage investigation chapter; flat 2D science without faces; satellite briefing for location/cloud; short watercolour aftermath.
 Now: full narration (`studio/NYOS/narrate.py`, chunks in scratchpad nyos/vo). Next: check voice, chapter times, scenes per chapter, music, SFX, captions, render straight into ffmpeg (disk is small).
+
+## Handoff for a new chat (31 Dec 2026)
+- Skills saved in `.claude/skills/` (Blender lite set, reanimate, motionmaxxing). Not saved: WhisperX, OpenMontage, mcp-for-blender (install again if needed).
+- Pending: upload push-up video to YouTube (postId d4ecb01a-fa9d-448d-b5b8-af4f226020f9, publicationId c661ea83-584c-40b2-9ec2-b3dd0db9d9d6, 16 Jan 15:00 Berlin, public).
+- Lake Nyos: narration being recorded (`studio/NYOS/narrate.py`); audio is only in the old chat's scratch space, so record again if it is not in `studio/NYOS/audio/`.
+- Idea waiting for Nishant: "Would you press a button that deletes every mosquito?" short.
