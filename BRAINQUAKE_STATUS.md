@@ -1,14 +1,14 @@
-# BRAINQUAKE STATUS (updated 30 Dec 2026)
+# BRAINQUAKE STATUS (updated 31 Dec 2026)
 Read this first in a fresh session. Update after each stage. Keep it under one page.
 
 ## Now
 - Stage: smoking film finished. No new video started.
-- Next action: after the 31 Dec 09:37 Berlin run, check the smoking film is scheduled on YouTube. Then pick the next topic.
+- Next action: 1 Jan run uploads the hair film to YouTube (15 Jan). Then pick the next topic (next free day: 16 Jan).
 
 ## Done
-- `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube = draft (queued for 31 Dec in `studio/AUTOPILOT.md`, on main since 30 Dec).
-- `studio/WHAT_IF_SUN`: final. TikTok, Instagram, Facebook scheduled 11 Jan. YouTube in the queue for 31 Dec.
-- Next free posting day: 15 Jan.
+- `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube 06poNzc8BUE uploaded 31 Dec, goes live 14 Jan 15:00.
+- `studio/WHAT_IF_SUN`: final. TikTok, Instagram, Facebook scheduled 11 Jan. YouTube ZRVhPd2rZU4 uploaded 31 Dec, live 11 Jan.
+- Hair film: scheduled 15 Jan on TikTok/IG/FB; YouTube upload on 1 Jan. Next free posting day: 16 Jan.
 
 ## Reusable assets (do not rebuild)
 - Cartoon friend, desk room, X-ray body, lungs, heart, brain, nerves, blood vessel, hemoglobin: `studio/SMOKING_FRIEND/src` (friend.py, kit.py, anatomy.py, film.py) and `blend/`.

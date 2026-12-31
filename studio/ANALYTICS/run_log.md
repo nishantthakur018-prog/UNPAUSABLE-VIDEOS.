@@ -158,3 +158,8 @@
   Build: none. All named ideas are built and the schedule reaches 13 Jan (14 days ahead, more than 7). Next run (31 Dec): Sun film + line test YouTube uploads.
   Video list rebuilt. vidIQ credits used: 0.
 - 2026-12-30 14:10 Berlin (chat): hair film scheduled on IG/TikTok/FB for 15 Jan 15:00. YouTube stays a draft (3/3 uploads used today); queued for the 1 Jan run, publishAt 2027-01-15T14:00:00Z. vidIQ credits used: 0.
+- 2026-12-31 ~09:38-09:45 Berlin (cloud morning run): YouTube queue: What If the Sun Disappeared (ZRVhPd2rZU4, 11 Jan 15:00),
+  Which Line Is Longer (BJD5nY7Jwhs, 13 Jan 15:00), Smoking friend (06poNzc8BUE, 14 Jan 15:00) uploaded public with publishAt, all "completed".
+  3/3 YouTube uploads used today. Today's 15:00 Ep 4 Moving rocks: TikTok + IG + FB scheduled 14:00 UTC, YT m6YppY3khOg uploaded 26 Dec -> all four set.
+  Build: none. All named ideas are built and the schedule reaches 15 Jan (15 days ahead, more than 7). Next run (1 Jan): hair film YouTube upload.
+  Video list rebuilt (smoking film name added). vidIQ credits used: 0.
