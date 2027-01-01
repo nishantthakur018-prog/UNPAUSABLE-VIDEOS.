@@ -70,3 +70,10 @@
 - Christmas lights pause (20 s) at 72 h: 700 views, 61% skip, 29% watched. Pause-game format is done (niche change) and the data agrees.
 - To test next: in 45 s what-if videos, add a re-hook ("and that's not the worst part") at about 15-20 s, where asteroid likely loses people.
   Check the asteroid's 72 h row on 29 Dec before deciding.
+
+## 2027-01-01 - two-week check (Nishant asked; details in chat)
+- Totals: YouTube 12,361 views (14-31 Dec, 24 videos listed), Instagram reels 14,277 (17), TikTok 9,413 (15 on account), Facebook 4,390 (20 posts). IG followers 163, YouTube subscribers 18.
+- Best: IG "which way spinning" 2,538 (93% watched, 10 shares), Darker square 1,414 (15 shares); YT Feet smell 1,568, Jupiter 1,380; FB Jupiter 1,470 and Asteroid 1,448.
+- Weak: IG Mary Celeste 43 views (86% skip), False memory 140 (64% skip), Tickle 14% watched; videos over 1 min hold little.
+- TikTok is flat: most videos stop near 750-780 views.
+- Next test: keep new videos under 45 s, about space/body, with one "send this / did you see it" job.
