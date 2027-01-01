@@ -339,12 +339,13 @@ cam.clip_start, cam.clip_end = .05, 100000
 
 keys = []   # frame, target, log distance, azimuth, elevation, lens
 for f, n, d, az, el, lens in [
-        (27, 1, 6.5, 14, 30, 60), (36, 2, 8.5, 6, 34, 55), (46, 3, 9, -6, 34, 55), (55, 4, 9.5, -14, 32, 52),
-        (63, 5, 10.5, -18, 30, 50), (70, 6, 12, -16, 30, 48), (77, 7, 15, -10, 30, 45), (84, 8, 18, 4, 32, 42),
+        (27, 1, 9, 14, 38, 55), (33, 2, 14, 6, 46, 50), (43, 3, 14.5, -4, 46, 50), (52, 4, 15, -10, 44, 48),
+        (60, 5, 15, -14, 42, 48), (68, 6, 15, -16, 30, 48), (77, 7, 15, -10, 30, 45), (84, 8, 18, 4, 32, 42),
         (91, 9, 19, 20, 33, 42), (98, 10, 22, 22, 34, 42), (105, 11, 27, 14, 34, 42), (112, 12, 34, 6, 36, 42),
         (119, 13, 43, 0, 38, 42), (127, 14, 52, -6, 42, 40)]:
     h = cone(n)[1] if n > 1 else .1
-    keys.append((f, square(n) + (0, 0, h * .35), math.log(d), az, el, lens))
+    aim = square(n) if n < 2 or n > 8 else square(n) * .68 + square(n - 1) * .32   # keep the last heap in view
+    keys.append((f, aim + (0, 0, h * .35), math.log(d), az, el, lens))
 keys.append((140, square(14) + (0, 0, cone(14)[1] * .7), math.log(17), -4, 66, 38))
 keys.append((150, square(14) + (0, 0, cone(14)[1]), math.log(2.6), 0, 84, 35))
 K = [np.array([k[0], *k[1], k[2], k[3], k[4], k[5]], float) for k in keys]

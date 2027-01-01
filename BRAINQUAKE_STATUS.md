@@ -7,6 +7,10 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 - Next action: Lake Nyos (YouTube upload started 1 Jan by another session, was still retrying at 10:00). Push-up and hair YouTube uploads DONE 1 Jan.
 - TikTok: posts since 31 Dec land as invisible drafts; Nishant posts TikTok by hand until fixed.
 
+## Rice on a chessboard (8 s, 1 Jan 2027)
+- `studio/RICE` (SCRIPT.md, src). 360x640 preview sent to Nishant; WAITING for approval. No final render, not scheduled.
+- Rebuild: `src/build.sh PYTHON WORKDIR WIDTH SAMPLES OUT.mp4` (PYTHON = python 3.11 with bpy 4.5, numpy, pillow).
+
 ## Done
 - `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube 06poNzc8BUE uploaded 31 Dec, goes live 14 Jan 15:00.
 - `studio/WHAT_IF_SUN`: final. TikTok, Instagram, Facebook scheduled 11 Jan. YouTube ZRVhPd2rZU4 uploaded 31 Dec, live 11 Jan.
