@@ -1190,11 +1190,11 @@
     "text": "Stop cutting your hair today and in 20 years you'd have 3 me"
    },
    "YOUTUBE": {
-    "status": "submitted",
+    "status": "completed",
     "scheduledFor": null,
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2027-01-01T08:39:30.204319Z",
+    "postUrl": "https://www.youtube.com/watch?v=aqcUPxvmk68",
+    "platformPostId": "aqcUPxvmk68",
     "text": "What if you never cut your hair again? It grows about 15 cm "
    }
   },
@@ -1210,21 +1210,21 @@
   },
   "8ce000f0": {
    "YOUTUBE": {
-    "status": "submitted",
+    "status": "completed",
     "scheduledFor": null,
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2027-01-01T08:44:10.918845Z",
+    "postUrl": "https://www.youtube.com/watch?v=9IYBkaqqntY",
+    "platformPostId": "9IYBkaqqntY",
     "text": "In August 1986, Lake Nyos in Cameroon killed about 1,700 peo"
    }
   },
   "d4ecb01a": {
    "YOUTUBE": {
-    "status": "submitted",
+    "status": "completed",
     "scheduledFor": null,
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2027-01-01T08:39:28.919545Z",
+    "postUrl": "https://www.youtube.com/watch?v=mbxg61YH8Lo",
+    "platformPostId": "mbxg61YH8Lo",
     "text": "What happens if you do 100 push-ups every day? Your muscles "
    },
    "TIKTOK": {
@@ -1250,6 +1250,32 @@
     "postUrl": null,
     "platformPostId": null,
     "text": "100 push-ups every day: what does your body do about it? 💪\n\n"
+   }
+  },
+  "74816339": {
+   "TIKTOK": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-17T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "This broccoli looks clean 🥦 So why wash it? Do you wash your"
+   },
+   "INSTAGRAM": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-17T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "This broccoli looks clean. So why wash it? 🥦\n\nSoil, many han"
+   },
+   "FACEBOOK_PAGES": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-17T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "Do you rinse your broccoli, or does it go straight into the "
    }
   }
  }

@@ -183,3 +183,7 @@
   TikTok: the account shows connectionActive/canPublish true, but since 31 Dec every TikTok post came back deliveredAsDraft and Nishant
   sees no drafts. Ep 5 TikTok will probably do the same; Nishant was told to upload it by hand. Check deliveredAsDraft in the evening run.
   TikTok/IG/FB are scheduled every day through 16 Jan (15 days ahead). Build: none. Video list rebuilt. vidIQ credits used: 0.
+
+## 1 Jan (chat): broccoli film
+- Why Wash Broccoli (22 s) scheduled 17 Jan 15:00 on TikTok/IG/FB (16 Jan already taken by push-ups). YouTube draft queued for upload 2 Jan.
+- Source: branch broccoli-film, folder BRAINQUAKE_BROCCOLI.
