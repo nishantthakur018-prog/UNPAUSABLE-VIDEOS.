@@ -175,3 +175,11 @@
   Cause unknown (TikTok side or the vidIQ TikTok connection; reconnecting TikTok in vidIQ may help). YouTube BVI2uY9Vqgk goes public by itself
   at 00:00 Berlin (making it public earlier costs 5 paid credits, not done). Next runs: check TikTok deliveredAsDraft and tell Nishant.
 - 2027-01-01 ~01:00 Berlin (chat): Nishant sees NO drafts in TikTok for the 'deliveredAsDraft' posts. Sent him publish/ep004.mp4 to upload by hand; New Year film he saves from IG reel DhoUGNCuZZn. TikTok via vidIQ is broken since 31 Dec until he reconnects TikTok in vidIQ.
+- 2027-01-01 ~09:40-10:00 Berlin (cloud morning run): YouTube queue: hair film (aqcUPxvmk68, 15 Jan 15:00) and 100 push-ups
+  (mbxg61YH8Lo, 16 Jan 15:00) uploaded public with publishAt, both "completed" after one automatic retry (YouTube rate limit).
+  3/3 YouTube uploads used today: the first was Lake Nyos (postId 8ce000f0), started 08:12 UTC by another session; at ~10:00 Berlin it was
+  still "submitted" and retrying (6 attempts, YouTube rate limit). Not touched by this run.
+  Today's 15:00 Ep 5 Skeleton Lake: TikTok + IG + FB scheduled 14:00 UTC, YT eDa2pYQoYb0 uploaded 26 Dec -> all four set.
+  TikTok: the account shows connectionActive/canPublish true, but since 31 Dec every TikTok post came back deliveredAsDraft and Nishant
+  sees no drafts. Ep 5 TikTok will probably do the same; Nishant was told to upload it by hand. Check deliveredAsDraft in the evening run.
+  TikTok/IG/FB are scheduled every day through 16 Jan (15 days ahead). Build: none. Video list rebuilt. vidIQ credits used: 0.

@@ -620,27 +620,27 @@
     "text": "Why do rocks move by themselves in Death Valley? Some weigh "
    },
    "INSTAGRAM": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2026-12-31T14:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2026-12-31T14:03:50.689928Z",
+    "postUrl": "https://www.instagram.com/reel/DhnZEYQSNN-/",
+    "platformPostId": "17925823149524709",
     "text": "The moving rocks of Death Valley: a long trail behind each o"
    },
    "TIKTOK": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2026-12-31T14:00:00Z",
-    "completedAt": null,
+    "completedAt": "2026-12-31T14:03:43.810280Z",
     "postUrl": null,
     "platformPostId": null,
     "text": "These rocks cross the desert and nobody pushes them 🪨 Wind, "
    },
    "FACEBOOK_PAGES": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2026-12-31T14:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2026-12-31T14:04:28.443330Z",
+    "postUrl": "https://www.facebook.com/reel/3840703429422214",
+    "platformPostId": "3840703429422214",
     "text": "In Death Valley, heavy rocks leave long trails across a dry "
    }
   },
@@ -680,27 +680,27 @@
   },
   "8e18bf8f": {
    "TIKTOK": {
-    "status": "scheduled",
-    "scheduledFor": "2026-12-31T23:00:00Z",
-    "completedAt": null,
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-31T22:36:30.297219Z",
     "postUrl": null,
     "platformPostId": null,
     "text": "Give me 2026 back. ⏳ 365 days. How many did you use? Finish "
    },
    "FACEBOOK_PAGES": {
-    "status": "scheduled",
-    "scheduledFor": "2026-12-31T23:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-31T22:36:29.345808Z",
+    "postUrl": "https://www.facebook.com/reel/3226609577680719",
+    "platformPostId": "3226609577680719",
     "text": "Happy New Year 2027! 🎆\n\nIf you could ask for 2026 back, what"
    },
    "INSTAGRAM": {
-    "status": "scheduled",
-    "scheduledFor": "2026-12-31T23:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-31T22:36:46.055023Z",
+    "postUrl": "https://www.instagram.com/reel/DhoUGNCuZZn/",
+    "platformPostId": "17986300524150890",
     "text": "New Year 2027: give me 2026 back. ⏳\n\n365 days. How many did "
    },
    "YOUTUBE": {
@@ -1188,6 +1188,68 @@
     "postUrl": null,
     "platformPostId": null,
     "text": "Stop cutting your hair today and in 20 years you'd have 3 me"
+   },
+   "YOUTUBE": {
+    "status": "submitted",
+    "scheduledFor": null,
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "What if you never cut your hair again? It grows about 15 cm "
+   }
+  },
+  "155c9186": {
+   "TIKTOK": {
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2026-12-31T16:56:56.572056Z",
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "These rocks cross the desert and nobody pushes them 🪨 Wind, "
+   }
+  },
+  "8ce000f0": {
+   "YOUTUBE": {
+    "status": "submitted",
+    "scheduledFor": null,
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "In August 1986, Lake Nyos in Cameroon killed about 1,700 peo"
+   }
+  },
+  "d4ecb01a": {
+   "YOUTUBE": {
+    "status": "submitted",
+    "scheduledFor": null,
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "What happens if you do 100 push-ups every day? Your muscles "
+   },
+   "TIKTOK": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-16T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "100 push-ups every day: what does your body do about it? 💪 W"
+   },
+   "FACEBOOK_PAGES": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-16T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "What happens if you do 100 push-ups every day? It gets easie"
+   },
+   "INSTAGRAM": {
+    "status": "scheduled",
+    "scheduledFor": "2027-01-16T14:00:00Z",
+    "completedAt": null,
+    "postUrl": null,
+    "platformPostId": null,
+    "text": "100 push-ups every day: what does your body do about it? 💪\n\n"
    }
   }
  }

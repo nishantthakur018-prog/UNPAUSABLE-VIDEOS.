@@ -143,6 +143,14 @@
   "268db158": [
    "What if your friend smoked 100 cigarettes?",
    "1:06"
+  ],
+  "d4ecb01a": [
+   "100 push-ups every day",
+   "1:01"
+  ],
+  "8ce000f0": [
+   "LONG: Lake Nyos, the lake that killed in one night",
+   ""
   ]
  },
  "skip": [
@@ -170,7 +178,9 @@
   "3d3e8a4f": "2026-12-30",
   "49edbceb": "2026-12-31",
   "29cdb6f8": "2027-01-01",
-  "268db158": "2026-12-31"
+  "268db158": "2026-12-31",
+  "d4ecb01a": "2027-01-01",
+  "8ce000f0": "2027-01-01"
  },
  "extra": [
   {
@@ -194,6 +204,12 @@
   }
  ],
  "whats_new": [
+  [
+   "2027-01-01",
+   "Hair film, 100 push-ups, Lake Nyos",
+   "Sent to YouTube",
+   "Hair + push-ups go live 15 and 16 Jan, 15:00"
+  ],
   [
    "2026-12-31",
    "Sun film, Which line is longer, Smoking friend",

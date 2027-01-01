@@ -1,10 +1,11 @@
-# BRAINQUAKE STATUS (updated 31 Dec 2026)
+# BRAINQUAKE STATUS (updated 1 Jan 2027)
 Read this first in a fresh session. Update after each stage. Keep it under one page.
 
 ## Now
 - Stage: smoking film and 100 push-ups video finished. Lake Nyos long documentary in production (narration done).
 - Hair: the 29 s film stays scheduled 15 Jan (1 Jan run uploads it to YouTube). The 71 s version was deleted on Nishant's word.
-- Next action: build the Lake Nyos scenes. Push-up: YouTube upload still pending (see handoff below).
+- Next action: Lake Nyos (YouTube upload started 1 Jan by another session, was still retrying at 10:00). Push-up and hair YouTube uploads DONE 1 Jan.
+- TikTok: posts since 31 Dec land as invisible drafts; Nishant posts TikTok by hand until fixed.
 
 ## Done
 - `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube 06poNzc8BUE uploaded 31 Dec, goes live 14 Jan 15:00.
