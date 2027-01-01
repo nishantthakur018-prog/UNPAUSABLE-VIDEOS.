@@ -49,7 +49,7 @@ def plate(t, D, n=4, z0=1.0, z1=1.14, cx=.5, cy=.5, cx1=None, label=None, sub=No
             k = (t * (.5 + q * .5) + y) % 1
             p.circ(640 + (x - .5) * 420 * k, 190 + 430 * k * k, 1.5 + 2.5 * r, fill=(237, 244, 250, int(200 * (1 - k))))
     dust(p, t, ICE, 40, 50)
-    if label: p.pop(640, 90, label, 46, ICE, t, .5)
+    if label: p.rect(270, 54, 1010, 170 if sub else 126, fill=(5, 10, 20, int(190 * cl((t - .5) * 4))), r=18); p.pop(640, 90, label, 46, ICE, t, .5)
     if sub: p.pop(640, 142, sub, 26, CY, t, 1.2, 'mono.ttf')
     return out
 
@@ -409,8 +409,8 @@ def section(t, D, magma=False, cracks=0, springs=0, gas=0.0, gas0=None, leak=Fal
         p.line([(664, y), (1040, y)], AMB + (150,), 2)
         by = min(y, 520); p.rect(380, by - 44, 600, by + 44, fill=(8, 11, 18, 225), r=14); p.text(490, by - 14, '%d atm' % round(1 + 20 * k), 40, AMB, 'mono.ttf'); p.mono(490, by + 26, 'pressure', 19, ICE)
     q = Pen(im)
-    if title: q.pop(640, 62, title, 40, ICE, t, .4)
-    if sub: q.mono(640, 104, sub, 22, CY, alpha=cl((t - .8) * 3))
+    if title: q.rect(300, 32, 980, 124 if sub else 92, fill=(5, 10, 20, int(190 * cl((t - .4) * 4))), r=18); q.pop(640, 62, title, 40, ICE, t, .4)
+    if sub: q.mono(640, 104, sub, 24, CY, alpha=cl((t - .8) * 3))
     return im
 
 
