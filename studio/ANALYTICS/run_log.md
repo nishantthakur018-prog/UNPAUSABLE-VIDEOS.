@@ -187,3 +187,4 @@
 ## 1 Jan (chat): broccoli film
 - Why Wash Broccoli (22 s) scheduled 17 Jan 15:00 on TikTok/IG/FB (16 Jan already taken by push-ups). YouTube draft queued for upload 2 Jan.
 - Source: branch broccoli-film, folder BRAINQUAKE_BROCCOLI.
+- 2027-01-01 15:10 Berlin (chat follow-up): after Nishant reconnected TikTok, Skeleton Lake TikTok (f28de709) STILL deliveredAsDraft. Reconnecting did not fix it. Sent him publish/ep005.mp4 to upload by hand. Until fixed, TikTok posts must be uploaded manually; ask vidIQ support (vidiq_submit_feedback) or check TikTok app settings.
