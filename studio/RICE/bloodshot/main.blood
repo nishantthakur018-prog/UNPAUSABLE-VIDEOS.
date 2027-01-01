@@ -1,0 +1,316 @@
+/// Rice on a chessboard: one grain, doubled square by square, then a full truck. 8 s, 9:16, 30 fps.
+/// 1 unit = 1 cm, so a grain is 0.7 x 0.21 x 0.18. data.blood is written by gen.py.
+namespace bloodshot.rice
+
+@derive(Copy)
+priv struct Wood { light: bloodshot.Map3D, dark: bloodshot.Map3D }
+
+priv fn flat(r: f32, g: f32, b: f32, rough: f32, metal: f32) -> bloodshot.Material3D {
+    bloodshot.Material3D { albedo: v(r, g, b), roughness: rough, metallic: metal }
+}
+priv fn glow(r: f32, g: f32, b: f32) -> bloodshot.Material3D {
+    bloodshot.Material3D { albedo: v(0.0, 0.0, 0.0), emission: v(r, g, b) }
+}
+priv fn mapwood(w: Wood, light: bool) -> bloodshot.Material3D {
+    bloodshot.Material3D { albedo: v(1.0, 1.0, 1.0), roughness: 0.55, albedo_map: if light { w.light } else { w.dark } }
+}
+
+/// Repeatable random number in 0..1 for (index, stream).
+priv fn hash(i: u64, k: u64) -> f32 {
+    // integer bit mixer: neighbouring grains and streams stay unrelated
+    let a = (i * 2654435761u64 + k * 2246822519u64 + 374761393u64) % 4294967296u64
+    let b = ((a ^ (a >> 16u64)) * 73244475u64) % 4294967296u64
+    let c = ((b ^ (b >> 16u64)) * 73244475u64) % 4294967296u64
+    ((c ^ (c >> 16u64)) % 1000000u64).to_f32() / 1000000.0
+}
+priv fn clamp01(t: f32) -> f32 { ui.clamp01(t) }
+priv fn ease(t: f32) -> f32 { let u = clamp01(t); u * u * (3.0 - 2.0 * u) }
+
+/// Blender XYZ euler at a Blender position, converted to the Y-up scene.
+priv fn pose(px: f32, py: f32, pz: f32, rx: f32, ry: f32, rz: f32) -> bloodshot.Transform3D {
+    let sx = std.f32.sin(rx); let cx = std.f32.cos(rx)
+    let sy = std.f32.sin(ry); let cy = std.f32.cos(ry)
+    let sz = std.f32.sin(rz); let cz = std.f32.cos(rz)
+    let ax = v(cy*cz, -sy, -(cy*sz))
+    let ay = v(cx*sy*cz + sx*sz, cx*cy, -(cx*sy*sz - sx*cz))
+    let az = v(-(sx*sy*cz - cx*sz), -(sx*cy), sx*sy*sz + cx*cz)
+    bloodshot.Transform3D { x: ax, y: ay, z: az, origin: v(px, pz, -py) }
+}
+
+priv fn rice(i: u64, rough: f32) -> bloodshot.Material3D {
+    let k = 0.84 + 0.22 * hash(i, 91u64)
+    bloodshot.Material3D { albedo: v(0.74 * k, 0.63 * k, 0.41 * k), roughness: rough }
+}
+
+/// A 7 x 2.1 x 1.8 mm grain: one end thinner, with the germ notch.
+priv fn grain_mesh(sub: u32) -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D.icosphere(1.0, sub)
+    for i in 0..m.positions.len() {
+        let p = m.positions[i]
+        let bx = p.x; let by = -p.z; let bz = p.y
+        let tip = if bx > 0.0 { bx } else { 0.0 }
+        let k = 1.0 - 0.10 * tip * tip
+        let dent = 0.22 * std.f32.exp(-((bx + 0.86) * (bx + 0.86)) / 0.02 - ((bz - 0.45) * (bz - 0.45)) / 0.08)
+        let kk = k * (1.0 - dent)
+        m.positions[i] = v(bx * 0.35, bz * 0.090 * kk, -(by * 0.105 * kk))
+        let n = m.normals[i]
+        m.normals[i] = v(n.x / 0.35, n.y / 0.090, n.z / 0.105).unit()
+    }
+    m
+}
+
+priv const SQ: f32 = 5.5
+priv fn square_x(n: u64) -> f32 {
+    let r = (n - 1u64) / 8u64
+    let c0 = (n - 1u64) % 8u64
+    let c = if r % 2u64 == 1u64 { 7u64 - c0 } else { c0 }
+    (c.to_f32() - 3.5) * SQ
+}
+priv fn square_y(n: u64) -> f32 { (((n - 1u64) / 8u64).to_f32() - 3.5) * SQ }
+priv fn land(n: u64) -> f32 {
+    if n == 2u64 { 34.0 } else if n == 3u64 { 44.0 } else if n < 14u64 { 53.0 + 7.0 * (n - 4u64).to_f32() + (if n == 4u64 { 0.0 } else { 1.0 }) } else { 124.0 }
+}
+
+/// 2^(n-1) grains on each square, falling in slow motion (g = 88 cm/s2) into a 35 degree heap.
+priv fn draw_heaps(grain: bloodshot.MeshId, f: f32, mut s: bloodshot.Scene3D) {
+    let id = 0u64
+    let m = 1u64
+    for n in 2u64..15u64 {
+        m = m * 2u64
+        let slope: f32 = 0.7002
+        let rad = std.f32.exp(std.f32.ln(3.0 * m.to_f32() * 0.031 / (std.f32.PI * slope)) / 3.0)
+        let h = rad * slope
+        let cx = square_x(n); let cy = square_y(n)
+        let spread = std.f32.min(11.0, 1.0 + n.to_f32() * 0.8)
+        let early: f32 = if n < 5u64 { 0.0 } else { 2.0 }
+        for i in 0u64..m {
+            id = id + 1u64
+            let z = h * (1.0 - std.f32.exp(std.f32.ln(std.f32.max(0.00001, hash(id, 1u64))) / 3.0))
+            let arrive = land(n) + clamp01(z / h * 0.8 + 0.2 * hash(id, 2u64)) * spread - early
+            let dt = std.f32.max(0.0, (arrive - f) / 30.0)
+            let up = 44.0 * dt * dt
+            if up < 14.0 {
+                let rr = (rad * (1.0 - z / h) + 0.12) * std.f32.sqrt(hash(id, 3u64))
+                let th = hash(id, 4u64) * 6.2831853
+                let x = cx + rr * std.f32.cos(th); let y = cy + rr * std.f32.sin(th)
+                let k = clamp01(1.0 - up / 14.0)
+                let pull = 0.3 + 0.7 * k
+                let two_x = if hash(id, 4u64) > 0.5 { 0.35 } else { -0.35 }
+                let px = if m == 2u64 { cx + (if i == 0u64 { -0.35 } else { 0.35 }) } else { cx + (x - cx) * pull }
+                let py = if m == 2u64 { cy + two_x * 0.2 } else { cy + (y - cy) * pull }
+                let rx = (hash(id, 5u64) - 0.5) * 0.9 + (hash(id, 8u64) - 0.5) * 10.0 * dt
+                let ry = (hash(id, 6u64) - 0.5) * 0.5 + (hash(id, 9u64) - 0.5) * 10.0 * dt
+                let rz = hash(id, 7u64) * 6.2831853 + (hash(id, 10u64) - 0.5) * 10.0 * dt
+                s.instance(grain, pose(px, py, z + 0.09 + up, rx, ry, rz), rice(id, 0.36))
+            }
+        }
+    }
+}
+
+// ---------- truck load ----------
+priv fn mound_z(x: f32, y: f32) -> f32 {
+    let ex = clamp01(1.0 - (x / 124.0) * (x / 124.0))
+    let q = (y / 552.0) * (y / 552.0)
+    let ey = clamp01(1.0 - q * q)
+    let wob = 7.0 * std.f32.sin(x * 0.071 + y * 0.019) + 6.0 * std.f32.sin(y * 0.047 + 1.3) + 3.0 * std.f32.sin(x * 0.13 - y * 0.083)
+    let sn = std.f32.sin(y * 0.022)
+    262.0 + std.f32.exp(std.f32.ln(std.f32.max(0.000001, ex)) * 0.6) * ey * (100.0 + wob) + 12.0 * sn * sn
+}
+
+priv fn mound_point(i: u64, j: u64) -> bloodshot.V3 {
+    let x = -124.0 + 248.0 * i.to_f32() / 179.0
+    let y = -552.0 + 1104.0 * j.to_f32() / 599.0
+    v(x, mound_z(x, y) - 0.35, -y)
+}
+
+priv fn mound_mesh() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    let nx = 180u64; let ny = 600u64
+    for j in 0u64..ny {
+        for i in 0u64..nx {
+            let x = -124.0 + 248.0 * i.to_f32() / 179.0
+            let y = -552.0 + 1104.0 * j.to_f32() / 599.0
+            let gx = (mound_z(x + 0.5, y) - mound_z(x - 0.5, y))
+            let gy = (mound_z(x, y + 0.5) - mound_z(x, y - 0.5))
+            // grain-sized bumps so the far load does not look like dough
+            let id = j * nx + i
+            let n = v(-gx + (hash(id, 31u64) - 0.5) * 0.7, 1.0, gy + (hash(id, 32u64) - 0.5) * 0.7).unit()
+            m.vertex(mound_point(i, j), n, i.to_f32(), j.to_f32())
+        }
+    }
+    for j in 0u64..ny - 1u64 {
+        for i in 0u64..nx - 1u64 {
+            let a = j * nx + i
+            m.triangle(a, a + 1u64, a + nx + 1u64)
+            m.triangle(a, a + nx + 1u64, a + nx)
+        }
+    }
+    m
+}
+
+priv fn heap_mesh() -> bloodshot.Mesh3D {
+    bloodshot.Mesh3D.lathe([
+        bloodshot.profile3d(1.0, 0.0), bloodshot.profile3d(0.72, 0.20), bloodshot.profile3d(0.45, 0.50)
+        bloodshot.profile3d(0.18, 0.83), bloodshot.profile3d(0.0, 1.0)
+    ], 64)
+}
+
+priv fn draw_patch(grain: bloodshot.MeshId, mut s: bloodshot.Scene3D) {
+    let x0: f32 = 30.0; let y0: f32 = -170.0
+    for i in 0u64..350000u64 {
+        let near = i < 30000u64
+        let reach: f32 = if near { 16.0 } else { 95.0 }
+        let depth: f32 = if near { 0.9 } else { 0.5 }
+        let r = reach * std.f32.exp(std.f32.ln(std.f32.max(0.000001, hash(i, 11u64))) * 0.7)
+        let th = hash(i, 12u64) * 6.2831853
+        let x = x0 + r * std.f32.cos(th); let y = y0 + r * std.f32.sin(th)
+        if x > -120.0 && x < 120.0 {
+            let z = mound_z(x, y) - hash(i, 13u64) * depth
+            s.instance(grain, pose(x, y, z, (hash(i, 14u64) - 0.5) * 1.1, (hash(i, 15u64) - 0.5) * 0.7, hash(i, 16u64) * 6.2831853), rice(i, 0.5))
+        }
+    }
+}
+
+priv fn draw_spill(grain: bloodshot.MeshId, heap: bloodshot.MeshId, f: f32, mut s: bloodshot.Scene3D) {
+    for i in 0u64..4u64 {
+        let sx: f32 = if i == 3u64 { -1.0 } else { 1.0 }
+        let y: f32 = if i == 0u64 { -330.0 } else if i == 1u64 { 60.0 } else if i == 2u64 { 370.0 } else { -60.0 }
+        let k: f32 = if i == 0u64 { 1.0 } else if i == 1u64 { 1.5 } else if i == 2u64 { 0.8 } else { 1.0 }
+        let r = 92.0 * k
+        s.instance(heap, bloodshot.Transform3D { x: v(r, 0.0, 0.0), y: v(0.0, 58.0 * k, 0.0), z: v(0.0, 0.0, r), origin: v(sx * 178.0, 0.0, -y) }, flat(0.70, 0.59, 0.38, 0.6, 0.0))
+        for j in 0u64..60000u64 {
+            let id = i * 60000u64 + j
+            let t0 = hash(id, 21u64) + (f / 30.0) * 1.28
+            let tt = (t0 - std.f32.floor(t0)) * 0.78
+            let z = std.f32.max(38.0 * k, 296.0 - 490.5 * tt * tt)
+            let jx = hash(id, 22u64) + hash(id, 23u64) - 1.0
+            let jy = hash(id, 24u64) + hash(id, 25u64) - 1.0
+            let jz = hash(id, 26u64) + hash(id, 27u64) - 1.0
+            let x = sx * (132.0 + 58.0 * tt) + jx * 2.4 * (1.6 + 7.0 * tt)
+            s.instance(grain, pose(x, y + jy * 2.4 * (8.0 * k + 8.0 * tt), z + jz * 12.0, hash(id, 28u64) * 6.28, hash(id, 29u64) * 6.28, hash(id, 30u64) * 6.28), rice(id, 0.5))
+        }
+    }
+}
+
+// ---------- film ----------
+pub struct Rig {
+    priv cam: Vec<f32>
+    priv parts: Vec<bloodshot.MeshId>
+    priv wood: Wood
+    priv grain: bloodshot.MeshId
+    priv hero: bloodshot.MeshId
+    priv mound: bloodshot.MeshId
+    priv heap: bloodshot.MeshId
+    priv mote: bloodshot.MeshId
+    priv card: bloodshot.MeshId
+}
+
+priv fn draw_dust(r: Rig, o: u64, f: f32, d: f32, mut s: bloodshot.Scene3D) {
+    let pos = v(r.cam[o], r.cam[o + 1], r.cam[o + 2])
+    let fw = v(r.cam[o + 9], r.cam[o + 10], r.cam[o + 11])
+    let rt = v(r.cam[o + 12], r.cam[o + 13], r.cam[o + 14])
+    let up = v(r.cam[o + 15], r.cam[o + 16], r.cam[o + 17])
+    let span = if f < 150.0 { d } else { std.f32.min(d, 500.0) }
+    let size = span * 0.00065
+    for i in 0u64..260u64 {
+        let q0 = hash(i, 41u64) * 2.0 + (hash(i, 44u64) * 2.0 - 1.0) * (f / 30.0) * 0.05
+        let q1 = hash(i, 42u64) * 2.0 + (hash(i, 45u64) * 2.0 - 1.0) * (f / 30.0) * 0.05
+        let q2 = hash(i, 43u64) * 2.0 + (hash(i, 46u64) * 2.0 - 1.0) * (f / 30.0) * 0.05
+        let a = (q0 - 2.0 * std.f32.floor(q0 / 2.0)) - 1.0
+        let b = (q1 - 2.0 * std.f32.floor(q1 / 2.0)) - 1.0
+        let c = (q2 - 2.0 * std.f32.floor(q2 / 2.0)) - 1.0
+        let p = pos.add(fw.mul(span * (1.0 + 0.65 * c))).add(rt.mul(a * span * 0.33)).add(up.mul(b * span * 0.55))
+        s.instance(r.mote, bloodshot.Transform3D { x: v(size, 0.0, 0.0), y: v(0.0, size, 0.0), z: v(0.0, 0.0, size), origin: p }, glow(0.9, 0.7, 0.45))
+    }
+}
+
+impl bloodshot.Painter for Rig {
+    fn draw(r: Rig, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut view: ui.View<bloodshot.PreviewMsg>) {
+        view.stack("rice", ui.Box { w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut _v => () }
+        let fi = std.f32.floor(bloodshot.secs(sample.t_ns) * 30.0 + 0.5)
+        let f = std.f32.min(239.0, fi)
+        let frame = f.to_u64()
+        let o = frame * ROW
+        let board = frame < 150u64
+        let d = r.cam[o + 7]
+        let c = bloodshot.Camera3D {
+            eye: v(r.cam[o], r.cam[o + 1], r.cam[o + 2]), target: v(r.cam[o + 3], r.cam[o + 4], r.cam[o + 5])
+            fov_y_deg: r.cam[o + 6], focus_distance: d, lens_radius: r.cam[o + 8]
+        }
+        let sky = if board { v(0.030, 0.018, 0.020) } else { v(0.50, 0.29, 0.18) }
+        stage.scene3d.begin_shutter(c, c, bloodshot.Trace3D {
+            spp: 16u32, bounces: 3u32, sample_key: .Some(frame), environment: sky
+        })
+        if board {
+            draw_board_set(r.parts.view_of(), r.wood, mut stage.scene3d)
+            draw_heaps(r.grain, f, mut stage.scene3d)
+            let h = o + 18u64
+            stage.scene3d.instance(r.hero, pose(r.cam[h], r.cam[h + 1], r.cam[h + 2], r.cam[h + 3], r.cam[h + 4], r.cam[h + 5]), flat(0.76, 0.66, 0.44, 0.33, 0.0))
+            // key, back light, soft fill (same directions as the Blender suns)
+            stage.scene3d.directional(r.card, v(-0.4565, -0.5495, -0.6999).unit(), 6.0, v(3.4, 2.45, 1.53))
+            stage.scene3d.directional(r.card, v(0.2241, -0.4532, 0.8627).unit(), 3.0, v(0.20, 0.30, 0.50))
+            stage.scene3d.directional(r.card, v(0.4056, -0.5792, -0.7071).unit(), 20.0, v(0.32, 0.30, 0.35))
+        } else {
+            draw_truck_set(r.parts.view_of(), r.wood, mut stage.scene3d)
+            stage.scene3d.instance(r.mound, bloodshot.Transform3D {}, flat(0.72, 0.61, 0.40, 0.6, 0.0))
+            draw_patch(r.grain, mut stage.scene3d)
+            draw_spill(r.grain, r.heap, f, mut stage.scene3d)
+            stage.scene3d.directional(r.card, v(-0.4156, -0.5592, -0.7174).unit(), 2.5, v(6.0, 3.96, 2.16))
+            stage.scene3d.directional(r.card, v(0.4924, -0.6428, 0.5870).unit(), 10.0, v(0.72, 0.99, 1.60))
+            stage.scene3d.directional(r.card, v(0.1439, -0.4226, -0.8950).unit(), 20.0, v(0.70, 0.60, 0.48))
+            if frame >= 224u64 {
+                let l = o + 24u64
+                stage.scene3d.instance(r.hero, pose(r.cam[l], r.cam[l + 1], r.cam[l + 2], r.cam[l + 3], r.cam[l + 4], r.cam[l + 5]), flat(0.76, 0.66, 0.44, 0.33, 0.0))
+            }
+        }
+        draw_dust(r, o, f, d, mut stage.scene3d)
+    }
+}
+
+/// Streaked wood, in linear light.
+priv fn wood_map(mut g: bloodshot.Geometry3D, r: f32, gr: f32, b: f32, seed: u64) -> bloodshot.Map3D fails { bloodshot.Error } {
+    let img = bloodshot.Color2D.zeros(256u32, 256u32)
+    for y in 0u64..256u64 {
+        for x in 0u64..256u64 {
+            let fy = y.to_f32(); let fx = x.to_f32()
+            let wave = std.f32.sin(fy * 0.23 + 2.2 * std.f32.sin(fx * 0.021 + seed.to_f32()) + seed.to_f32())
+            let fine = hash((y / 2u64) * 37u64 + (x / 24u64), seed) - 0.5
+            let k = 1.0 + 0.16 * wave + 0.30 * fine
+            let i = y * 256u64 + x
+            img.r[i] = r * k; img.g[i] = gr * k; img.b[i] = b * k; img.a[i] = 1.0
+        }
+    }
+    img.upload_srgb(mut g)?
+}
+
+priv fn film() -> bloodshot.Scene<Rig> fails { bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let wood = Wood { light: wood_map(mut g, 0.46, 0.25, 0.10, 3u64)?, dark: wood_map(mut g, 0.070, 0.030, 0.013, 8u64)? }
+    let parts = build_parts(mut g)
+    let rig = Rig {
+        cam: camera_table(), parts: move parts, wood
+        grain: g.add(grain_mesh(2u32)), hero: g.add(grain_mesh(5u32))
+        mound: g.add(mound_mesh()), heap: g.add(heap_mesh())
+        mote: g.add(bloodshot.Mesh3D.icosphere(1.0, 1u32)), card: g.add(bloodshot.Mesh3D.panel())
+    }
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Grain")
+    seq.seek(bloodshot.ms(1133))
+    let _ = seq.beat("Double")
+    seq.seek(bloodshot.ms(5000))
+    let _ = seq.beat("Truck")
+    seq.seek(bloodshot.ms(8000))
+    let spec = bloodshot.CanvasSpec { fps: bloodshot.Fps(30u32), ..bloodshot.CanvasSpec.hd1080p60() }
+    bloodshot.Scene<Rig> {
+        title: "Rice", duration_ns: bloodshot.ms(8000), rig: move rig, geometry: move g
+        spec: spec.with_size_px(bloodshot.EvenPx(1080u32), bloodshot.EvenPx(1920u32))
+        tl: seq.compile_timeline()?, audio: []
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        let scene = try { film()? } catch { e => { std.sys.Stdio.eprintln(e.detail); return 1u8 } }
+        bloodshot.run_cli(scene)
+    }
+}
