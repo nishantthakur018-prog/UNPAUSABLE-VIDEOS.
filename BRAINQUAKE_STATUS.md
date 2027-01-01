@@ -9,6 +9,7 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 
 ## Rice on a chessboard (8 s, 1 Jan 2027)
 - `studio/RICE` (SCRIPT.md, src). 360x640 preview sent to Nishant; WAITING for approval. No final render, not scheduled.
+- Bloodshot version (`studio/RICE/bloodshot`, checkout anomalyco/bloodshot 6429ad0) preview also sent. Nishant picks A (Blender) or B (Bloodshot).
 - Rebuild: `src/build.sh PYTHON WORKDIR WIDTH SAMPLES OUT.mp4` (PYTHON = python 3.11 with bpy 4.5, numpy, pillow).
 
 ## Done
