@@ -12,6 +12,9 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 - Bloodshot version (`studio/RICE/bloodshot`, checkout anomalyco/bloodshot 6429ad0) preview also sent. Nishant picks A (Blender) or B (Bloodshot).
 - Rebuild: `src/build.sh PYTHON WORKDIR WIDTH SAMPLES OUT.mp4` (PYTHON = python 3.11 with bpy 4.5, numpy, pillow).
 
+## Airplane window hole (8 s, 1 Jan 2027)
+- `studio/PLANE_HOLE` (SCRIPT.md, src). 360x640 preview sent; WAITING for approval. No final render, not scheduled.
+
 ## Done
 - `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube 06poNzc8BUE uploaded 31 Dec, goes live 14 Jan 15:00.
 - `studio/WHAT_IF_SUN`: final. TikTok, Instagram, Facebook scheduled 11 Jan. YouTube ZRVhPd2rZU4 uploaded 31 Dec, live 11 Jan.
