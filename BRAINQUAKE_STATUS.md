@@ -4,7 +4,7 @@ Read this first in a fresh session. Update after each stage. Keep it under one p
 ## Now
 - Stage: smoking film and 100 push-ups video finished. Lake Nyos long documentary in production (narration done).
 - Hair: the 29 s film stays scheduled 15 Jan (1 Jan run uploads it to YouTube). The 71 s version was deleted on Nishant's word.
-- Next action: Nishant watches the Lake Nyos preview; after OK, final 1080p render. Push-up: YouTube upload still pending (see handoff below).
+- Next action: Lake Nyos final is ready; Nishant decides when and where to post it. Push-up: YouTube upload still pending (see handoff below).
 
 ## Done
 - `studio/SMOKING_FRIEND`: final 1080x1920, 30 fps, 65.6 s. TikTok, Instagram, Facebook scheduled 14 Jan 15:00 Berlin. YouTube 06poNzc8BUE uploaded 31 Dec, goes live 14 Jan 15:00.
@@ -76,3 +76,6 @@ Final: `mix.py`, then `K=1.5 PLATES=<dir> film.py audio/times.json video out.mp4
 
 ## Lake Nyos extras (31 Dec 2026)
 Hooks, thumbnails and a 4.4 s paper-collage teaser: `studio/NYOS/YOUTUBE_PACK.md`. Thumbnail chosen: C (`thumbs/thumb-c.jpg`). Teaser not posted or scheduled. Preview of the long video still waits for Nishant.
+
+## Lake Nyos FINAL (1 Jan 2027)
+1080p, 30 fps, 12 min 14 s, -14.4 LUFS, -1.2 dBTP. `studio/NYOS/final/` (two parts, see README there). Title/credits: `studio/NYOS/DESCRIPTION.md`, thumbnail `thumbs/thumb-c.jpg`. Not posted, not scheduled. Audio not yet approved by ear (MUSIC_RULES).
