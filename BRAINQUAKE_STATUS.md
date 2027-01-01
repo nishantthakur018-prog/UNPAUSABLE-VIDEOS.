@@ -79,3 +79,7 @@ Hooks, thumbnails and a 4.4 s paper-collage teaser: `studio/NYOS/YOUTUBE_PACK.md
 
 ## Lake Nyos FINAL (1 Jan 2027)
 1080p, 30 fps, 12 min 14 s, -14.4 LUFS, -1.2 dBTP. `studio/NYOS/final/` (two parts, see README there). Title/credits: `studio/NYOS/DESCRIPTION.md`, thumbnail `thumbs/thumb-c.jpg`. Not posted, not scheduled. Audio not yet approved by ear (MUSIC_RULES).
+
+## Lake Nyos YouTube draft (1 Jan 2027)
+Nishant said "schedule it". Draft made, NOT yet scheduled (waiting for yes on the date): YouTube, public, 17 Jan 2027 15:00 Berlin, thumbnail C.
+postId 8ce000f0-7fd6-411d-879d-992fdf11b4ac, publicationId af6e3f29-5f59-4e02-81db-285c9c2995e4, revision a8eb13c6.
