@@ -174,3 +174,4 @@
   are live. TikTok (48 s!) ALSO came back deliveredAsDraft, so the length guess was wrong: since 31 Dec every TikTok post goes to drafts.
   Cause unknown (TikTok side or the vidIQ TikTok connection; reconnecting TikTok in vidIQ may help). YouTube BVI2uY9Vqgk goes public by itself
   at 00:00 Berlin (making it public earlier costs 5 paid credits, not done). Next runs: check TikTok deliveredAsDraft and tell Nishant.
+- 2027-01-01 ~01:00 Berlin (chat): Nishant sees NO drafts in TikTok for the 'deliveredAsDraft' posts. Sent him publish/ep004.mp4 to upload by hand; New Year film he saves from IG reel DhoUGNCuZZn. TikTok via vidIQ is broken since 31 Dec until he reconnects TikTok in vidIQ.
