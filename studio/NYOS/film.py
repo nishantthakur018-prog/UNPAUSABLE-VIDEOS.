@@ -203,7 +203,7 @@ def frame(t):
             r = (20 + 800 * u * u) * K; m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse((W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r), fill=255)
             im = Image.composite(im, a, m); ImageDraw.Draw(im).ellipse((W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r), outline=AMB, width=max(2, int(6 * K)))
         else:
-            edge = (840 - 1060 * u) * K; m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m); d.rectangle((0, edge + 60 * K, W, H + 200), fill=255)
+            edge = (840 - 1060 * u) * K; m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m); d.rectangle((0, edge + 60 * K, W, max(H + 200, edge + 61 * K)), fill=255)
             for j in range(26):
                 x = j * 52 * K; r = (46 + (j * 37) % 60) * K; d.ellipse((x - r, edge + 60 * K - r, x + r, edge + 60 * K + r), fill=255)
             im = Image.composite(im, a, m)

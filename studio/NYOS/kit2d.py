@@ -101,7 +101,7 @@ def dust(p, t, col=CY, n=60, a=55, speed=9):
 def bubbles(p, t, x0, x1, y0, y1, n, speed=60, size=(2, 9), col=ICE, a=200, seed=0, fill=False):
     for i in range(n):
         x, y, q, r = DOTS[(i + seed) % len(DOTS)]
-        yy = y1 - ((y * (y1 - y0) + t * speed * (.5 + q)) % (y1 - y0))
+        h = max(1.0, y1 - y0); yy = y1 - ((y * h + t * speed * (.5 + q)) % h)
         xx = x0 + x * (x1 - x0) + 5 * math.sin(t * 3 + i)
         rad = size[0] + (size[1] - size[0]) * r
         if fill: p.circ(xx, yy, rad, fill=col + (a,))
