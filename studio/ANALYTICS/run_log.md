@@ -188,3 +188,9 @@
 - Why Wash Broccoli (22 s) scheduled 17 Jan 15:00 on TikTok/IG/FB (16 Jan already taken by push-ups). YouTube draft queued for upload 2 Jan.
 - Source: branch broccoli-film, folder BRAINQUAKE_BROCCOLI.
 - 2027-01-01 15:10 Berlin (chat follow-up): after Nishant reconnected TikTok, Skeleton Lake TikTok (f28de709) STILL deliveredAsDraft. Reconnecting did not fix it. Sent him publish/ep005.mp4 to upload by hand. Until fixed, TikTok posts must be uploaded manually; ask vidIQ support (vidiq_submit_feedback) or check TikTok app settings.
+- 2027-01-02 ~09:38-09:45 Berlin (cloud morning run): YouTube queue: broccoli (mzKE_32hIrs, public, 17 Jan 15:00) uploaded with publishAt,
+  "completed" after one automatic retry (YouTube rate limit). 1/3 YouTube uploads used today. Lake Nyos (8ce000f0, YT 9IYBkaqqntY) shows completed.
+  Today's 15:00 One Second 1: TikTok + IG + FB scheduled 14:00 UTC, YT MR1lWR9SP8Q uploaded 27 Dec -> all four set. TikTok will probably
+  land as deliveredAsDraft again (every TikTok post since 31 Dec did); Nishant already knows to post TikTok by hand. Check in the evening run.
+  Build: none. TikTok/IG/FB scheduled through 17 Jan (15 days ahead, more than 7). YouTube queue now empty.
+  Video list rebuilt (duplicate Ep 4 TikTok retry 155c9186 added to skip). vidIQ credits used: 0.

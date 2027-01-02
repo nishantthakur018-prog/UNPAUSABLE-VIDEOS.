@@ -1,10 +1,11 @@
-# BRAINQUAKE STATUS (updated 1 Jan 2027)
+# BRAINQUAKE STATUS (updated 2 Jan 2027)
 Read this first in a fresh session. Update after each stage. Keep it under one page.
 
 ## Now
 - Stage: smoking film and 100 push-ups video finished. Lake Nyos long documentary in production (narration done).
 - Hair: the 29 s film stays scheduled 15 Jan (1 Jan run uploads it to YouTube). The 71 s version was deleted on Nishant's word.
-- Next action: Lake Nyos (YouTube upload started 1 Jan by another session, was still retrying at 10:00). Push-up and hair YouTube uploads DONE 1 Jan.
+- Lake Nyos YouTube 9IYBkaqqntY uploaded 1 Jan (completed). Broccoli YouTube mzKE_32hIrs uploaded 2 Jan, live 17 Jan 15:00. YouTube queue is empty.
+- Next action: new video for 18 Jan or later (all four platforms are set through 17 Jan).
 - TikTok: posts since 31 Dec land as invisible drafts; Nishant posts TikTok by hand until fixed.
 
 ## Done

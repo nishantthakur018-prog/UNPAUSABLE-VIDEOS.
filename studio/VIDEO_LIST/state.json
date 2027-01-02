@@ -654,25 +654,25 @@
     "text": "Skeleton Lake (Roopkund) is a tiny lake more than 5,000 metr"
    },
    "FACEBOOK_PAGES": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2027-01-01T14:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2027-01-01T14:02:06.448857Z",
+    "postUrl": "https://www.facebook.com/reel/1722816799441382",
+    "platformPostId": "1722816799441382",
     "text": "High in the Indian Himalayas there is a tiny lake with hundr"
    },
    "INSTAGRAM": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2027-01-01T14:00:00Z",
-    "completedAt": null,
-    "postUrl": null,
-    "platformPostId": null,
+    "completedAt": "2027-01-01T14:03:33.728981Z",
+    "postUrl": "https://www.instagram.com/reel/Dhp99iChm_4/",
+    "platformPostId": "17923601385506622",
     "text": "Skeleton Lake: hundreds of skeletons around one tiny lake in"
    },
    "TIKTOK": {
-    "status": "scheduled",
+    "status": "completed",
     "scheduledFor": "2027-01-01T14:00:00Z",
-    "completedAt": null,
+    "completedAt": "2027-01-01T14:04:33.566721Z",
     "postUrl": null,
     "platformPostId": null,
     "text": "Hundreds of skeletons around one Himalayan lake 💀 The DNA ma"
@@ -1276,6 +1276,14 @@
     "postUrl": null,
     "platformPostId": null,
     "text": "Do you rinse your broccoli, or does it go straight into the "
+   },
+   "YOUTUBE": {
+    "status": "completed",
+    "scheduledFor": null,
+    "completedAt": "2027-01-02T08:38:55.488836Z",
+    "postUrl": "https://www.youtube.com/watch?v=mzKE_32hIrs",
+    "platformPostId": "mzKE_32hIrs",
+    "text": "Why should you wash broccoli before eating it? This broccoli"
    }
   }
  }
