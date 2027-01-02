@@ -89,3 +89,5 @@ Update 1 Jan: sent to YouTube with 3 Jan 15:00, but 3 Jan already has the Wow! S
 Update 1 Jan 11:00: first upload (YT 9IYBkaqqntY) is private with no publish time. New draft for 10 Jan 08:00 Berlin (publicationId 82d2f4c8, revision 6acc2d04) waits for the upload limit to reset on 2 Jan 09:00 Berlin; reminder set 09:12.
 
 Update 2 Jan: upload for 10 Jan 08:00 Berlin started (publicationId 82d2f4c8), not confirmed yet.
+
+DONE 2 Jan: Lake Nyos uploaded for Sunday 10 Jan 08:00 Berlin, YT m978ROB530o. Old private copy 9IYBkaqqntY to be deleted by Nishant. Nothing else pending for this video.
