@@ -87,3 +87,5 @@ postId 8ce000f0-7fd6-411d-879d-992fdf11b4ac, publicationId af6e3f29-5f59-4e02-81
 Update 1 Jan: sent to YouTube with 3 Jan 15:00, but 3 Jan already has the Wow! Signal (08:00). Must move to Sunday 10 Jan 08:00 Berlin once the upload finishes (see studio/LONG_VIDEOS.md).
 
 Update 1 Jan 11:00: first upload (YT 9IYBkaqqntY) is private with no publish time. New draft for 10 Jan 08:00 Berlin (publicationId 82d2f4c8, revision 6acc2d04) waits for the upload limit to reset on 2 Jan 09:00 Berlin; reminder set 09:12.
+
+Update 2 Jan: upload for 10 Jan 08:00 Berlin started (publicationId 82d2f4c8), not confirmed yet.
